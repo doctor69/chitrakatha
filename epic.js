@@ -24,7 +24,7 @@ const BOOKS = [
   ['The Great Journey', 'Mahaprasthanika Parva', 'Five brothers, Draupadi and a dog walk north.', 3010, 300, .5],
   ['The Ascent to Heaven', 'Svargarohana Parva', 'Who is waiting there?', 2320, -270, .62],
 ].map(([name, en, about, x, y, k], i) => ({ id: String(i + 1), n: i + 1, name, en, about, x, k, ground: y, y: y - 110*k, pin: y - [318, 240, 250, 230, 250, 215, 225, 235, 215, 235, 200, 300, 270, 215, 250, 300, 190, 330][i]*k, w: 760*k, h: 470*k, src: '' }));
-BOOKS[0].src = 'mahabharata/index.html';
+BOOKS[0].src = 'mahabharata/index.html'; BOOKS[1].src = 'mahabharata/index.html?book=2';
 
 const local = (b, fn) => { c.save(); c.translate(b.x, b.ground); c.scale(b.k, b.k); fn(); c.restore(); };
 const poly = (col, ...p) => { c.fillStyle = col; c.beginPath(); p.forEach(q => c.lineTo(q[0], q[1])); c.closePath(); c.fill(); };

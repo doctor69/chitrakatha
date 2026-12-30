@@ -19,7 +19,12 @@ Whole stories, told as moving pictures. *Chitrakatha* means "picture story".
 
 **Five brothers, a hundred cousins, one throne.** The Mahabharata has a map of its own, with its 18 books as places along one road, from the river to heaven.
 
-**[Book 1: The Beginning](https://doctor69.github.io/chitrakatha/#mahabharata/1)** is ready to watch, in four parts. The other books are on the map and still to be made.
+Ready to watch:
+
+- **[Book 1: The Beginning](https://doctor69.github.io/chitrakatha/#mahabharata/1)**, in four parts
+- **[Book 2: The Assembly Hall](https://doctor69.github.io/chitrakatha/#mahabharata/2)**, in three parts
+
+The other books are on the map and still to be made.
 
 [![Two archers face each other in an arena in front of a cheering crowd](readme/mahabharata.webp)](https://doctor69.github.io/chitrakatha/#mahabharata/1)
 

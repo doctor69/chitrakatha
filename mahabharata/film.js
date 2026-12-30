@@ -2,9 +2,15 @@
    A scene: len (in screens of scrolling), light [from, to], cam [[k, x, y, width], ...],
    A scene with beats: true is timed by its cards: k is then the card number plus how far through it we are (2.5 = halfway through the third card),
    the camera and the light count the same way, and { wait: 1 } is a pause with no card.
-   bank(k, t) = who stands on land (mirrored in the river), water(k, t) = who is in or over the water, over(k, t) = the air, cards. */
+   floor(k) = 0..1, a polished stone floor in place of the river (stone = its colours), bank(k, t) = who stands on land (mirrored in the river), water(k, t) = who is in or over the water, over(k, t) = the air, cards. */
 let T = 0;
-const PARTS = [];
+/* the books: more are added as they are made; each one's files load when it is opened */
+const BOOKS = [
+  { title: 'The beginning', files: ['part-1.js', 'part-2.js', 'part-3.js', 'part-4.js'] },
+  { title: 'The assembly hall', files: ['halls.js', 'book-2/part-1.js', 'book-2/part-2.js', 'book-2/part-3.js'] },
+];
+let PARTS = []; // the parts of the book that is open
+const PLACES = []; // places that a book adds to the land
 
 /* ---------- helpers for the scenes ---------- */
 const walkTo = (k, a, b, x0, x1) => { const q = seg(k, a, b); return { x: lerp(x0, x1, q), walk: q > 0 && q < 1 ? Math.min(1, q*8, (1 - q)*8) : 0, ph: lerp(x0, x1, q)/15 }; };
@@ -37,7 +43,7 @@ const boat = (x, y, t, fn) => { const yy = y + Math.sin(t*1.4)*3; c.save(); c.gl
 /* ---------- the film ---------- */
 const Film = (() => {
 const track = document.getElementById('track'), host = document.getElementById('cards'), cue = document.getElementById('cue'), veilEl = document.getElementById('veil');
-let S = [], KEYS = [], total = 1, now = -1, shown = 0, first = true;
+let book = -1, S = [], KEYS = [], total = 1, now = -1, shown = 0, first = true;
 function beats(q){ // give each card time to be read, and note where each beat begins
   let u = .1; q.marks = [u]; q.cards.forEach(d => { const words = `${d.voice || ''} ${d.text || ''}`.trim().split(/\s+/).length, n = d.wait || Math.max(1, .55 + words*.088); d.a = u + .03; u += n; d.b = u - .02; q.marks.push(u); });
   const N = q.marks.length - 1, z = q.cam[q.cam.length - 1]; if(z[0] < N - .12) q.cam.push([N - .1, ...z.slice(1)]); // stay until the last card has been read
@@ -48,13 +54,18 @@ function load(i){
   now = i; const P = PARTS[i]; S = P.scenes; KEYS = []; total = 0; host.textContent = '';
   S.forEach(q => { if(q.beats && !q.marks) beats(q); q.a = total; total += q.len; q.b = total; q.cam.forEach(([k, x, y, w]) => KEYS.push([q.a + k*q.len, x, y, w])); });
   track.style.height = (total*(innerWidth < 700 ? 90 : 100) + 100) + 'vh'; scrollTo(0, 0); shown = 0; first = true;
-  const last = S[S.length - 1], next = PARTS[i + 1], end = last.cards.find(d => d.end); if(!end) last.cards.push({ end: true, title: next ? `Next, part ${i + 2}` : 'The Mahabharata', big: next ? next.title : 'The end of book 1', go: next ? i + 1 : 0, label: next ? `Play part ${i + 2}` : 'Watch again from part 1', a: 1 - 1.5/last.len, b: 9 });
-  if(!S[0].cards.some(d => d.start)) S[0].cards.unshift({ start: true, title: `The Mahabharata · Book 1 of 18 · Part ${i + 1}`, big: P.title, a: 0, b: S[0].marks ? (S[0].marks[1] - .05)/S[0].len : .25 });
+  const last = S[S.length - 1], next = PARTS[i + 1], end = last.cards.find(d => d.end); if(!end) last.cards.push({ end: true, title: next ? `Next, part ${i + 2}` : BOOKS[book + 1] ? `Next, book ${book + 2}` : 'The Mahabharata', big: next ? next.title : BOOKS[book + 1] ? BOOKS[book + 1].title : `The end of book ${book + 1}`, book: next || !BOOKS[book + 1] ? book : book + 1, go: next ? i + 1 : 0, label: next ? `Play part ${i + 2}` : BOOKS[book + 1] ? `Play book ${book + 2}` : 'Watch again from part 1', a: 1 - 1.5/last.len, b: 9 });
+  if(!S[0].cards.some(d => d.start)) S[0].cards.unshift({ start: true, title: `The Mahabharata · Book ${book + 1} of 18 · Part ${i + 1}`, big: P.title, a: 0, b: S[0].marks ? (S[0].marks[1] - .05)/S[0].len : .25 });
   S.forEach(q => q.cards.forEach(d => { const el = document.createElement('div'); el.className = 'card ' + (d.title ? 'title' : d.count ? 'count' : d.voice ? 'voice' : d.at ? 'speech' : 'tell'); const add = (tag, cls, txt) => { const e = document.createElement(tag); e.className = cls; e.textContent = txt; el.appendChild(e); return e; };
-    if(d.title){ add('p', 'sub', d.title); add('h1', '', d.big); if(d.end){ const b = add('button', 'go', d.label); b.type = 'button'; b.onclick = () => go(d.go); } } else { if(d.who) add('p', 'who', d.who); if(d.voice) add('p', 'shout', d.voice); add('p', 'say', d.text || d.count); } host.appendChild(el); d.el = el; d.on = false; }));
+    if(d.title){ add('p', 'sub', d.title); add('h1', '', d.big); if(d.end){ const b = add('button', 'go', d.label); b.type = 'button'; b.onclick = () => go(d.go, d.book); } } else { if(d.who) add('p', 'who', d.who); if(d.voice) add('p', 'shout', d.voice); add('p', 'say', d.text || d.count); } host.appendChild(el); d.el = el; d.on = false; }));
   shrink(); menuLabel(); document.title = `The Mahabharata: ${P.title}`;
 }
-function go(i){ const same = i === now; veilEl.classList.add('on'); setTimeout(() => { if(same) scrollTo(0, 0); load(i); play(true); try { history.replaceState(null, '', '#part-' + (i + 1)); } catch {} requestAnimationFrame(() => veilEl.classList.remove('on')); }, reduce ? 0 : 420); }
+const script = src => new Promise((ok, no) => { const e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = () => no(new Error('Could not load ' + src)); document.head.append(e); });
+async function open(b){ if(!BOOKS[b].parts){ PARTS = []; for(const f of BOOKS[b].files) await script(f); BOOKS[b].parts = PARTS; } PARTS = BOOKS[b].parts; book = b; buildMenu(); }
+let moving = false;
+async function go(i, b = book){ if(moving) return; moving = true; play(false); veilEl.classList.add('on'); await new Promise(r => setTimeout(r, reduce ? 0 : 420));
+  try { await open(b); load(i); try { history.replaceState(null, '', `${location.pathname}${b ? '?book=' + (b + 1) : ''}#part-${i + 1}`); } catch {} play(true); } catch(e) { console.error(e); } // if the next book cannot load, stay where we are
+  moving = false; requestAnimationFrame(() => veilEl.classList.remove('on')); }
 const playBtn = () => document.querySelector('#player button');
 function play(on){ const b = playBtn(); if(reduce && on) return; if(b && (b.getAttribute('aria-label') === 'Pause') !== on) b.click(); }
 let nudge = 0; // on a narrow phone the camera leans over to whoever is speaking
@@ -73,9 +84,9 @@ function frame(clock){
   shown = reduce || Math.abs(target - shown) > 6 ? target : shown + (target - shown)*.12;
   let i = S.findIndex(q => shown >= q.a && shown < q.b); if(i < 0) i = S.length - 1; const q = S[i], at = clamp((shown - q.a)/q.len), k = q.marks ? beatAt(q, at) : at;
   camera(shown); lean(q, at); if(q.lightFn) setLight(...q.lightFn(k)); else setLight(q.light[0], q.light[1], ease(clamp(k/(q.lightBy || 1))));
-  const se = q.season || ['green', 'green']; season.a = se[0]; season.b = se[1]; season.k = ease(clamp(k/(q.seasonBy || .7))); season.burn = q.burn ? q.burn(k) : 0; built.k = q.built ? q.built(k) : 1; lac.burn = q.lac ? q.lac(k) : 0; wheel.hit = q.hit ? q.hit(k) : 0; wheel.on = !!q.hit;
+  const se = q.season || ['green', 'green']; season.a = se[0]; season.b = se[1]; season.k = ease(clamp(k/(q.seasonBy || .7))); season.burn = q.burn ? q.burn(k) : 0; built.k = q.built ? q.built(k) : 1; lac.burn = q.lac ? q.lac(k) : 0; wheel.hit = q.hit ? q.hit(k) : 0; wheel.on = !!q.hit; if(typeof halls === 'object') Object.assign(halls, { maya: q.maya ? q.maya(k) : 1, broken: q.broken ? q.broken(k) : 0, open: q.open ? q.open(k) : 0 });
   c.globalAlpha = 1; drawSky(t); if(cam.y > -900) mountains(.95); clouds(t, 1);
-  if(sy(480) < H){ hills(); land(); flock(t, 9, 300, 250, 46, .8); flock(t, 5, 1700, 330, 34, .6, '#8A9AB0'); bank(t); city(t); newCity(t); village(t); hermitage(t); well(t); arena(t); lacHouse(t); hallOfDrupada(t); potter(t); if(q.bank) q.bank(k, t); const dry = q.dry ? q.dry(k) : 0; river(t, { dam: q.dam ? q.dam(k) : 0, dry }); if(cam.y < 900) ducks(t, dry); if(!dry || cam.x < 1900) lilies(t, dry); land(); if(q.water) q.water(k, t); if(cam.y < 800) reeds(t, q.dry ? 1 - Math.min(1, dry*3) : 1); }
+  if(sy(480) < H){ hills(); land(); flock(t, 9, 300, 250, 46, .8); flock(t, 5, 1700, 330, 34, .6, '#8A9AB0'); bank(t); city(t); newCity(t); village(t); hermitage(t); well(t); arena(t); lacHouse(t); hallOfDrupada(t); potter(t); PLACES.forEach(f => f(t)); if(q.bank) q.bank(k, t); const dry = q.dry ? q.dry(k) : 0, stone = q.floor ? q.floor(k) : 0; if(stone < 1) river(t, { dam: q.dam ? q.dam(k) : 0, dry }); if(stone > 0) polished(t, stone, q.stone); if(cam.y < 900 && !stone) ducks(t, dry); if(!stone && (!dry || cam.x < 1900)) lilies(t, dry); land(); if(q.water) q.water(k, t); if(cam.y < 800 && !stone) reeds(t, q.dry ? 1 - Math.min(1, dry*3) : 1); }
   else { land(); if(q.water) q.water(k, t); }
   if(q.over) q.over(k, t);
   flat(); c.fillStyle = lightNow[6]; c.fillRect(0, 0, W, H); placeCards(q, at); cue.style.opacity = !reduce ? 0 : clamp(1 - shown/.4);
@@ -83,14 +94,14 @@ function frame(clock){
 
 /* ---------- the menu of the parts of this book ---------- */
 const btn = document.getElementById('chapters'), dlg = document.getElementById('books'); let was = false;
-const menuLabel = () => { btn.lastElementChild.textContent = `Book 1, part ${now + 1}`; dlg.querySelectorAll('[data-part]').forEach(b => b.setAttribute('aria-current', +b.dataset.part === now)); };
-function buildMenu(){ const parts = document.createElement('div'); parts.className = 'parts'; PARTS.forEach((p, j) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = `Part ${j + 1}: ${p.title}`; b.dataset.part = j; b.onclick = () => { dlg.close('go'); go(j); }; parts.append(b); }); dlg.append(parts); }
+const menuLabel = () => { btn.lastElementChild.textContent = `Book ${book + 1}, part ${now + 1}`; dlg.querySelectorAll('[data-part]').forEach(b => b.setAttribute('aria-current', +b.dataset.part === now)); };
+function buildMenu(){ const parts = document.createElement('div'); parts.className = 'parts'; PARTS.forEach((p, j) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = `Part ${j + 1}: ${p.title}`; b.dataset.part = j; b.onclick = () => { dlg.close('go'); go(j); }; parts.append(b); }); dlg.querySelector('.parts')?.remove(); dlg.querySelector('h2').textContent = `Book ${book + 1}: ${BOOKS[book].title}`; dlg.append(parts); }
 btn.onclick = () => { was = playBtn().getAttribute('aria-label') === 'Pause'; play(false); dlg.returnValue = ''; dlg.showModal(); };
 dlg.addEventListener('close', () => { if(dlg.returnValue !== 'go' && was) play(true); });
 dlg.addEventListener('click', e => { if(e.target === dlg) dlg.close(); });
 dlg.querySelector('.close').onclick = () => dlg.close();
 addEventListener('keydown', e => { if(dlg.open) e.stopImmediatePropagation(); else if(e.key === ' ' && e.target.tagName === 'BUTTON') e.stopImmediatePropagation(); }, true); // the player must not also react
 
-function start(){ buildMenu(); const m = /^#part-(\d+)$/.exec(location.hash); load(m ? clamp(m[1] - 1, 0, PARTS.length - 1) : 0); (document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]) : Promise.resolve()).then(() => { shrink(); requestAnimationFrame(frame); }); }
+async function start(first = 1){ const n = +new URLSearchParams(location.search).get('book') || first, m = /^#part-(\d+)$/.exec(location.hash); await open(clamp(n, 1, BOOKS.length) - 1); load(m ? clamp(m[1] - 1, 0, PARTS.length - 1) : 0); if(document.readyState !== 'complete') await new Promise(r => addEventListener('load', r)); setTimeout(() => play(true)); (document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]) : Promise.resolve()).then(() => { shrink(); requestAnimationFrame(frame); }); }
 return { start, go, beats: () => S.flatMap(q => (q.marks || [0]).slice(0, -1).map((m, i) => (q.a + (q.marks ? lerp(m, q.marks[i + 1], .6) : 0))/total)) }; // beats: where each card sits, for checking the film
 })();

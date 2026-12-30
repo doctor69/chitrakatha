@@ -54,6 +54,14 @@ const CAST = {
   naga: { skin: '#6FA892', cloth: '#3E7A8A', trim: '#F6CF6E', scarf: '#2E6A8A', hair: '#1E3A3A', crown: 'king' },
   kripa: { skin: '#B5804E', cloth: '#FFF4DE', trim: '#C8643E', scarf: '#F2C46B', hair: '#8A7A70', crown: 'knot', beard: '#A89A8C', stache: true },
   clay: { skin: '#C08A66', cloth: '#CC9A76', trim: '#B07A58', scarf: '#B98660', hair: '#CF9E7C', crown: 'knot', beard: '#D6A886', noScarf: true, metal: '#B07A58' },
+  jarasandha: { skin: '#B5784C', cloth: '#EFE3CC', trim: '#3E4A78', scarf: '#4A568E', hair: '#2A1A1C', crown: 'king', stache: true, beard: '#2A1A1C', wide: 1.3, belly: 4 },
+  shishu: { skin: '#C08A5E', cloth: '#F4E2C8', trim: '#B8502A', scarf: '#D0662E', hair: '#3A2218', crown: 'king', stache: true },
+  shakuni: { skin: '#B98A62', cloth: '#EDE6CC', trim: '#4A7046', scarf: '#5A8450', hair: '#4A3A34', crown: 'turban', stache: true, beard: '#4A3A34' },
+  dushas: { skin: '#A9683E', cloth: '#F0DCC4', trim: '#8E4A1E', scarf: '#A85A24', hair: '#1E1216', crown: 'prince', stache: true, wide: 1.1 },
+  vikarna: { skin: '#C48C62', cloth: '#FBF0DC', trim: '#4A8EA8', scarf: '#6AAEC4', hair: '#2A1A1C', crown: 'prince' },
+  messenger: { skin: '#A9744C', cloth: '#FFF4E0', trim: '#C8643E', scarf: '#D9864E', hair: '#2A1A1C', crown: 'turban', stache: true },
+  narada: { skin: '#D9A878', cloth: '#FFF6DC', trim: '#F0B93A', scarf: '#F6CF6E', hair: '#4A3428', crown: 'knot' },
+  jara: { fem: true, skin: '#D9A24E', cloth: '#8A3A5A', trim: '#F6CF6E', scarf: '#C8643E', hair: '#5A1E2A', crown: 'flowers', long: 1.3 },
   vasu: { skin: '#F0C48C', cloth: '#FFF2C8', trim: '#F0B948', scarf: '#FFE08A', hair: '#A8642A', crown: 'prince' },
 };
 function person(who, x, y, s, o = {}){
