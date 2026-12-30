@@ -97,6 +97,35 @@ const CAST = {
   sharmishtha: { fem: true, skin: '#B8805A', cloth: '#D2483E', trim: '#F6CF6E', scarf: '#F6A05A', hair: '#1E1216', crown: 'lotus', long: 1 },
   yayati: { skin: '#C08A5E', cloth: '#FBEFD8', trim: '#B8642E', scarf: '#E0883E', hair: '#2A1A1C', crown: 'king', stache: true },
   puru: { skin: '#C08A5E', cloth: '#FFF6E4', trim: '#3E8E6A', scarf: '#6EC09A', hair: '#2A1A1C', crown: 'prince' },
+  samvarana: { skin: '#C08A60', cloth: '#FFF3DC', trim: '#2E6EA0', scarf: '#4E9AD0', hair: '#2A1A1C', crown: 'king', stache: true },
+  kuru: { skin: '#B87E54', cloth: '#FBEFD0', trim: '#7A8E2E', scarf: '#A8B84A', hair: '#2A1A1C', crown: 'king', stache: true },
+  pratipa: { skin: '#C89468', cloth: '#FFF6E4', trim: '#B0782E', scarf: '#D9A05E', hair: '#D8D0C8', crown: 'king', beard: '#EDE6DA', stache: true },
+  mahabhisha: { skin: '#C08A5E', cloth: '#FFF0F0', trim: '#A83E5E', scarf: '#D86A86', hair: '#2A1A1C', crown: 'king' },
+  vasishtha: { skin: '#D0A070', cloth: '#FFFDF4', trim: '#C8963E', scarf: '#F4D48A', hair: '#EDE6DA', crown: 'knot', beard: '#F4EFE6', stache: true },
+  parashu: { skin: '#C08A5E', cloth: '#F6E2C0', trim: '#A8402E', scarf: '#D2603E', hair: '#6A4A34', crown: 'knot', beard: '#6A4A34', stache: true, wide: 1.1 },
+  dirgha: { skin: '#C08A5E', cloth: '#F0DCC0', trim: '#7A6A9A', scarf: '#A89AC8', hair: '#EDE6DA', crown: 'knot', beard: '#F4EFE6', stache: true },
+  mandavya: { skin: '#B0764A', cloth: '#EED8B0', trim: '#9A5A34', scarf: '#C8864A', hair: '#8A7A6A', crown: 'knot', beard: '#8A7A6A', stache: true },
+  shveta: { skin: '#D0A07A', cloth: '#FFFDF4', trim: '#3E8E8E', scarf: '#7AC4C0', hair: '#3A2A20', crown: 'knot' },
+  vyushi: { skin: '#C48C62', cloth: '#FFF4E0', trim: '#6A4AA0', scarf: '#9A7AD0', hair: '#2A1A1C', crown: 'king', stache: true },
+  bhadra: { skin: '#DCA67C', cloth: '#F2B8C8', trim: '#C8506E', scarf: '#FBE0E8', hair: '#2A1A1C', crown: 'flowers', fem: true, long: 1.2 },
+  shalya: { skin: '#C0885C', cloth: '#F0E8FF', trim: '#3E5EA8', scarf: '#6A8AD8', hair: '#2A1A1C', crown: 'king', stache: true, wide: 1.08 },
+  kripi: { skin: '#D4A078', cloth: '#F6D8A0', trim: '#A8642E', scarf: '#E8A85A', hair: '#2A1A1C', crown: 'flowers', fem: true, long: 1.2 },
+  baka: { skin: '#6E8E5A', cloth: '#8A4A2E', trim: '#E0A03E', scarf: '#B0503A', hair: '#7A2E1E', crown: 'none', beard: '#7A2E1E', stache: true, wide: 1.25 },
+  angara: { skin: '#D8A47A', cloth: '#E8F6FF', trim: '#3EA0B8', scarf: '#7ADCE0', hair: '#3A2230', crown: 'prince' },
+  tapati: { skin: '#F0BE86', cloth: '#FFB84A', trim: '#FFF0B0', scarf: '#FF9A5A', hair: '#5A2A1C', crown: 'flowers', fem: true, long: 1.2 },
+  arundhati: { skin: '#D4A078', cloth: '#FFF6E8', trim: '#B8863E', scarf: '#F0D8A0', hair: '#4A3A34', crown: 'flowers', fem: true, long: 1.2 },
+  saudasa: { skin: '#A8744E', cloth: '#F6E0D0', trim: '#8A2E2E', scarf: '#B8483E', hair: '#1E1216', crown: 'king', stache: true, wide: 1.08 },
+  shaktri: { skin: '#C8946A', cloth: '#FFF8E8', trim: '#B8863E', scarf: '#E8C070', hair: '#3A2A20', crown: 'knot' },
+  aurva: { skin: '#E0A060', cloth: '#FFE2A0', trim: '#D9502E', scarf: '#FF9A3E', hair: '#C85A2E', crown: 'knot' },
+  ulupi: { skin: '#7AB8A0', cloth: '#2E8E8A', trim: '#F0D070', scarf: '#8AE0C8', hair: '#143A3E', crown: 'lotus', fem: true, long: 1.2 },
+  chitrang: { skin: '#D8A078', cloth: '#E8E0FF', trim: '#5A4AA8', scarf: '#B8A0F0', hair: '#2A1A2E', crown: 'prince', fem: true, long: 1.2 },
+  sunda: { skin: '#9A6A8E', cloth: '#B8402E', trim: '#F0B93A', scarf: '#E0703E', hair: '#2A1420', crown: 'king', stache: true, wide: 1.2 },
+  upasunda: { skin: '#7A7AA8', cloth: '#2E5EA8', trim: '#F0B93A', scarf: '#4E9AD8', hair: '#1A1A30', crown: 'king', stache: true, wide: 1.2 },
+  tilottama: { skin: '#EDBB90', cloth: '#F98AB0', trim: '#FFE08A', scarf: '#FFE4F0', hair: '#2A1A2E', crown: 'lotus', fem: true, long: 1.5 },
+  shvetaki: { skin: '#C8946A', cloth: '#FFFFFF', trim: '#A89ACF', scarf: '#E6E0F8', hair: '#D8D0C8', crown: 'king', beard: '#EDE6DA', stache: true },
+  mandapala: { skin: '#C08A5E', cloth: '#F0E8C8', trim: '#5E8E3E', scarf: '#A0C86A', hair: '#8A7A6A', crown: 'knot', beard: '#8A7A6A', stache: true },
+  kanika: { skin: '#C89468', cloth: '#F4E8D8', trim: '#4A3A5A', scarf: '#7A6A9A', hair: '#5A4A4A', crown: 'turban', beard: '#5A4A4A', stache: true },
+  balarama: { skin: '#F0D8C0', cloth: '#2E5EA8', trim: '#F0B93A', scarf: '#4E8AD8', hair: '#2A1A1C', crown: 'king', wide: 1.1 },
   narada: { skin: '#D9A878', cloth: '#FFF6DC', trim: '#F0B93A', scarf: '#F6CF6E', hair: '#4A3428', crown: 'knot' },
   jara: { fem: true, skin: '#D9A24E', cloth: '#8A3A5A', trim: '#F6CF6E', scarf: '#C8643E', hair: '#5A1E2A', crown: 'flowers', long: 1.3 },
   vasu: { skin: '#F0C48C', cloth: '#FFF2C8', trim: '#F0B948', scarf: '#FFE08A', hair: '#A8642A', crown: 'prince' },
@@ -193,10 +222,10 @@ function hat(kind, P, t){
 function baby(t, light = 1){ glow(0, 0, 54, 'rgba(255,232,160,.95)', light*(.8 + .2*Math.sin(t*3))); c.save(); c.rotate(-.25); c.fillStyle = '#FFFFFF'; c.beginPath(); c.ellipse(0, 0, 16, 8.4, 0, 0, TAU); c.fill(); c.strokeStyle = '#F2C46B'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(-6, -7.4); c.quadraticCurveTo(-3, 0, -7, 7.4); c.moveTo(1, -8.4); c.quadraticCurveTo(4, 0, 0, 8.4); c.stroke(); c.fillStyle = '#E3AE86'; c.beginPath(); c.arc(12, -2.4, 6, 0, TAU); c.fill(); c.strokeStyle = '#5A3428'; c.lineWidth = 1; c.beginPath(); c.arc(13.5, -2.4, 1.6, .3, 2.6); c.stroke(); c.fillStyle = '#3A2420'; c.beginPath(); c.arc(9.6, -5.6, 3.4, 0, TAU); c.fill(); c.restore(); }
 function bowInHand(hx, hy, pull = 0, tx = 0, ty = 0, sz = 1){ c.save(); c.translate(hx, hy); c.scale(sz, sz); c.strokeStyle = '#8A4A28'; c.lineWidth = 4.4; c.beginPath(); c.moveTo(-9, -52); c.bezierCurveTo(10, -40, 0, -14, 2, 0); c.bezierCurveTo(0, 14, 10, 40, -9, 52); c.stroke(); c.strokeStyle = GOLD; c.lineWidth = 1.6; c.stroke(); c.strokeStyle = '#FFF6E0'; c.lineWidth = 1.2; const px = pull ? (tx - hx)/sz : -9, py = pull ? (ty - hy)/sz : 0; c.beginPath(); c.moveTo(-9, -52); c.lineTo(px, py); c.lineTo(-9, 52); c.stroke();
   if(pull){ c.strokeStyle = '#6A4A34'; c.lineWidth = 2; c.beginPath(); c.moveTo(px, py); c.lineTo(20, 0); c.stroke(); c.fillStyle = '#FFE9A8'; c.beginPath(); c.moveTo(30, 0); c.lineTo(18, -4.4); c.lineTo(18, 4.4); c.fill(); } c.restore(); }
-function cow(x, y, s, t, ph, col = '#FFFDF6'){ c.save(); c.translate(x, y); c.scale(s, s); c.lineCap = 'round'; const leg = (lx, p, d) => { c.strokeStyle = d ? '#E4DACB' : col; c.lineWidth = 10; const f = Math.sin(p)*13; c.beginPath(); c.moveTo(lx, -52); c.lineTo(lx + f*.4, -26); c.lineTo(lx + f, -Math.max(0, Math.cos(p))*6); c.stroke(); c.fillStyle = '#9A7A60'; c.beginPath(); c.ellipse(lx + f + 1, -Math.max(0, Math.cos(p))*6, 6, 4, 0, 0, TAU); c.fill(); };
+function cow(x, y, s, t, ph, col = '#FFFDF6', bull){ c.save(); c.translate(x, y); c.scale(s, s); c.lineCap = 'round'; const leg = (lx, p, d) => { c.strokeStyle = d ? '#E4DACB' : col; c.lineWidth = 10; const f = Math.sin(p)*13; c.beginPath(); c.moveTo(lx, -52); c.lineTo(lx + f*.4, -26); c.lineTo(lx + f, -Math.max(0, Math.cos(p))*6); c.stroke(); c.fillStyle = '#9A7A60'; c.beginPath(); c.ellipse(lx + f + 1, -Math.max(0, Math.cos(p))*6, 6, 4, 0, 0, TAU); c.fill(); };
   leg(-36, ph + 2, 1); leg(34, ph + 3.4, 1); leg(-26, ph, 0); leg(42, ph + 1.6, 0);
   c.strokeStyle = col; c.lineWidth = 4; c.beginPath(); c.moveTo(-54, -78); c.quadraticCurveTo(-70, -56 + Math.sin(t*2)*4, -64 + Math.sin(t*2)*7, -30); c.stroke(); c.fillStyle = '#C89A6A'; c.beginPath(); c.ellipse(-64 + Math.sin(t*2)*7, -26, 5, 9, 0, 0, TAU); c.fill();
-  c.fillStyle = col; c.beginPath(); c.moveTo(-54, -76); c.bezierCurveTo(-46, -98, -10, -90, 14, -92); c.bezierCurveTo(24, -112, 40, -106, 44, -92); c.quadraticCurveTo(60, -98, 72, -112); c.lineTo(86, -90); c.quadraticCurveTo(66, -72, 58, -50); c.quadraticCurveTo(20, -34, -40, -44); c.quadraticCurveTo(-58, -52, -54, -76); c.fill(); c.fillStyle = 'rgba(150,120,130,.16)'; c.beginPath(); c.ellipse(4, -50, 46, 10, 0, 0, TAU); c.fill(); c.fillStyle = '#F6C6B8'; c.beginPath(); c.ellipse(-24, -42, 11, 7, 0, 0, TAU); c.fill();
+  c.fillStyle = col; c.beginPath(); c.moveTo(-54, -76); c.bezierCurveTo(-46, -98, -10, -90, 14, -92); c.bezierCurveTo(24, -112, 40, -106, 44, -92); c.quadraticCurveTo(60, -98, 72, -112); c.lineTo(86, -90); c.quadraticCurveTo(66, -72, 58, -50); c.quadraticCurveTo(20, -34, -40, -44); c.quadraticCurveTo(-58, -52, -54, -76); c.fill(); c.fillStyle = 'rgba(150,120,130,.16)'; c.beginPath(); c.ellipse(4, -50, 46, 10, 0, 0, TAU); c.fill(); if(!bull){ c.fillStyle = '#F6C6B8'; c.beginPath(); c.ellipse(-24, -42, 11, 7, 0, 0, TAU); c.fill(); }
   c.save(); c.translate(82, -112); c.rotate(.42 + Math.sin(t*1.2)*.05); c.strokeStyle = '#E3B04B'; c.lineWidth = 4; c.beginPath(); c.moveTo(-6, -10); c.quadraticCurveTo(-14, -26, -2, -36); c.stroke(); c.fillStyle = col; c.beginPath(); c.ellipse(8, 0, 21, 11, .12, 0, TAU); c.fill(); c.fillStyle = '#F0C0B0'; c.beginPath(); c.ellipse(26, 3, 7, 7, 0, 0, TAU); c.fill(); c.fillStyle = '#F1E2D4'; c.beginPath(); c.ellipse(-12, 0, 11, 5, .5, 0, TAU); c.fill(); c.fillStyle = '#2A1A20'; c.beginPath(); c.arc(8, -3, 2.3, 0, TAU); c.fill(); c.restore();
   for(let i=0;i<8;i++){ const a = i/7; c.fillStyle = i % 2 ? '#F2A23A' : '#F3809A'; c.beginPath(); c.arc(lerp(56, 78, a), -104 + Math.sin(a*Math.PI)*26 + a*18, 4.4, 0, TAU); c.fill(); } c.restore(); }
 
