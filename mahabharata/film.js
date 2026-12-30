@@ -7,7 +7,7 @@ let T = 0;
 /* the books: more are added as they are made; each one's files load when it is opened */
 const BOOKS = [
   { title: 'The beginning', files: ['halls.js', 'stage.js', 'book-1/students.js', 'book-1/half-a-life.js', 'book-1/ocean-of-milk.js', 'book-1/garuda.js', 'book-1/snake-sacrifice.js', 'book-1/island-child.js', 'book-1/shakuntala.js', 'book-1/kacha.js', 'book-1/yayati.js', 'book-1/first-kings.js', 'part-1.js', 'part-2.js', 'book-1/old-tales.js', 'book-1/baby-in-the-pot.js', 'part-3.js', 'book-1/crocodile-and-jackal.js', 'part-4.js', 'book-1/man-eater.js', 'book-1/gandharva-tales.js', 'book-1/sage-and-king.js', 'book-1/bow-and-wheel.js', 'book-1/five-husbands.js', 'book-1/two-brothers.js', 'book-1/long-road.js', 'book-1/hungry-fire.js'] },
-  { title: 'The assembly hall', files: ['halls.js', 'stage.js', 'book-2/part-1.js', 'book-2/part-2.js', 'book-2/part-3.js'] },
+  { title: 'The assembly hall', files: ['halls.js', 'stage.js', 'book-2/part-1.js', 'book-2/halls-of-the-gods.js', 'book-2/magadha.js', 'book-2/part-2.js', 'book-2/four-roads.js', 'book-2/king-of-kings.js', 'book-2/laughing-hall.js', 'book-2/part-3.js', 'book-2/no-answer.js'] },
 ];
 let PARTS = []; // the parts of the book that is open
 const PLACES = []; // places that a book adds to the land

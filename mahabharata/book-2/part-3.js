@@ -75,5 +75,6 @@ scene({ light: ['dusk', 'night'], lightFn: k => ['dusk', 'night', seg(k, 3.8, 4.
   over(k, t){ fallers(t, 'leaves', .8); },
   cards: [{ text: 'They changed their silk for deer skins. Kunti was too old for the forest, and stayed with Vidura.' }, { text: 'Yudhishthira covered his face, so that his angry eyes would burn no one.' }, { text: 'Bhima looked at his two strong arms. Arjuna let sand run through his fingers, as many grains as the arrows to come.' }, { text: 'Draupadi walked with her hair loose, weeping. In the fourteenth year, she said, their wives would weep like this.' }, { text: 'Behind them the old king sat awake all night. He knew it too.' }, { wait: 2.2 }] });
 
-PARTS.push({ title: 'The game of dice', scenes: S });
+PARTS.push({ title: 'The game of dice', scenes: [...S.slice(0, 5), ending(S[5])] });
+PARTS.rest = S.slice(6); // told in no-answer.js
 }

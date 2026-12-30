@@ -67,5 +67,6 @@ scene({ light: ['day', 'dawn'], lightFn: k => k < 1 ? ['day', 'night', .5 - .5*M
   over(k, t){ if(k > 3.3) fallers(t, 'flowers', seg(k, 3.3, 3.8)); },
   cards: [{ text: 'They fought with bare hands for thirteen days, and did not stop to eat or sleep.' }, { text: 'On the fourteenth night, Jarasandha began to tire. Krishna gave Bhima a sign.' }, { text: 'Bhima lifted him high, whirled him around a hundred times, and it was over.' }, { text: 'They opened the prison. The kings walked out into the morning.' }, { who: 'Krishna', text: 'You owe us nothing. Only come when Yudhishthira calls you to his feast.', at: [F + 120, 545] }, { wait: 2.2 }] });
 
-PARTS.push({ title: 'The palace of crystal', scenes: S });
+PARTS.push({ title: 'The palace of crystal', scenes: [...S.slice(0, 3), ending(S[3])] });
+PARTS.rest = S.slice(4); // told in magadha.js
 }
