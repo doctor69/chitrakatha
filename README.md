@@ -1,0 +1,45 @@
+# Chitrakatha
+
+Whole stories, told as moving pictures. *Chitrakatha* means "picture story".
+
+[![The story map: the camera flies from the mountains to the sea, stopping at each story](readme/map.webp)](https://doctor69.github.io/chitrakatha/)
+
+**[Open the site](https://doctor69.github.io/chitrakatha/)**. Pick a place on the map, let the camera fly there, and press Watch.
+
+## The stories
+
+| | |
+|---|---|
+| [![Three men wait behind a rock as a man walks by with a goat on his shoulders](readme/khasi.webp)](https://doctor69.github.io/chitrakatha/khasi/)<br>**बाहुनको खसी (The Bahun's Goat)**<br>A man buys a goat. Three strangers swear it is something else. | [![A man walks a mountain road toward a glowing bag of gold](readme/dust.webp)](https://doctor69.github.io/chitrakatha/dust/)<br>**Dust**<br>Twice, gold is left on the road. Twice, nobody picks it up. |
+| [![Two elders stand before their army, then Arjuna and Krishna ride out in the chariot](readme/gita.webp)](https://doctor69.github.io/chitrakatha/gita/)<br>**श्रीमद्भगवद्गीता (The Bhagavad Gita)**<br>Between two armies, Arjuna puts down his bow and asks Krishna why. | [![Lakshmi and Saraswati stand on lotuses beside Krishna as light passes between them](readme/richness.webp)](https://doctor69.github.io/chitrakatha/richness/)<br>**Richness**<br>Bob Marley is asked if he is rich. Lakshmi and Saraswati ask Krishna for a gift. |
+
+Next: **The Mahabharata**, in episodes.
+
+## Watching
+
+- Films play by themselves. You can also scroll, or drag the bar to any moment.
+- Space or the Pause button stops everything, down to the birds and the water.
+- Escape goes back to the map. On the map, the arrow keys move between stories.
+- If your device is set to reduce motion, everything starts paused.
+
+## How it is made
+
+Plain HTML and JavaScript, drawn on a canvas. There is nothing to install or build.
+
+| Path | What it holds |
+|---|---|
+| `index.html`, `world.js` | The map, its places and the camera |
+| `shared/player.js` | Play, Pause and the bar, used by every film |
+| `shared/kit.js` | Characters and drawing helpers for the map |
+| `khasi/`, `dust/`, `gita/`, `richness/` | One folder per film |
+| `img/`, `posters/` | Backgrounds and story cards |
+
+To run it on your own computer:
+
+```
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000.
+
+To add a story, make a folder with its own `index.html` and `film.js`, add a poster to `posters/`, and add a line to the `STORIES` list at the top of `world.js`.

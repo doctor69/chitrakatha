@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stories</title>
+<meta name="claude:search" content="An illustrated story map: a bright animated land with mountains, a river and the sea, where each story has its own place. Pick a place, the camera flies there, and a scroll-driven animated film opens without leaving the page. A website preview, like a video game level menu for short films.">
+<meta name="description" content="Old stories told as moving pictures. Pick a place on the map and watch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit&family=Karla:wght@400;500;700&family=Newsreader:ital,opsz,wght@1,6..72,400..600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#26304D;--soft:#4A5470;--rhodo:#B02C46;--card:rgba(255,253,247,.94);--lift:0 22px 44px -22px rgba(30,46,80,.65)}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;overflow:hidden;color:var(--ink);background:#BFE0F4;font:400 1.05rem/1.5 'Karla',system-ui,sans-serif}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--rhodo);outline-offset:3px}
+#map{position:fixed;inset:0;width:100%;height:100%;display:block}
+header{position:fixed;z-index:2;left:clamp(18px,4vw,56px);top:clamp(16px,4vh,44px);max-width:min(74vw,30rem);pointer-events:none;transition:opacity .5s,transform .8s}
+h1{margin:0;font:italic 500 clamp(2.5rem,6.2vw,4.6rem)/.95 'Newsreader',Georgia,serif;letter-spacing:-.025em}
+header p{margin:.5em 0 0;font-size:1.15rem;max-width:26ch}
+.near header{opacity:0;transform:translateY(-14px)}
+.pill{display:inline-flex;align-items:center;gap:.5em;min-height:44px;padding:0 1.15em;border-radius:999px;background:var(--card);font-weight:500;box-shadow:var(--lift);transition:background .2s}
+.pill:hover{background:#fff}
+.pill svg,#watch svg{width:1em;height:1em;flex:none}
+#pause{position:fixed;z-index:3;right:clamp(12px,2.4vw,30px);top:clamp(12px,3vh,28px)}
+#pins button{position:fixed;left:0;top:0;z-index:1;min-height:32px;padding:.2em .85em .25em;border-radius:999px;background:var(--card);font-weight:500;font-size:.95rem;white-space:nowrap;box-shadow:var(--lift);transition:opacity .4s;will-change:transform}
+#pins button::after{content:"";position:absolute;left:50%;top:100%;width:12px;height:12px;margin:-7px 0 0 -6px;background:inherit;transform:rotate(45deg);border-radius:0 0 3px 0}
+#pins button:hover{background:#fff;color:var(--rhodo)}
+.near #pins button{opacity:0;pointer-events:none}
+/* the stories, floating along the bottom */
+#reel{position:fixed;z-index:2;left:0;right:0;bottom:0;display:flex;gap:14px;padding:14px clamp(14px,3vw,40px) clamp(16px,3.4vh,32px);justify-content:safe center;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;transition:opacity .4s,transform .6s}
+#reel::-webkit-scrollbar{display:none}
+.tile{flex:0 1 258px;min-width:204px;display:flex;align-items:center;gap:14px;padding:10px;text-align:left;border-radius:20px;background:var(--card);box-shadow:var(--lift);scroll-snap-align:center;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .2s}
+.tile:hover{transform:translateY(-8px);background:#fff}
+.tile img,.soon{flex:none;width:62px;height:82px;border-radius:12px;object-fit:cover;object-position:50% 60%}
+.words{min-width:0;display:block;line-height:1.25}
+.name{display:block;font:italic 500 1.32rem/1.2 'Newsreader',Georgia,serif;text-wrap:balance}
+.name[lang]{font:400 1.2rem/1.4 'Tiro Devanagari Sanskrit',serif}
+.en{display:block;color:var(--soft);font-size:.95rem}
+.next{display:inline-block;margin-top:4px;color:var(--rhodo);font-weight:500;font-size:.95rem}
+.near #reel{opacity:0;transform:translateY(40px);pointer-events:none;visibility:hidden;transition:opacity .4s,transform .6s,visibility 0s .4s}
+/* one place, one card */
+#place{position:fixed;z-index:2;left:clamp(16px,4vw,56px);top:50%;width:330px;transform:translate(-30px,-50%);opacity:0;visibility:hidden;transition:opacity .4s,transform .7s cubic-bezier(.2,.8,.2,1),visibility 0s .4s}
+.near #place{opacity:1;visibility:visible;transform:translate(0,-50%);transition-delay:.45s,.45s,0s}
+.film #place,.film #pause{opacity:0!important;pointer-events:none;transition-delay:0s!important}
+#card{padding:26px 26px 28px;border-radius:26px;background:var(--card);box-shadow:var(--lift)}
+#card h2{margin:0;font-weight:400}
+#card .name{font-size:2.3rem;line-height:1.08}
+#card .name[lang]{font-size:1.8rem;line-height:1.35}
+#card .en{font-size:1.05rem;margin-top:2px}
+#card p{margin:.7em 0 0;color:var(--soft);font-size:1.1rem;text-wrap:pretty}
+#card .note{color:var(--rhodo);font-weight:500}
+#watch{display:inline-flex;align-items:center;gap:.6em;min-height:50px;margin-top:20px;padding:0 1.6em;border-radius:999px;background:var(--rhodo);color:#fff;font-weight:700;font-size:1.1rem}
+#watch:hover{background:#97233A}
+nav{display:flex;gap:10px;margin-top:14px}
+nav .step{width:48px;padding:0;justify-content:center}
+#theatre{position:fixed;inset:0;z-index:5;opacity:0;pointer-events:none;transition:opacity .8s}
+#theatre.on{opacity:1;pointer-events:auto}
+#theatre iframe{width:100%;height:100%;border:0;display:block;background:#F8EEDD}
+@media (max-width:759px){
+  header p{font-size:1.05rem}
+  #reel{justify-content:flex-start;padding-inline:14vw}
+  .tile{flex:0 0 72vw}
+  #place{left:12px;right:12px;width:auto;top:auto;bottom:14px;transform:translateY(30px)}
+  .near #place{transform:none}
+  #card{padding:18px 20px 20px;border-radius:22px}
+  #card .name{font-size:1.8rem}#card .name[lang]{font-size:1.5rem}
+  #card p{font-size:1rem;margin-top:.4em}
+  #watch{margin-top:12px;width:100%;justify-content:center}
+}
+@media (max-height:520px){header p{display:none}#card{padding:14px 18px}#card p{font-size:1rem}.tile img,.soon{height:58px}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<canvas id="map" role="img"></canvas>
+<header>
+  <h1>Stories</h1>
+  <p>Old stories, told as moving pictures. Pick a place to begin.</p>
+</header>
+<button type="button" id="pause" class="pill"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor"/></svg><span></span></button>
+<div id="pins" aria-hidden="true"></div>
+<main id="reel" aria-label="Stories"></main>
+<section id="place" aria-live="polite">
+  <div id="card"></div>
+  <nav aria-label="Move around the map">
+    <button type="button" id="prev" class="pill step" aria-label="Previous story"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2.5 4.5 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" id="back" class="pill">Whole map</button>
+    <button type="button" id="nextp" class="pill step" aria-label="Next story"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5 11.5 8 6 13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </nav>
+</section>
+<div id="theatre"></div>
+<script src="shared/kit.js"></script>
+<script src="world.js"></script>
+</body>
+</html>
