@@ -1,13 +1,14 @@
-/* The map: one painted land with a river running through it. Every story has a place on it.
+/* The maps. The first is one painted land with a river running through it. Every story has a place on it.
    The camera flies between places; opening a story zooms in and fades to the film, with no page load.
+   A story with `inside` opens a second map instead of a film (see epic.js); both use the same camera and cards.
    World size is 4200 wide; sky runs up from y = 850 and grass runs down past y = 1500. */
 {
-const WORLD = { x0: 0, x1: 4200, y0: -520, y1: 1560 };
-const STORIES = [
+let WORLD = { x0: 0, x1: 4200, y0: -520, y1: 1560 };
+let STORIES = [
   { id: 'khasi', x: 660, y: 1010, w: 1050, name: 'बाहुनको खसी', lang: 'ne', en: "The Bahun's Goat", about: 'A man buys a goat. Three strangers swear it is something else.', film: true },
   { id: 'dust', x: 1640, y: 1310, w: 980, name: 'Dust', about: 'Twice, gold is left on the road. Twice, nobody picks it up.', film: true },
   { id: 'gita', x: 2080, y: 920, w: 1180, name: 'श्रीमद्भगवद्गीता', lang: 'sa', en: 'The Bhagavad Gita', about: 'Between two armies, Arjuna puts down his bow and asks Krishna why.', film: true },
-  { id: 'mahabharata', x: 2840, y: 1040, w: 1000, name: 'The Mahabharata', about: 'A king meets a river who is also a woman.', film: false },
+  { id: 'mahabharata', x: 2840, y: 1040, w: 1000, name: 'The Mahabharata', about: 'Five brothers, a hundred cousins, one throne. Told in 18 books.', film: true, inside: 'mahabharata' },
   { id: 'richness', x: 3620, y: 1160, w: 1050, name: 'Richness', about: 'Bob Marley is asked if he is rich. Lakshmi and Saraswati ask Krishna for a gift.', film: true },
 ];
 const $ = id => document.getElementById(id), cv = $('map'), ctx = cv.getContext('2d');
@@ -167,11 +168,11 @@ function world(t){
 let W = 0, H = 0, D = 1, quality = 1, dirty = true, still = false;
 const cam = { x: 2100, y: 520, s: .4 }; let flight = null, here = -1, look = -1, mouse = { x: 0, y: 0 }, mx = 0, my = 0;
 function size(){ W = innerWidth; H = innerHeight; D = Math.min(devicePixelRatio || 1, W < 700 ? 1.75 : 2, Math.sqrt(3.4e6/(W*H)))*quality; cv.width = Math.round(W*D); cv.height = Math.round(H*D); dirty = true; }
-const wide = () => Math.max(W/WORLD.x1, H/(WORLD.y1 - WORLD.y0));
+const wide = () => Math.max(W/(WORLD.x1 + (area.pad || 0)), H/(WORLD.y1 - WORLD.y0));
 function aim(i, close){ // where the camera should be: the whole land, or one place beside its card
   if(i < 0){ const s = wide(); return { x: 2100, y: WORLD.y1 - H/2/s, s }; }
-  const p = STORIES[i], card = $('card').getBoundingClientRect(), side = W >= 760, fw = side ? W - 400 : W, fh = side ? H : H - (card.height || 250) - 10, s = Math.max(wide()*1.15, Math.min(fw/p.w, fh/560, 2.2))*(close ? 2.4 : 1);
-  const y = p.y + (close ? 60 : 0); return { x: p.x - (side && !close ? 195/s : 0), y: close ? y : Math.min(y - (side ? 40/s : 0) + (side ? 0 : (H - fh)/2/s), WORLD.y1 + 240 - H/2/s), s };
+  const p = STORIES[i], card = $('card').getBoundingClientRect(), side = W >= 760, fw = side ? W - 400 : W, fh = side ? H : H - (card.height || 250) - 10, s = Math.max(wide()*1.15, Math.min(fw/p.w, fh/(p.h || 560), 2.2/(p.k || 1)))*(close ? 2.4 : 1);
+  const y = p.y + (close ? 60*(p.k || 1) : 0); return { x: p.x - (side && !close ? 195/s : 0), y: close ? y : Math.min(y - (side ? 40/s : 0) + (side ? 0 : (H - fh)/2/s), WORLD.y1 + (side || !area.id ? 240 : 760) - H/2/s), s };
 }
 function peek(i){ const a = aim(-1), half = W/2/a.s, p = STORIES[i]; return { x: Math.min(Math.max(p.x, half), WORLD.x1 - half), y: a.y, s: a.s }; }
 function fly(to, ms){ if(reduce) ms = 1; flight = { from: { ...cam }, to, t0: performance.now(), ms }; dirty = true; }
@@ -191,29 +192,50 @@ function frame(now){
   mx += (mouse.x - mx)*.05; my += (mouse.y - my)*.05;
   const s = cam.s, par = flight || W < 760 ? 0 : 14; let x = cam.x + mx*par/s, y = cam.y + my*par*.5/s; const hx = W/2/s; x = hx*2 >= WORLD.x1 ? WORLD.x1/2 : Math.min(Math.max(x, hx), WORLD.x1 - hx);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = BG; ctx.fillRect(0, 0, cv.width, cv.height); ctx.setTransform(D*s, 0, 0, D*s, D*(W/2 - x*s), D*(H/2 - y*s));
-  c = ctx; world(clock); labels(x, y, s);
+  c = ctx; area.draw(clock, { x0: x - hx, x1: x + hx, y0: y - H/2/s, y1: y + H/2/s }); labels(x, y, s);
 }
 function labels(x, y, s){ document.querySelectorAll('#pins button').forEach((b, i) => { const p = STORIES[i], px = ((p.pinx || p.x) - x)*s + W/2, py = (p.pin - y)*s + H/2; b.style.transform = `translate(${px.toFixed(1)}px,${py.toFixed(1)}px) translate(-50%,-100%)`; }); }
 [770, 988, 700, 690, 1010].forEach((y, i) => { STORIES[i].pin = y; }); STORIES[1].pinx = 1560;
 
-/* a story with no poster yet gets a still of its place */
-function stills(){ document.querySelectorAll('canvas.soon').forEach(q => { const p = STORIES[+q.closest('[data-i]').dataset.i], k = .47; c = q.getContext('2d'); c.setTransform(k, 0, 0, k, q.width/2 - p.x*k, q.height*.56 - (p.y - 60)*k); world(24); c = ctx; }); }
+/* ---------- the two lands ---------- */
+const HOME = { id: '', WORLD, PLACES: STORIES, draw: world, title: $('title').textContent, sub: $('sub').textContent };
+const EPIC = makeEpic({ sprite, tree, stroll, facing, flock, trail, pennant, bird, tufts: TUFTS, himal }); EPIC.pad = 1500; EPIC.PLACES.forEach(p => { p.film = !!p.src; });
+const LANDS = { mahabharata: EPIC }; let area = HOME;
+
+/* the small pictures on the second map's cards are cut from one painting of the whole land */
+let painting = null;
+function stills(){ const tiles = document.querySelectorAll('canvas.soon'); if(!tiles.length || !himal.complete) return; const k = .62, w = WORLD.x1*k, h = (WORLD.y1 - WORLD.y0)*k;
+  if(!painting){ painting = document.createElement('canvas'); painting.width = w; painting.height = h; c = painting.getContext('2d'); c.setTransform(k, 0, 0, k, 0, -WORLD.y0*k); area.draw(24, { x0: 0, x1: WORLD.x1, y0: WORLD.y0, y1: WORLD.y1 }); c = ctx; }
+  tiles.forEach(q => { const p = STORIES[+q.closest('[data-i]').dataset.i], g = q.getContext('2d'), v = 430*p.k; g.drawImage(painting, (p.x - v/2)*k, (p.y - v*.56 - WORLD.y0)*k, v*k, v*k, 0, 0, q.width, q.height); }); }
 
 /* ---------- the floating cards ---------- */
 const nameTag = p => `<span class="name"${p.lang ? ` lang="${p.lang}"` : ''}>${p.name}</span>${p.en ? `<span class="en">${p.en}</span>` : ''}`;
-$('pins').innerHTML = STORIES.map((p, i) => `<button type="button" data-i="${i}" tabindex="-1">${p.en || p.name}</button>`).join('');
-const art = p => p.film ? `<img src="posters/${p.id}.webp" alt="" width="600" height="900">` : `<canvas class="soon" width="186" height="246" aria-hidden="true"></canvas>`;
-$('reel').innerHTML = STORIES.map((p, i) => `<button type="button" class="tile" data-i="${i}">${art(p)}<span class="words">${nameTag(p)}${p.film ? '' : '<span class="next">Not made yet</span>'}</span></button>`).join('');
+const art = p => p.n ? `<canvas class="soon" width="144" height="144" aria-hidden="true"></canvas>` : `<img src="posters/${p.id}.webp" alt="" width="600" height="900">`;
+function furnish(){ // labels and cards for the land we are in
+  const books = area !== HOME; document.body.classList.toggle('epic', books); $('title').textContent = area.title; $('sub').textContent = area.sub; $('up').hidden = !books; $('reel').setAttribute('aria-label', area.title); $('reel').scrollLeft = 0; $('pins').toggleAttribute('aria-hidden', !books); if(!books) $('pins').setAttribute('aria-hidden', 'true');
+  $('pins').innerHTML = STORIES.map((p, i) => p.n ? `<button type="button" data-i="${i}" class="${p.film ? 'made' : ''}" aria-label="Book ${p.n}, ${p.name}${p.film ? '' : ', not made yet'}"><b>${p.n}</b><span>${p.name}</span></button>` : `<button type="button" data-i="${i}" tabindex="-1">${p.en || p.name}</button>`).join('');
+  $('reel').innerHTML = STORIES.map((p, i) => `<button type="button" class="tile" data-i="${i}">${art(p)}<span class="words">${p.n ? `<span class="book">Book ${p.n}</span>` : ''}${p.n ? `<span class="name">${p.name}</span>` : nameTag(p)}${p.film ? '' : '<span class="next">Not made yet</span>'}</span></button>`).join('');
+  stills();
+}
+function settle(to){ area = to; WORLD = to.WORLD; STORIES = to.PLACES; here = look = -1; flight = null; document.body.classList.remove('near'); furnish(); if(W < 760) look = 0; }
+let moving = 0;
+function travel(to, from, then){ // fly into the clouds, change the land, fly out over the new one
+  if(area === to) return then(); const id = ++moving; document.body.classList.add('travel'); if(from) fly(from, 1100);
+  setTimeout(() => { if(id !== moving) return; settle(to); then(); requestAnimationFrame(() => document.body.classList.remove('travel')); }, reduce ? 0 : from ? 1000 : 480);
+}
+const enter = (push = true) => travel(EPIC, () => aim(3, true), () => { Object.assign(cam, aim(0, true)); show(-1, push); fly(() => look >= 0 ? peek(look) : aim(-1), 2400); });
+const leave = (push = true) => travel(HOME, null, () => { Object.assign(cam, aim(3, true)); show(-1, push); fly(() => look >= 0 ? peek(look) : aim(-1), 2200); });
+$('up').onclick = () => leave();
 function show(i, push = true){
-  here = i; document.body.classList.toggle('near', i >= 0);
-  if(i >= 0){ const p = STORIES[i]; $('card').innerHTML = `<h2>${nameTag(p)}</h2><p>${p.about}</p>${p.film ? `<button type="button" id="watch"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2 13 8l-9 5.8z" fill="currentColor"/></svg>Watch</button>` : '<p class="note">Not made yet.</p>'}`; if(p.film) $('watch').onclick = () => watch(i); }
-  $('map').setAttribute('aria-label', i >= 0 ? `${STORIES[i].en || STORIES[i].name}, its place on the map` : 'An animated land with a river, mountains and the sea, where each story has its place');
-  look = -1; fly(() => aim(i), 1700); if(push) route(i >= 0 ? STORIES[i].id : '');
+  const near = here; here = i; if(i < 0 && near >= 0 && W < 760) $('reel').children[near].scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'instant' }); document.body.classList.toggle('near', i >= 0);
+  if(i >= 0){ const p = STORIES[i]; $('card').innerHTML = `${p.n ? `<span class="book">Book ${p.n} of ${STORIES.length}</span>` : ''}<h2>${nameTag(p)}</h2><p>${p.about}</p>${p.film ? `<button type="button" id="watch"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2 13 8l-9 5.8z" fill="currentColor"/></svg>${p.inside ? 'Start' : 'Watch'}</button>` : '<p class="note">Not made yet.</p>'}`; if(p.film) $('watch').onclick = () => p.inside ? enter() : watch(i); }
+  $('map').setAttribute('aria-label', i >= 0 ? `${STORIES[i].en || STORIES[i].name}, its place on the map` : area !== HOME ? 'An animated land where each of the eighteen books of the Mahabharata has its place along a road, from the river to heaven' : 'An animated land with a river, mountains and the sea, where each story has its place');
+  look = i < 0 && W < 760 ? Math.max(0, near) : -1; fly(() => i < 0 && look >= 0 ? peek(look) : aim(i), 1700); if(push) route(area === HOME ? (i >= 0 ? STORIES[i].id : '') : area.id + '/' + (i >= 0 ? STORIES[i].id : 'map'));
 }
 function route(h){ if(location.hash.slice(1) !== h) try { history.pushState(null, '', h ? '#' + h : location.pathname + location.search); } catch { location.hash = h; } }
 function watch(i, push = true){
-  if(open) return; const p = STORIES[i]; here = i; document.body.classList.add('near', 'film'); fly(() => aim(i, true), 1500); if(push) route(p.id + '-film');
-  const f = document.createElement('iframe'); f.title = p.en || p.name; f.allow = 'fullscreen'; f.src = p.id + '/index.html'; $('theatre').replaceChildren(f);
+  if(open) return; const p = STORIES[i]; here = i; document.body.classList.add('near', 'film'); fly(() => aim(i, true), 1500); if(push) route((area.id && area.id + '/') + p.id + '-film');
+  const f = document.createElement('iframe'); f.title = p.en || p.name; f.allow = 'fullscreen'; f.src = p.src || p.id + '/index.html'; $('theatre').replaceChildren(f);
   open = { i, t: performance.now(), shown: false };
 }
 function reveal(){ const o = open; if(!o) return; setTimeout(() => { if(open !== o) return; $('theatre').classList.add('on'); $('theatre').firstChild.focus(); setTimeout(() => { if(open === o) o.shown = true; }, 900); }, Math.max(0, 1150 - (performance.now() - o.t))); }
@@ -229,12 +251,14 @@ const turn = d => show((here + d + STORIES.length) % STORIES.length);
 $('prev').onclick = () => turn(-1); $('nextp').onclick = () => turn(1); $('back').onclick = () => show(-1);
 function motion(on){ still = !on; dirty = true; $('pause').querySelector('path').setAttribute('d', on ? 'M4 2.5h3v11H4zM9 2.5h3v11H9z' : 'M4 2.2 13 8l-9 5.8z'); $('pause').querySelector('span').textContent = on ? 'Pause' : 'Play'; }
 $('pause').onclick = () => motion(still);
-addEventListener('keydown', e => { if(open) return; if(e.key === 'ArrowRight') here < 0 ? show(0) : turn(1); else if(e.key === 'ArrowLeft') here < 0 ? show(STORIES.length - 1) : turn(-1); else if(e.key === 'Escape' && here >= 0) show(-1); });
+addEventListener('keydown', e => { if(open) return; if(e.key === 'ArrowRight') here < 0 ? show(0) : turn(1); else if(e.key === 'ArrowLeft') here < 0 ? show(STORIES.length - 1) : turn(-1); else if(e.key === 'Escape'){ if(here >= 0) show(-1); else if(area !== HOME) leave(); } });
 addEventListener('pointermove', e => { if(e.pointerType === 'mouse') mouse = { x: e.clientX/W*2 - 1, y: e.clientY/H*2 - 1 }; });
 addEventListener('resize', size);
-function follow(){ const h = location.hash.slice(1), film = h.endsWith('-film'), i = STORIES.findIndex(p => p.id === h.replace('-film', '')); if(film && i >= 0 && STORIES[i].film){ if(!open) watch(i, false); } else if(open) close(false); else if(i !== here) show(i, false); }
+function follow(){ const [a, b] = location.hash.slice(1).split('/'), to = b && LANDS[a] || HOME, h = b || a, film = h.endsWith('-film'), id = h.replace('-film', '');
+  const go = () => { const i = STORIES.findIndex(p => p.id === id); if(film && i >= 0 && STORIES[i].film && !STORIES[i].inside){ if(!open) watch(i, false); } else if(open) close(false); else if(i !== here) show(i, false); };
+  if(area === to) return go(); if(open) close(false); travel(to, null, () => { Object.assign(cam, aim(-1)); go(); }); }
 addEventListener('popstate', follow); addEventListener('hashchange', follow);
 
-size(); Object.assign(cam, aim(-1)); motion(!reduce); if(W < 760) look = 0; if(himal.complete) stills(); if(location.hash) follow(); requestAnimationFrame(frame);
-window.mapState = () => ({ here, look, still, open: !!open, cam: { ...cam }, clock });
+furnish(); size(); Object.assign(cam, aim(-1)); motion(!reduce); if(W < 760) look = 0; if(location.hash) follow(); requestAnimationFrame(frame);
+window.mapState = () => ({ area: area.id, here, look, still, open: !!open, cam: { ...cam }, clock });
 }

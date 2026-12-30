@@ -13,7 +13,17 @@ Whole stories, told as moving pictures. *Chitrakatha* means "picture story".
 | [![Three men wait behind a rock as a man walks by with a goat on his shoulders](readme/khasi.webp)](https://doctor69.github.io/chitrakatha/khasi/)<br>**बाहुनको खसी (The Bahun's Goat)**<br>A man buys a goat. Three strangers swear it is something else. | [![A man walks a mountain road toward a glowing bag of gold](readme/dust.webp)](https://doctor69.github.io/chitrakatha/dust/)<br>**Dust**<br>Twice, gold is left on the road. Twice, nobody picks it up. |
 | [![Two elders stand before their army, then Arjuna and Krishna ride out in the chariot](readme/gita.webp)](https://doctor69.github.io/chitrakatha/gita/)<br>**श्रीमद्भगवद्गीता (The Bhagavad Gita)**<br>Between two armies, Arjuna puts down his bow and asks Krishna why. | [![Lakshmi and Saraswati stand on lotuses beside Krishna as light passes between them](readme/richness.webp)](https://doctor69.github.io/chitrakatha/richness/)<br>**Richness**<br>Bob Marley is asked if he is rich. Lakshmi and Saraswati ask Krishna for a gift. |
 
-Next: **The Mahabharata**, in episodes.
+## The Mahabharata
+
+[![A second map: eighteen numbered places along one road, from a river palace, through battlefields and forests, up a snowy mountain to a golden city in the clouds](readme/epic.webp)](https://doctor69.github.io/chitrakatha/#mahabharata/map)
+
+**Five brothers, a hundred cousins, one throne.** The Mahabharata has a map of its own, with its 18 books as places along one road, from the river to heaven.
+
+**[Book 1: The Beginning](https://doctor69.github.io/chitrakatha/#mahabharata/1)** is ready to watch, in four parts. The other books are on the map and still to be made.
+
+[![Two archers face each other in an arena in front of a cheering crowd](readme/mahabharata.webp)](https://doctor69.github.io/chitrakatha/#mahabharata/1)
+
+It is retold in our own words from K. M. Ganguli's English translation (1883–1896), which is in the public domain.
 
 ## Watching
 
@@ -28,10 +38,11 @@ Plain HTML and JavaScript, drawn on a canvas. There is nothing to install or bui
 
 | Path | What it holds |
 |---|---|
-| `index.html`, `world.js` | The map, its places and the camera |
+| `index.html`, `world.js` | The first map, its places and the camera |
+| `epic.js` | The Mahabharata's map and its 18 places |
 | `shared/player.js` | Play, Pause and the bar, used by every film |
 | `shared/kit.js` | Characters and drawing helpers for the map |
-| `khasi/`, `dust/`, `gita/`, `richness/` | One folder per film |
+| `khasi/`, `dust/`, `gita/`, `richness/`, `mahabharata/` | One folder per film |
 | `img/`, `posters/` | Backgrounds and story cards |
 
 To run it on your own computer:
