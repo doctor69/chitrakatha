@@ -17,12 +17,12 @@ Whole stories, told as moving pictures. *Chitrakatha* means "picture story".
 
 [![A second map: eighteen numbered places along one road, from a river palace, through battlefields and forests, up a snowy mountain to a golden city in the clouds](readme/epic.webp)](https://doctor69.github.io/chitrakatha/#mahabharata/map)
 
-**Five brothers, a hundred cousins, one throne.** The Mahabharata has a map of its own, with its 18 books as places along one road, from the river to heaven.
+**Five brothers, a hundred cousins, one throne.** The Mahabharata has a map of its own, with its 18 books as places along one road, from the river to heaven, and the Harivamsa, the life of Krishna, still to come as a bonus 19th.
 
 Ready to watch:
 
-- **[Book 1: The Beginning](https://doctor69.github.io/chitrakatha/#mahabharata/1)**, in four parts
-- **[Book 2: The Assembly Hall](https://doctor69.github.io/chitrakatha/#mahabharata/2)**, in three parts
+- **[Book 1: The Beginning](https://doctor69.github.io/chitrakatha/#mahabharata/1)**
+- **[Book 2: The Assembly Hall](https://doctor69.github.io/chitrakatha/#mahabharata/2)**
 
 The other books are on the map and still to be made.
 
@@ -44,7 +44,7 @@ Plain HTML and JavaScript, drawn on a canvas. There is nothing to install or bui
 | Path | What it holds |
 |---|---|
 | `index.html`, `world.js` | The first map, its places and the camera |
-| `epic.js` | The Mahabharata's map and its 18 places |
+| `epic.js` | The Mahabharata's map and its 19 places |
 | `shared/player.js` | Play, Pause and the bar, used by every film |
 | `shared/kit.js` | Characters and drawing helpers for the map |
 | `khasi/`, `dust/`, `gita/`, `richness/`, `mahabharata/` | One folder per film |

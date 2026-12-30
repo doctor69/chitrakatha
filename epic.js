@@ -1,5 +1,5 @@
 /* The second map: the Mahabharata as one land, crossed from the river to heaven.
-   Its 18 books are 18 places along one road: front row left to right, middle row right to left,
+   Its 18 books are 18 places along one road, with the Harivamsa, the 19th and a bonus, up a side path: front row left to right, middle row right to left,
    back row left to right, then up the mountains and into the sky.
    To open a book, set its `src` to the film's address. Without a src it reads "Not made yet". */
 const makeEpic = ({ sprite, tree, stroll, facing, flock, trail, pennant, bird, tufts, himal }) => {
@@ -23,7 +23,9 @@ const BOOKS = [
   ['The Clubs', 'Mausala Parva', 'The end of Krishna’s people.', 3240, 720, .58],
   ['The Great Journey', 'Mahaprasthanika Parva', 'Five brothers, Draupadi and a dog walk north.', 3010, 300, .5],
   ['The Ascent to Heaven', 'Svargarohana Parva', 'Who is waiting there?', 2320, -270, .62],
-].map(([name, en, about, x, y, k], i) => ({ id: String(i + 1), n: i + 1, name, en, about, x, k, ground: y, y: y - 110*k, pin: y - [318, 240, 250, 230, 250, 215, 225, 235, 215, 235, 200, 300, 270, 215, 250, 300, 190, 330][i]*k, w: 760*k, h: 470*k, src: '' }));
+  ['Harivamsa', 'The family of Krishna', 'The life of Krishna, from the cowherds’ village to his city by the sea.', 1560, 430, .58],
+].map(([name, en, about, x, y, k], i) => ({ id: String(i + 1), n: i + 1, name, en, about, x, k, ground: y, y: y - 110*k, pin: y - [318, 240, 250, 230, 250, 215, 225, 235, 215, 235, 200, 300, 270, 215, 250, 300, 190, 330, 300][i]*k, w: 760*k, h: 470*k, src: '' }));
+BOOKS[18].bonus = true;
 BOOKS[0].src = 'mahabharata/index.html'; BOOKS[1].src = 'mahabharata/index.html?book=2';
 
 const local = (b, fn) => { c.save(); c.translate(b.x, b.ground); c.scale(b.k, b.k); fn(); c.restore(); };
@@ -93,6 +95,13 @@ const SCENE = [
     snow(0, [[0, '#FFFFFF'], [.55, '#EDF3FB'], [1, 'rgba(214,226,242,0)']]); snow(46, [[.3, 'rgba(176,200,230,.55)'], [1, 'rgba(176,200,230,0)']]); trail([[-400, 44], [-180, 22], [60, 4], [250, -44], [400, -116]], 14, '#DCE6F2'); const path = u => { const x = lerp(-330, 330, u); return [x, x < 60 ? lerp(38, 4, seg(x, -400, 60)) : lerp(4, -92, seg(x, 60, 360))]; }; const u0 = (t*.012) % 1; c.globalAlpha = seg(u0, 0, .06)*(1 - seg(u0, .94, 1)); for(let i=5;i>=0;i--){ const u = clamp(lerp(.36, .98, u0) - i*.068), [x, y] = path(u); if(i === 1) lady(x, y, .72, 1, { t, ph: t*3.4 + i, sari: '#F2F0F6' }); else man(x, y, .74, 1, { skin: ['#A87048', '', '#B07850', '#9A6440', '#B07850', '#A87048'][i], cloth: ['#FFF6E0', '', '#E8D0A0', '#D8DCE8', '#E0C8B0', '#CFE0D8'][i], shawl: ['#E8862E', '', '#B02C46', '#3E6DB4', '#5E9A5A', '#8A5AA0'][i], ph: t*3.4 + i, stick: i === 0 }); } const [dx, dy] = path(clamp(lerp(.36, .98, u0) - 6*.068)); c.save(); c.translate(dx, dy - 20); c.scale(.8, .8); beast('dog', t); c.restore(); c.globalAlpha = 1; for(let i=0;i<34;i++){ const r = rng(i + 12), x = -420 + ((r()*900 + t*(14 + r()*16)) % 900), y = -280 + ((r()*380 + t*(22 + r()*20)) % 380); c.globalAlpha = .9*(1 - seg(y, 40, 100)); oval(x, y, 3 + r()*2, 3 + r()*2, '#FFFFFF'); } c.globalAlpha = 1; },
   t => { // 18 heaven
     glow(0, -120, 520, 'rgba(255,236,170,.95)'); c.save(); c.translate(0, -130); c.rotate(t*.02); { const ray = c.createRadialGradient(0, 0, 60, 0, 0, 470); ray.addColorStop(0, 'rgba(255,248,214,.6)'); ray.addColorStop(1, 'rgba(255,248,214,0)'); for(let i=0;i<14;i++){ c.rotate(TAU/14); poly(ray, [0, 0], [-34, -470], [34, -470]); } } c.restore(); puff(0, 30, 860, 1, 1); dome(-160, 0, 36, 110, '#FFF0CE', '#F6CE6E'); dome(160, 0, 36, 110, '#FFF0CE', '#F6CE6E'); dome(-86, 0, 46, 160, '#FFF6E0', '#F6CE6E'); dome(86, 0, 46, 160, '#FFF6E0', '#F6CE6E'); dome(0, 0, 70, 200, '#FFFBEE', '#F2C04E'); c.fillStyle = '#FFE9B4'; c.beginPath(); c.moveTo(-26, 0); c.lineTo(-26, -46); c.arc(0, -46, 26, Math.PI, 0); c.lineTo(26, 0); c.fill(); for(let i=0;i<5;i++){ c.fillStyle = i % 2 ? '#FFF6DC' : '#F2D898'; c.fillRect(-60 - i*12, i*11, 120 + i*24, 12); } puff(-300, 70, 560, 0, 1); puff(290, 76, 580, 2, 1); man(-14, 60, .86, 1, { skin: '#A87048', cloth: '#FFFFFF', shawl: '#E8862E' }); c.save(); c.translate(-76, 46); c.scale(.8, .8); beast('dog', t); c.restore(); puff(30, 150, 760, 3, .95); for(let i=0;i<4;i++) bird(Math.cos(t*.35 + i*1.6)*330, -250 + Math.sin(t*.35 + i*1.6)*50, 1.1, t*7 + i, '#FFFFFF'); },
+  t => { // 19 Krishna holds up a hill to keep the rain off the village
+    const lift = Math.sin(t*.9)*3; c.fillStyle = vgrad([[0, '#BFE08E'], [.6, '#9CCB66'], [1, 'rgba(156,203,102,0)']], -30, 130); c.beginPath(); c.moveTo(-430, 120); c.bezierCurveTo(-330, 20, -190, -14, 0, -16); c.bezierCurveTo(200, -14, 330, 20, 430, 120); c.fill();
+    puff(-190, -330, 330, 1, .95); puff(180, -336, 360, 2, .95); puff(0, -356, 340, 0, .95);
+    c.strokeStyle = 'rgba(120,170,214,.75)'; c.lineWidth = 2.4; c.lineCap = 'round'; c.beginPath(); for(let i=0;i<46;i++){ const r = rng(i + 90), x = -300 + r()*600, top = Math.abs(x) < 205 ? -250 + Math.abs(x)*.42 : 6, y = -320 + ((r()*330 + t*260) % 330); if(y < top - 16){ c.moveTo(x, y); c.lineTo(x - 4, y + 15); } } c.stroke();
+    c.save(); c.translate(0, lift); c.fillStyle = vgrad([[0, '#8CC25C'], [1, '#5E9A48']], -270, -150); c.beginPath(); c.moveTo(-214, -156); c.bezierCurveTo(-190, -206, -120, -216, -84, -248); c.bezierCurveTo(-40, -284, 40, -280, 78, -246); c.bezierCurveTo(120, -214, 192, -206, 214, -156); c.fill(); poly('#A8794E', [-214, -156], [214, -156], [160, -138], [96, -146], [40, -130], [-30, -142], [-92, -130], [-160, -142]); [[-120, -206, .2, 0], [-52, -252, .2, 1], [34, -262, .22, 2], [112, -214, .2, 0]].forEach(q => tree(...q, t)); c.strokeStyle = 'rgba(214,240,250,.95)'; c.lineWidth = 6; c.beginPath(); c.moveTo(64, -240); c.quadraticCurveTo(78, -210, 72, -160); c.stroke(); c.restore();
+    glow(0, -70, 130, 'rgba(255,230,150,.75)'); krishna(0, 0, .98, { t, reins: false }); line(KRISHNA, 7, [-7, -82], [-20, -106], [-14, -132 + lift]);
+    cow(-124, 12, .72, 1, t, '#FFFFFF'); cow(134, 14, .74, -1, t + 4, '#EBD6B8'); lady(-66, 10, .66, 1, { t, sari: '#D8674A' }); lady(74, 8, .64, -1, { t: t + 1, sari: '#3E8E6A' }); man(-178, 22, .66, 1, { skin: '#A87048', cloth: '#F2D46A', stick: true }); man(192, 24, .64, -1, { skin: '#B07850', cloth: '#FFF6E0' }); },
 ];
 
 /* ---------- the land they stand on ---------- */
@@ -123,6 +132,7 @@ function draw(t, v){
   c.fillStyle = vgrad([[0, '#B6D888'], [.35, '#9ACB64'], [1, '#79AE4A']], 860, 1620); c.beginPath(); c.moveTo(-900, 905); for(let x=-900;x<=5100;x+=60) c.lineTo(x, 890 - Math.sin(x*.002 + 1)*20 - Math.sin(x*.006)*7); c.lineTo(5100, 3600); c.lineTo(-900, 3600); c.fill();
   c.save(); c.globalAlpha = .8; c.drawImage(tufts.q, 0, 900, tufts.w, tufts.h); c.drawImage(tufts.q, 0, 540, 2700, 330); if(v.y1 > 1620) c.drawImage(tufts.q, 0, 1600, tufts.w, tufts.h); c.restore();
   river(t); trail(ROAD.slice(12), 24, '#EBD6A2'); trail(ROAD.slice(4, 15), 36, '#EBD6A2'); trail(ROAD.slice(0, 7), 52, '#EBD6A2'); trail(ROAD.slice(12), 13, '#F6E8C2'); trail(ROAD.slice(4, 15), 20, '#F6E8C2'); trail(ROAD.slice(0, 7), 30, '#F6E8C2');
+  trail([[1500, 750], [1580, 690], [1490, 620], [1560, 540], [1556, 470]], 13, '#EBD6A2'); trail([[1500, 750], [1580, 690], [1490, 620], [1560, 540], [1556, 470]], 7, '#F6E8C2'); if(seen(BOOKS[18].x, 300, 320)) local(BOOKS[18], () => SCENE[18](t));
   if(seen(BOOKS[16].x, 270, 320)) local(BOOKS[16], () => SCENE[16](t));
   const wood = (a, b) => WOODS.forEach(w => { if(w[1] >= a && w[1] < b && seen(w[0], w[1] - 100, 300)) tree(...w, t); }), put = (a, b) => { for(let i=a;i<b;i++) if(seen(BOOKS[i].x, BOOKS[i].ground - 100*BOOKS[i].k, 420*BOOKS[i].k)) local(BOOKS[i], () => SCENE[i](t)); };
   wood(0, 700); put(11, 16); wood(700, 1000); put(5, 11); wood(1000, 1400); put(0, 5);

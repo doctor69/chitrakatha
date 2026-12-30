@@ -6,8 +6,8 @@
 let T = 0;
 /* the books: more are added as they are made; each one's files load when it is opened */
 const BOOKS = [
-  { title: 'The beginning', files: ['part-1.js', 'part-2.js', 'part-3.js', 'part-4.js'] },
-  { title: 'The assembly hall', files: ['halls.js', 'book-2/part-1.js', 'book-2/part-2.js', 'book-2/part-3.js'] },
+  { title: 'The beginning', files: ['halls.js', 'stage.js', 'book-1/students.js', 'book-1/half-a-life.js', 'book-1/ocean-of-milk.js', 'book-1/garuda.js', 'book-1/snake-sacrifice.js', 'book-1/island-child.js', 'book-1/shakuntala.js', 'book-1/kacha.js', 'book-1/yayati.js', 'part-1.js', 'part-2.js', 'part-3.js', 'part-4.js'] },
+  { title: 'The assembly hall', files: ['halls.js', 'stage.js', 'book-2/part-1.js', 'book-2/part-2.js', 'book-2/part-3.js'] },
 ];
 let PARTS = []; // the parts of the book that is open
 const PLACES = []; // places that a book adds to the land
@@ -60,7 +60,7 @@ function load(i){
     if(d.title){ add('p', 'sub', d.title); add('h1', '', d.big); if(d.end){ const b = add('button', 'go', d.label); b.type = 'button'; b.onclick = () => go(d.go, d.book); } } else { if(d.who) add('p', 'who', d.who); if(d.voice) add('p', 'shout', d.voice); add('p', 'say', d.text || d.count); } host.appendChild(el); d.el = el; d.on = false; }));
   shrink(); menuLabel(); document.title = `The Mahabharata: ${P.title}`;
 }
-const script = src => new Promise((ok, no) => { const e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = () => no(new Error('Could not load ' + src)); document.head.append(e); });
+const HAVE = {}, script = src => HAVE[src] ||= new Promise((ok, no) => { const e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = () => no(new Error('Could not load ' + src)); document.head.append(e); });
 async function open(b){ if(!BOOKS[b].parts){ PARTS = []; for(const f of BOOKS[b].files) await script(f); BOOKS[b].parts = PARTS; } PARTS = BOOKS[b].parts; book = b; buildMenu(); }
 let moving = false;
 async function go(i, b = book){ if(moving) return; moving = true; play(false); veilEl.classList.add('on'); await new Promise(r => setTimeout(r, reduce ? 0 : 420));
@@ -84,10 +84,10 @@ function frame(clock){
   shown = reduce || Math.abs(target - shown) > 6 ? target : shown + (target - shown)*.12;
   let i = S.findIndex(q => shown >= q.a && shown < q.b); if(i < 0) i = S.length - 1; const q = S[i], at = clamp((shown - q.a)/q.len), k = q.marks ? beatAt(q, at) : at;
   camera(shown); lean(q, at); if(q.lightFn) setLight(...q.lightFn(k)); else setLight(q.light[0], q.light[1], ease(clamp(k/(q.lightBy || 1))));
-  const se = q.season || ['green', 'green']; season.a = se[0]; season.b = se[1]; season.k = ease(clamp(k/(q.seasonBy || .7))); season.burn = q.burn ? q.burn(k) : 0; built.k = q.built ? q.built(k) : 1; lac.burn = q.lac ? q.lac(k) : 0; wheel.hit = q.hit ? q.hit(k) : 0; wheel.on = !!q.hit; if(typeof halls === 'object') Object.assign(halls, { maya: q.maya ? q.maya(k) : 1, broken: q.broken ? q.broken(k) : 0, open: q.open ? q.open(k) : 0 });
+  const se = q.season || ['green', 'green']; season.a = se[0]; season.b = se[1]; season.k = ease(clamp(k/(q.seasonBy || .7))); season.burn = q.burn ? q.burn(k) : 0; built.k = q.built ? q.built(k) : 1; lac.burn = q.lac ? q.lac(k) : 0; wheel.hit = q.hit ? q.hit(k) : 0; wheel.on = !!q.hit; if(typeof landOpt === 'object') landOpt.milk = q.milk ? q.milk(k) : 0; Object.assign(halls, { maya: q.maya ? q.maya(k) : 1, broken: q.broken ? q.broken(k) : 0, open: q.open ? q.open(k) : 0 });
   c.globalAlpha = 1; drawSky(t); if(cam.y > -900) mountains(.95); clouds(t, 1);
   if(sy(480) < H){ hills(); land(); flock(t, 9, 300, 250, 46, .8); flock(t, 5, 1700, 330, 34, .6, '#8A9AB0'); bank(t); city(t); newCity(t); village(t); hermitage(t); well(t); arena(t); lacHouse(t); hallOfDrupada(t); potter(t); PLACES.forEach(f => f(t)); if(q.bank) q.bank(k, t); const dry = q.dry ? q.dry(k) : 0, stone = q.floor ? q.floor(k) : 0; if(stone < 1) river(t, { dam: q.dam ? q.dam(k) : 0, dry }); if(stone > 0) polished(t, stone, q.stone); if(cam.y < 900 && !stone) ducks(t, dry); if(!stone && (!dry || cam.x < 1900)) lilies(t, dry); land(); if(q.water) q.water(k, t); if(cam.y < 800 && !stone) reeds(t, q.dry ? 1 - Math.min(1, dry*3) : 1); }
-  else { land(); if(q.water) q.water(k, t); }
+  else { land(); if(q.sky) q.bank(k, t); if(q.water) q.water(k, t); }
   if(q.over) q.over(k, t);
   flat(); c.fillStyle = lightNow[6]; c.fillRect(0, 0, W, H); placeCards(q, at); cue.style.opacity = !reduce ? 0 : clamp(1 - shown/.4);
 }
