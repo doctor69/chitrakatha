@@ -37,7 +37,7 @@ const kal19 = (x, y, t, o = {}) => { const s = o.s || 1, h = Math.round((o.heads
 const DEM19 = ['asura', 'tara19d', 'viroc19', 'khara19', 'vara19'], GOD19 = ['indra', 'agni', 'vayu', 'varuna', 'kubera'];
 const row19 = (L, x, y, n, step, t, o = {}) => { for(let i=0;i<n;i++) act(L[i % L.length], x + i*step, y + (i % 2)*7, { id: 'rw' + i + L[0], s: .78, dir: o.dir || 1, walk: o.walk || 0, ph: t*5 + i, ...(o.f ? o.f(i) : {}) }); };
 /* a kadamba tree with its round orange flowers */
-const kadam19 = (x, y, s, t) => { tree(x, y, s, .5, t); for(let i=0;i<16;i++){ const a = i*2.4, r = 20 + (i % 5)*17; c.fillStyle = i % 2 ? '#F6B03A' : '#F08A3A'; c.beginPath(); c.arc(x + Math.cos(a)*r*s*1.25, y - 168*s + Math.sin(a)*r*s*.62, 6*s, 0, TAU); c.fill(); } };
+const kadam19 = (x, y, s, t) => { tree(x, y, s, 1, t); for(let i=0;i<16;i++){ const a = i*2.4, r = 20 + (i % 5)*17; c.fillStyle = i % 2 ? '#F6B03A' : '#F08A3A'; c.beginPath(); c.arc(x + Math.cos(a)*r*s*1.25, y - 168*s + Math.sin(a)*r*s*.62, 6*s, 0, TAU); c.fill(); } };
 /* the village: huts, cows, a churn. The wood: peacocks and cows */
 const VRJ19 = (o = {}) => VILL12({ ...o, back: (k, t, X, Y) => { hut(X - 300, 700, 1, '#F0D8A0'); hut(X + 310, 700, 1, '#E8C88A'); cow(X - 215, 698, .72, t, 0, '#FFFDF6'); if(o.back) o.back(k, t, X, Y); } });
 const VRN19 = (o = {}) => MEAD12({ ...o, back: (k, t, X, Y) => { if(o.hill) { const h = o.hill(k); hill19(X + h[0], h[1], h[2], t); } cow(X - 300, 700, .74, t, 0, '#E8C8A0'); cow(X + 250, 698, .7, t + 2, 0, '#FFFDF6'); if(o.pea !== 0) peacock9(X + 330, 704, .62, t); if(o.back) o.back(k, t, X, Y); } });
