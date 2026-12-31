@@ -8,11 +8,11 @@
      mood   calm, love, sorrow, heaven, tense, merry: the scale and phrases of the flute
      music  how loud the flute and drone are (1 if left out)
      at     single sounds, each at one moment of the scene
-     band   the old cinema piano instead of flute and drone: waltz, march, stars, lull, mystery, chase, palace
-     beds   river, wind, rain, storm, air, wheels, birds, crickets, hooves, oar, arrows, fire, sea, battle, guitar, crowd, forge: 0..1, or a function of k
+     band   the old cinema piano instead of flute and drone: waltz, march, stars, lull, mystery, chase, palace, reel
+     beds   river, wind, rain, storm, air, wheels, birds, crickets, hooves, oar, arrows, fire, sea, battle, guitar, crowd, forge, train: 0..1, or a function of k
      now and then: cow, elephant, snake, cat, thunder: how much of it is in the picture; it calls every so often */
 const Sound = (() => {
-const BEDS = ['river', 'wind', 'rain', 'storm', 'air', 'wheels', 'birds', 'crickets', 'hooves', 'oar', 'arrows', 'fire', 'sea', 'battle', 'guitar', 'crowd', 'forge', 'cow', 'elephant', 'snake', 'cat', 'thunder'];
+const BEDS = ['river', 'wind', 'rain', 'storm', 'air', 'wheels', 'birds', 'crickets', 'hooves', 'oar', 'arrows', 'fire', 'sea', 'battle', 'guitar', 'crowd', 'forge', 'train', 'cow', 'elephant', 'snake', 'cat', 'thunder'];
 let key = 0; // each part has its own key
 const SA = 293.66, hz = n => SA*2**((n + key)/12);
 const PHRASES = { // [steps above Sa, beats]
@@ -32,6 +32,7 @@ const BAND = {
   lull: { beat: .62, meter: 3, run: true, up: 12, soft: .7, bars: [['5M', [9,2],[5,1]], ['5M', [12,3]], ['10M', [14,2],[10,1]], ['5M', [9,3]], ['7m', [10,1],[9,1],[7,1]], ['07', [4,2],[7,1]], ['5M', [5,2],[9,1]], ['07', [7,3]], ['5M', [9,2],[5,1]], ['2m', [14,3]], ['10m', [13,2],[10,1]], ['5M', [9,3]], ['07', [10,1],[7,1],[4,1]], ['5M', [5,3]]] },
   mystery: { beat: .36, meter: 4, bars: [['9m', [9,1],[null,1],[12,1],[null,1]], ['9m', [11,.5],[12,.5],[11,.5],[9,.5],[8,2]], ['11o', [11,1],[null,1],[14,1],[null,1]], ['47', [12,.5],[11,.5],[8,1],[4,2]], ['9m', [9,1],[null,1],[16,1],[null,1]], ['2m', [17,.5],[16,.5],[14,.5],[12,.5],[14,2]], ['47', [11,.5],[12,.5],[14,1],[8,2]], ['9m', [9,3],[null,1]], ['5M', [12,1],[null,1],[17,1],[null,1]], ['8o', [16,.5],[17,.5],[16,.5],[14,.5],[13,2]], ['9m', [12,1],[16,1],[21,1],[16,1]], ['47', [20,2],[16,2]]] },
   chase: { beat: .19, meter: 4, bars: [['9m', [21,.5],[20,.5],[21,.5],[23,.5],[24,1],[21,1]], ['9m', [16,.5],[17,.5],[16,.5],[15,.5],[16,2]], ['2m', [17,.5],[16,.5],[17,.5],[19,.5],[21,1],[17,1]], ['47', [20,1],[23,1],[16,2]], ['9m', [21,.5],[20,.5],[21,.5],[23,.5],[24,1],[28,1]], ['2m', [26,.5],[24,.5],[23,.5],[21,.5],[26,2]], ['47', [23,.5],[21,.5],[20,.5],[18,.5],[16,1],[20,1]], ['9m', [21,2],[9,2]], ['0M', [24,1],[19,.5],[16,.5],[24,1],[19,1]], ['77', [23,1],[19,.5],[14,.5],[23,2]], ['11o', [20,.5],[21,.5],[22,.5],[23,.5],[24,.5],[25,.5],[26,.5],[27,.5]], ['47', [28,1],[23,1],[20,1],[16,1]]] },
+  reel: { beat: .23, meter: 4, bars: [['7M', [19,.5],[21,.5],[23,1],[19,1],[14,1]], ['7M', [19,.5],[21,.5],[23,.5],[26,.5],[23,2]], ['0M', [24,.5],[23,.5],[21,.5],[19,.5],[16,1],[19,1]], ['27', [21,.5],[23,.5],[21,.5],[18,.5],[14,2]], ['7M', [19,.5],[21,.5],[23,1],[26,1],[23,1]], ['0M', [28,.5],[26,.5],[24,.5],[21,.5],[24,1],[21,1]], ['27', [18,.5],[21,.5],[24,.5],[21,.5],[18,1],[21,1]], ['7M', [19,3],[14,1]], ['7M', [26,1],[26,.5],[28,.5],[26,1],[23,1]], ['0M', [24,1],[24,.5],[26,.5],[24,1],[19,1]], ['7M', [23,.5],[24,.5],[23,.5],[21,.5],[19,1],[23,1]], ['27', [21,.5],[23,.5],[24,.5],[23,.5],[21,2]], ['7M', [26,1],[26,.5],[28,.5],[31,1],[26,1]], ['0M', [28,1],[24,1],[21,1],[24,1]], ['27', [23,.5],[21,.5],[18,.5],[21,.5],[14,1],[18,1]], ['7M', [19,2],[19,1],[null,1]]] },
   palace: { beat: .4, meter: 4, bars: [['2m', [14,1.5],[14,.5],[14,1],[9,1]], ['2m', [17,2],[14,2]], ['97', [16,1.5],[13,.5],[16,1],[19,1]], ['2m', [17,3],[null,1]], ['10M', [17,1.5],[17,.5],[17,1],[14,1]], ['5M', [21,2],[17,2]], ['8o', [20,1],[17,1],[14,1],[11,1]], ['97', [13,2],[9,2]]] },
 };
 /* every part also has a tune of its own: one short shape in one scale, turned and moved about */
@@ -74,6 +75,7 @@ function engine(ctx, dest){
   bed('sea', g => { const swell = gain(.4, g), hiss = gain(.05, g); sway(swell.gain, .11, .28); sway(hiss.gain, .11, .045); loop(pink, .7, filt('lowpass', 620, .4, swell)); loop(white, .8, filt('bandpass', 3200, .5, hiss)); });
   bed('battle', g => { const far = gain(.4, g), f = filt('bandpass', 380, .9, far); sway(far.gain, .31, .14); sway(f.frequency, .13, 90); loop(pink, .62, f); loop(pink, .45, filt('lowpass', 130, .7, gain(.4, g))); });
   bed('crowd', g => { const f = filt('bandpass', 700, .8, g), a = gain(.34, f), b = gain(.2, filt('bandpass', 1250, 1.4, g)); sway(a.gain, .7, .09); sway(a.gain, 1.9, .06); sway(b.gain, 1.3, .1); loop(pink, .8, a); loop(pink, 1.1, b); });
+  bed('train', g => { loop(pink, .7, filt('lowpass', 150, .7, gain(.4, g))); });
   bed('wheels', g => { const shake = gain(.4, g); sway(shake.gain, 7.4, .22); loop(pink, .6, filt('bandpass', 260, .9, shake)); });
 
   /* small sounds */
@@ -113,6 +115,11 @@ function engine(ctx, dest){
     drum: (at, v = .5) => skin(at, 68, v, 1.1),
     conch: at => { const to = far(.1, 1), f = filt('lowpass', 500, .8, to), g = gain(0, f), o = ctx.createOscillator(), o2 = ctx.createOscillator(); f.frequency.setValueAtTime(350, at); f.frequency.linearRampToValueAtTime(1300, at + 1.2); f.frequency.linearRampToValueAtTime(420, at + 4); o.type = o2.type = 'sawtooth'; for(const [x, m] of [[o, 1], [o2, 1.004]]){ x.frequency.setValueAtTime(205*m, at); x.frequency.exponentialRampToValueAtTime(220*m, at + .5); x.frequency.setValueAtTime(220*m, at + 3.2); x.frequency.exponentialRampToValueAtTime(208*m, at + 4.1); x.connect(g); x.start(at); x.stop(at + 4.2); } g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.14, at + .6); g.gain.setValueAtTime(.14, at + 3); g.gain.linearRampToValueAtTime(0, at + 4.1); },
     boom: at => { const to = far(0, .8); tone(at, 2.2, 120, 28, .8, to, 'sine', .004); puffOf(at, .5, 'lowpass', 3800, 200, .4, .6, to, white); puffOf(at + .04, 3, 'lowpass', 420, 50, .6, .8, to); },
+    gun: (at, v = 1) => { const to = far(rnd(-.5, .5), .45); puffOf(at, .09, 'highpass', 1200, 500, .5, .5*v, to, white); puffOf(at, .4, 'lowpass', 2400, 160, .5, .7*v, to); tone(at, .16, 190, 50, .5*v, to, 'sine', .002); puffOf(at + .16, 1.1, 'lowpass', 600, 120, .5, .14*v, to); },
+    toot: (at, v = 1) => { const to = far(.1, .7); [[0, .35], [.5, 1.3]].forEach(([d, len]) => { [523, 622, 784].forEach(f => { tone(at + d, len, f*.985, f, .055*v, to, 'triangle', .05); }); puffOf(at + d, len, 'bandpass', 2600, 2300, 1.2, .1*v, to); }); },
+    steam: (at, v = 1) => puffOf(at, 1.9, 'bandpass', 4200, 1500, .6, .26*v, far(-.1, .3), white),
+    tap: (at, n = 6) => { let q = at; for(let i=0;i<n;i++){ const long = (i*7 + n) % 3 === 0; [0, long ? .15 : .06].forEach((d, j) => { tone(q + d, .02, j ? 1500 : 2100, 1200, .1, dry, 'square', .001); puffOf(q + d, .02, 'highpass', 2600, 1800, .7, .12, dry, white); }); q += long ? .27 : .17; } },
+    clank: (at, v = 1) => { const to = far(rnd(-.2, .2), .3); [[620, .16], [1390, .1], [2270, .07], [3480, .04]].forEach(([f, a]) => tone(at, .5*620/f + .1, f, f*.995, a*v, to, 'sine', .001)); puffOf(at, .05, 'bandpass', 2600, 1800, 1, .35*v, to, white); },
     pop: at => { const to = far(rnd(-.3, .3), .3); tone(at, .12, 260, 900, .3, to, 'sine', .004); puffOf(at + .05, .5, 'bandpass', 2600, 700, .7, .4, to, white); [12, 16, 19, 24].forEach((n, i) => bell(at + .1 + i*.05, hz(n + 12), .02, 1.2)); },
     splat: at => { const to = far(0, .3); puffOf(at, .35, 'lowpass', 1600, 180, 2, .9, to); tone(at, .3, 200, 70, .4, to, 'sine', .004); tone(at + .22, .5, 300, 620, .1, to, 'triangle', .05); },
     whistle: at => { const o = far(.2, .4); tone(at, 2.4, 1900, 300, .07, o, 'sine', .1); },
@@ -151,7 +158,7 @@ function engine(ctx, dest){
     return q - at;
   }
 
-  const next = { sparks: 0, clash: 0, beat: 0, strum: 0, birds: 0, crickets: 0, bubbles: 0, drops: 0, hooves: 0, string: 0, flute: 0, drum: 0, band: 0, forge: 0 }; const calls = { cow: [12, 30], elephant: [10, 24], snake: [7, 16], cat: [8, 18], thunder: [11, 26] }; let own = null, step16 = 0, bar = 0, turn = 0, str = 0, mood = '', lines = 0;
+  const next = { sparks: 0, clash: 0, beat: 0, strum: 0, birds: 0, crickets: 0, bubbles: 0, drops: 0, hooves: 0, string: 0, flute: 0, drum: 0, band: 0, forge: 0, train: 0 }; const calls = { cow: [12, 30], elephant: [10, 24], snake: [7, 16], cat: [8, 18], thunder: [11, 26] }; const lerpN = (a, b, k) => a + (b - a)*k; let chuff = 0, own = null, step16 = 0, bar = 0, turn = 0, str = 0, mood = '', lines = 0;
   const every = (name, now, end, gap, fn) => { if(next[name] < now) next[name] = now + gap()*Math.random(); while(next[name] < end){ fn(next[name]); next[name] += gap(); } };
   const crosses = (t, dt, speed, off) => { const a = t*speed + off, n = Math.ceil(a); return n < a + dt*speed ? (n - a)/speed : -1; };
   /* s: { on, talk, mood, music, t (the film's clock), beds }: plan the sound from now until now + dt */
@@ -172,6 +179,7 @@ function engine(ctx, dest){
     if(L.fire > .02) every('sparks', now, end, () => rnd(.03, .22), at => puffOf(at, rnd(.012, .04), 'bandpass', rnd(1500, 4200), rnd(900, 1500), 1.5, rnd(.1, .5)*L.fire, pan(rnd(-.5, .5), dry), white));
     if(L.battle > .02){ every('clash', now, end, () => rnd(.25, 1.6)/Math.max(.3, L.battle), at => HITS.clang(at, L.battle)); every('beat', now, end, () => .42, at => { const v = [1, 0, .4, .55, 0, .75, .4, 0][step16++ % 8]; if(v) skin(at, v > .7 ? 58 : 92, .26*v*L.battle, .6); }); }
     if(L.guitar > .02) every('strum', now, end, () => .44, at => { const C = [[-12, -5, 0, 4], [-7, 0, 5, 9], [-12, -5, 0, 4], [-5, 2, 7, 11]][Math.floor(bar/8) % 4], up = bar++ % 2; (up ? C.slice(1) : [C[0] - 12]).forEach((n, i) => { const b = ctx.createBufferSource(), g = gain(0, dry); g.connect(send(.2)); b.buffer = STRINGS[1]; b.playbackRate.value = 2**((n + 12 + key)/12); g.gain.setValueAtTime((up ? .28 : .5)*L.guitar, at + i*.012); g.gain.setTargetAtTime(0, at + (up ? .12 : .4), .07); b.connect(g); b.start(at + i*.012); b.stop(at + 1.2); }); });
+    if(L.train > .02) every('train', now, end, () => lerpN(.42, .17, L.train), at => { const n = chuff++ % 4, o = pan(-.1, dry); puffOf(at, .13, 'bandpass', n ? 700 : 950, 380, .8, (n ? .3 : .5)*L.train, o); if(!n) [0, .09].forEach(d => { puffOf(at + d, .04, 'bandpass', 2300, 1500, 3, .22*L.train, o, white); tone(at + d, .05, 150, 80, .16*L.train, o, 'sine', .002); }); });
     if(L.forge > .02) every('forge', now, end, () => rnd(.38, .62), at => { const v = rnd(.6, 1.5)*L.forge; HITS.clang(at, v); tone(at, .12, 190, 90, .1*v, dry, 'sine', .003); });
     if(B && pm > .02){ if(band !== s.band){ band = s.band; barNo = 0; next.band = Math.max(next.band, now + .1); } if(next.band < now) next.band = now + .05; while(next.band < end) next.band += playBar(next.band, B); } else if(!B) band = '';
     for(const n in calls){ if(!(L[n] > .1)){ calls[n].at = 0; continue; } if(!calls[n].at) calls[n].at = now + rnd(.5, 4); if(calls[n].at < end){ HITS[n](Math.max(now, calls[n].at)); calls[n].at = end + rnd(...calls[n]); } }
