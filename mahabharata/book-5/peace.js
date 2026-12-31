@@ -17,7 +17,7 @@ const TENTC = ['#E8705A', '#5A8ED0', '#F0B24A', '#6EB08A', '#B87AC8', '#E88AA0']
 /* rows of tents; cx: middle, dir: which side the flags blow */
 const camps = (cx, n, t, seed = 1, y = 690, s = .62, gap = 120) => { const R = rng(seed + 9); for(let r=0;r<2;r++) for(let i=0;i<n;i++) tentOf(cx + (i - (n - 1)/2)*gap + (r % 2)*gap*.5 + R()*20, y - 40 + r*34, s*(.72 + r*.28), TENTC[(i + r*2 + seed) % 6], t); };
 /* far hills of men on the horizon */
-const armyFar = (X, y, w, seed, dir, t, cols) => { const n = Math.ceil(w/520); for(let i=0;i<n;i++) host(X + (i - (n - 1)/2)*500, y, 22, seed + i % 3, dir, 1, cols); };
+const armyFar = (X, y, w, seed, dir, t, cols) => { Sound.hear('army'); const n = Math.ceil(w/520); for(let i=0;i<n;i++) host(X + (i - (n - 1)/2)*500, y, 22, seed + i % 3, dir, 1, cols); };
 const PCOL = ['#3E8AD0', '#F0B24A', '#3E9A6A'], KCOL = ['#B83A5A', '#6A4A9A', '#E07A3E'];
 PLACES.push(t => { if(VX1 < KUR - 2300 || VX0 > KUR + 2300) return; for(const [x, y, s, v] of [[-1500, 640, .7, 1], [-900, 632, .5, 2], [1000, 636, .6, 0], [1620, 644, .8, 3]]) tree(KUR + x, y, s, v, t); });
 const letter = () => { c.fillStyle = '#F6E2B8'; c.strokeStyle = '#B98A4A'; c.lineWidth = 1.5; c.beginPath(); c.roundRect(-5, -14, 26, 11, 4); c.fill(); c.stroke(); c.fillStyle = '#C8342E'; c.beginPath(); c.arc(8, -8, 3, 0, TAU); c.fill(); };

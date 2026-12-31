@@ -37,8 +37,8 @@ const rise = (x, y, r, fn) => { // someone standing in the river: r = 0 under wa
   c.save(); c.globalAlpha *= .26*r; c.beginPath(); c.rect(x - 200, y, 400, 130); c.clip(); c.translate(0, y*2 - 14); c.scale(1, -1); fn(); c.restore();
 };
 const rings = (x, y, t, a = 1, n = 4) => { for(let i=0;i<n;i++){ const q = (t*.4 + i/n) % 1; c.strokeStyle = `rgba(255,255,255,${(1 - q)*.8*a})`; c.lineWidth = 2.6*(1 - q) + .6; c.beginPath(); c.ellipse(x, y + 2, 26 + q*110, 5 + q*18, 0, 0, TAU); c.stroke(); } };
-const spray = (x, y, t, a, h = 220, n = 46) => { for(let i=0;i<n;i++){ const R = rng(i + 11), q = (t*(.35 + R()*.4) + R()) % 1, ang = R()*TAU + q*5, r = (18 + R()*34)*(1 - q*.35); c.fillStyle = `rgba(${i % 2 ? '236,250,255' : '168,224,238'},${a*Math.sin(q*Math.PI)*.95})`; c.beginPath(); c.arc(x + Math.cos(ang)*r, y - q*h, 1.6 + R()*4, 0, TAU); c.fill(); } };
-const veil = (x, y, t, a, h = 200) => { // water that stands up like cloth
+const spray = (x, y, t, a, h = 220, n = 46) => { if(a > .1) Sound.hear('rise', a); for(let i=0;i<n;i++){ const R = rng(i + 11), q = (t*(.35 + R()*.4) + R()) % 1, ang = R()*TAU + q*5, r = (18 + R()*34)*(1 - q*.35); c.fillStyle = `rgba(${i % 2 ? '236,250,255' : '168,224,238'},${a*Math.sin(q*Math.PI)*.95})`; c.beginPath(); c.arc(x + Math.cos(ang)*r, y - q*h, 1.6 + R()*4, 0, TAU); c.fill(); } };
+const veil = (x, y, t, a, h = 200) => { if(a > .1) Sound.hear('rise', a); // water that stands up like cloth
   if(a <= 0) return; for(let j=0;j<7;j++){ const ph = t*2.4 + j*.9, w = 46 - j*4; c.strokeStyle = `rgba(${j % 2 ? '255,255,255' : '140,212,232'},${.55*a})`; c.lineWidth = 9 - j; c.lineCap = 'round'; c.beginPath(); for(let i=0;i<=16;i++){ const u = i/16, px = x + Math.sin(ph + u*7)*w*(1 - u*.55), py = y - u*h*a; i ? c.lineTo(px, py) : c.moveTo(px, py); } c.stroke(); } };
 const spark = (x, y, r, a = 1, t = 0) => { if(a <= 0) return; glow(x, y, r*5, 'rgba(255,224,130,.9)', a*.9); glow(x, y, r*2, 'rgba(255,252,228,1)', a); c.save(); c.globalAlpha *= a; c.fillStyle = '#FFFDF0'; const p = r*(1.5 + .3*Math.sin(t*5 + x)); c.beginPath(); for(let i=0;i<8;i++){ const q = i*TAU/8, m = i % 2 ? r*.42 : p; c.lineTo(x + Math.cos(q)*m, y + Math.sin(q)*m); } c.fill(); c.restore(); };
 const act = (n, x, y, o = {}) => person(n, x, y, o.s || 1, { t: T, ...o });
@@ -109,7 +109,7 @@ function frame(clock){
   if(sy(480) < H){ hills(); land(); flock(t, 9, 300, 250, 46, .8); flock(t, 5, 1700, 330, 34, .6, '#8A9AB0'); bank(t); city(t); newCity(t); village(t); hermitage(t); well(t); arena(t); lacHouse(t); hallOfDrupada(t); potter(t); PLACES.forEach(f => f(t)); if(q.bank) q.bank(k, t); const dry = q.dry ? q.dry(k) : 0, stone = q.floor ? q.floor(k) : 0; if(stone < 1) river(t, { dam: q.dam ? q.dam(k) : 0, dry }); if(stone > 0) polished(t, stone, q.stone); if(cam.y < 900 && !stone) ducks(t, dry); if(!stone && (!dry || cam.x < 1900)) lilies(t, dry); land(); if(q.water) q.water(k, t); if(cam.y < 800 && !stone) reeds(t, q.dry ? 1 - Math.min(1, dry*3) : 1); }
   else { land(); if(q.sky) q.bank(k, t); if(q.water) q.water(k, t); }
   if(q.over) q.over(k, t);
-  flat(); c.fillStyle = lightNow[6]; c.fillRect(0, 0, W, H); placeCards(q, at); if(typeof Sound === 'object') Sound.tick({ part: PARTS[now].title, scene: i, k, at, q, t, still: reduce }); cue.style.opacity = !reduce ? 0 : clamp(1 - shown/.4);
+  flat(); c.fillStyle = lightNow[6]; c.fillRect(0, 0, W, H); placeCards(q, at); Sound.tick({ part: PARTS[now].title, book: book + 1, scene: i, k, at, q, t, still: reduce }); cue.style.opacity = !reduce ? 0 : clamp(1 - shown/.4);
 }
 
 /* ---------- the menu of the parts of this book ---------- */

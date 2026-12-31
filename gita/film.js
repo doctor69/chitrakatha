@@ -858,6 +858,7 @@ function frame(now){
   // chapter title
   if(sc.ch !== lastCh){ lastCh = sc.ch; railBtns.forEach((b, n) => b.setAttribute('aria-current', String(n + 1 === sc.ch))); if(sc.ch){ chEl.querySelector('.n').textContent = `अध्यायः ${DEV(sc.ch)}`; chEl.querySelector('.t').textContent = CHAPTERS[sc.ch - 1]; } }
   chEl.style.opacity = sc.ch ? Math.min(1, seg(k, 0, .08)*1.0, 1 - seg(k, .9, 1)).toFixed(2) : 0;
+  Sound.film('gita', i, k, sc, t, reduce);
   cue.style.opacity = shown < .4 ? 1 - shown/.4 : 0;
   again.classList.toggle('on', shown > total - .25);
   requestAnimationFrame(frame);

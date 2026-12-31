@@ -413,6 +413,7 @@ function frame(now){
     v.el.style.clipPath = `inset(0 ${(100 - reveal*100).toFixed(1)}% 0 0)`;
     const live = on > .5; v.el.classList.toggle('on', live); if(v.el.tagName === 'A') v.el.tabIndex = live ? 0 : -1;
   }));
+  Sound.film('dust', i, k, sc, t, reduce);
   cue.style.opacity = shown < .4 ? 1 - shown/.4 : 0;
   again.classList.toggle('on', shown > total - .25);
   requestAnimationFrame(frame);

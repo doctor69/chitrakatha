@@ -2,22 +2,34 @@
    Music (scene sounds and soft music) and Narrator (the voice built into the device).
    All sounds are made here in the browser, so there are no recordings and nothing to license.
 
-   A film gives each part its sounds with Sound.score(part, [one entry per scene]) and calls Sound.tick(...) every frame.
+   A film calls Sound.tick(...) every frame. Its sounds come from Sound.score(part, [one entry per scene]), or, for a part without
+   a list, from Sound.auto, a function that looks at the scene and answers with an entry.
    A scene's entry: { mood, music, at: [[k, 'chime', 2], ...], river: .6, birds: k => ..., ... }
-     mood   calm, love, sorrow, heaven, tense: the scale and phrases of the flute
+     mood   calm, love, sorrow, heaven, tense, merry: the scale and phrases of the flute
      music  how loud the flute and drone are (1 if left out)
      at     single sounds, each at one moment of the scene
-     beds   river, wind, rain, storm, air, wheels, birds, crickets, hooves, oar, arrows: 0..1, or a function of k */
+     beds   river, wind, rain, storm, air, wheels, birds, crickets, hooves, oar, arrows, fire, sea, battle, guitar: 0..1, or a function of k
+     now and then: cow, elephant, snake, cat, thunder: how much of it is in the picture; it calls every so often */
 const Sound = (() => {
-const BEDS = ['river', 'wind', 'rain', 'storm', 'air', 'wheels', 'birds', 'crickets', 'hooves', 'oar', 'arrows'];
-const SA = 293.66, hz = n => SA*2**(n/12);
+const BEDS = ['river', 'wind', 'rain', 'storm', 'air', 'wheels', 'birds', 'crickets', 'hooves', 'oar', 'arrows', 'fire', 'sea', 'battle', 'guitar', 'cow', 'elephant', 'snake', 'cat', 'thunder'];
+let key = 0; // each part has its own key
+const SA = 293.66, hz = n => SA*2**((n + key)/12);
 const PHRASES = { // [steps above Sa, beats]
   calm: [[[7,1],[9,1],[12,3],[9,1],[7,1],[4,3]], [[4,1],[7,1],[9,2],[7,1],[4,1],[2,1],[0,3]], [[0,1],[2,1],[4,2],[7,3],[9,.5],[7,.5],[4,1],[2,3]]],
   love: [[[2,1],[5,1],[7,2],[11,1],[12,3]], [[12,1],[10,1],[9,1],[7,2],[5,1],[4,1],[2,2],[0,3]], [[7,1],[9,.5],[7,.5],[5,1],[4,1],[2,3]]],
   sorrow: [[[7,2],[3,1],[2,1],[0,4]], [[0,1],[2,1],[3,3],[2,1],[-3,1],[0,4]], [[12,2],[9,1],[7,3],[3,1],[2,3]]],
   heaven: [[[-1,1],[2,1],[4,2],[6,1],[7,3]], [[7,1],[6,1],[4,2],[2,1],[-1,1],[0,4]], [[7,1],[11,1],[12,4],[11,1],[7,3]]],
   tense: [[[0,3],[1,3],[0,4]], [[5,2],[4,1],[1,4],[0,4]], [[7,2],[8,3],[7,1],[5,1],[4,4]]],
+  merry: [[[0,1],[2,1],[4,1],[7,1],[9,1],[7,1],[4,2]], [[12,1],[9,1],[7,1],[9,.5],[7,.5],[4,1],[2,1],[0,2]]],
 };
+/* every part also has a tune of its own: one short shape in one scale, turned and moved about */
+const SCALES = { calm: [[0,2,4,7,9], [0,2,4,7,11], [0,2,5,7,9]], love: [[0,2,5,7,9,11], [0,2,4,5,7,9,10], [0,4,5,7,11]], sorrow: [[0,2,3,7,9], [0,1,3,5,7,8,10], [0,3,5,7,10]], heaven: [[0,2,4,6,7,9,11], [0,2,4,7,11]], tense: [[0,1,4,5,7,8,11], [0,1,3,6,7,8,11]], merry: [[0,2,4,7,9], [0,2,4,5,7,9,10]] };
+const RHYTHMS = [[1,1,2,1,3], [2,1,1,2,3], [1,.5,.5,2,1,1,3], [1,1,1,1,2,3], [3,1,2,1,3], [.5,.5,1,2,1,3]];
+function theme(seed){ let a = seed >>> 0; const R = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0)/4294967296; };
+  const raga = Math.floor(R()*6), beat = RHYTHMS[Math.floor(R()*RHYTHMS.length)], steps = beat.slice(1).map(() => R() < .18 ? (R() < .5 ? 2 : -2) : R() < .55 ? 1 : -1);
+  return mood => { const S = SCALES[mood][raga % SCALES[mood].length], n = S.length, note = d => S[((d % n) + n) % n] + 12*Math.floor(d/n), five = S.indexOf(7), rest = [0, five, n, n + (mood === 'heaven' ? five : 0)];
+    const turn = Math.random() < .35 ? -1 : 1; let d = [0, five, Math.min(2, n - 1), n][Math.floor(Math.random()*4)]; const D = [d]; for(const q of steps){ d += q*turn; if(d > n + 3) d -= 3; if(d < -2) d += 3; D.push(d); }
+    D[D.length - 1] = rest.reduce((p, q) => Math.abs(q - d) < Math.abs(p - d) ? q : p); if(D[D.length - 1] === D[D.length - 2]) D[D.length - 2] += 1; return D.map((x, i) => [note(x), beat[i]]); }; }
 
 /* ---------- the instruments: every call names its own time, so the same code can play live or be rendered to a file ---------- */
 function engine(ctx, dest){
@@ -38,14 +50,17 @@ function engine(ctx, dest){
   const send = v => gain(v, hall);
 
   /* beds that never stop: only their loudness moves */
-  const level = {}, bed = (name, make) => { const g = gain(0, dry); level[name] = g; make(g); };
+  const chord = [], level = {}, bed = (name, make) => { const g = gain(0, dry); level[name] = g; make(g); };
   const loop = (buf, speed, to) => { const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; s.playbackRate.value = speed; s.connect(to); s.start(0, Math.random()*3); };
   const sway = (param, speed, depth) => { const o = ctx.createOscillator(), g = gain(depth); o.frequency.value = speed; o.connect(g); g.connect(param); o.start(); };
   bed('river', g => { loop(pink, 1, filt('highpass', 140, .5, filt('lowpass', 800, .4, gain(.42, g)))); const lap = gain(.3, g); sway(lap.gain, .19, .13); sway(lap.gain, .43, .08); loop(pink, .83, filt('bandpass', 1500, .7, lap)); loop(white, .9, filt('bandpass', 3800, .8, gain(.018, g))); });
   bed('wind', g => { const swell = gain(.6, g), f = filt('bandpass', 430, 1.3, swell); sway(f.frequency, .071, 190); sway(swell.gain, .11, .3); loop(pink, .7, f); });
   bed('rain', g => { loop(white, 1, filt('highpass', 2200, .4, filt('lowpass', 8500, .4, gain(.085, g)))); loop(pink, 1.2, filt('bandpass', 900, .5, gain(.3, g))); });
   bed('storm', g => { const howl = gain(.5, g), f = filt('bandpass', 520, 2.6, howl); sway(f.frequency, .17, 230); sway(howl.gain, .23, .22); loop(pink, .9, f); loop(pink, .4, filt('lowpass', 95, .7, gain(.5, g))); });
-  bed('air', g => { const f = filt('lowpass', 850, .4, gain(.055, g)); g.connect(send(.5)); sway(f.frequency, .06, 260); [-12, -5, 0, 4, 7].forEach((n, i) => [-4, 4].forEach(cents => { const o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.value = hz(n); o.detune.value = cents + i; o.connect(f); o.start(); })); });
+  bed('air', g => { const f = filt('lowpass', 850, .4, gain(.055, g)); g.connect(send(.5)); sway(f.frequency, .06, 260); [-12, -5, 0, 4, 7].forEach((n, i) => [-4, 4].forEach(cents => { const o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.value = hz(n); o.detune.value = cents + i; o.connect(f); o.start(); chord.push([o, n]); })); });
+  bed('fire', g => { loop(pink, .5, filt('lowpass', 260, .6, gain(.5, g))); const lick = gain(.12, g); sway(lick.gain, 2.7, .05); sway(lick.gain, 1.1, .04); loop(pink, 1.1, filt('bandpass', 900, .8, lick)); });
+  bed('sea', g => { const swell = gain(.4, g), hiss = gain(.05, g); sway(swell.gain, .11, .28); sway(hiss.gain, .11, .045); loop(pink, .7, filt('lowpass', 620, .4, swell)); loop(white, .8, filt('bandpass', 3200, .5, hiss)); });
+  bed('battle', g => { const far = gain(.4, g), f = filt('bandpass', 380, .9, far); sway(far.gain, .31, .14); sway(f.frequency, .13, 90); loop(pink, .62, f); loop(pink, .45, filt('lowpass', 130, .7, gain(.4, g))); });
   bed('wheels', g => { const shake = gain(.4, g); sway(shake.gain, 7.4, .22); loop(pink, .6, filt('bandpass', 260, .9, shake)); });
 
   /* small sounds */
@@ -61,7 +76,20 @@ function engine(ctx, dest){
   const hoof = (at, v) => { const to = far(rnd(-.3, .3), .06); puffOf(at, .07, 'bandpass', 900, 420, 1.6, v*1.3, to); tone(at, .1, 150, 62, v*.7, to); };
   const skin = (at, f, v, len = .7) => { const to = far(0, .3); tone(at, len, f*1.6, f, v, to, 'sine', .004); puffOf(at, .06, 'lowpass', 1400, 300, .5, v*.5, to); };
   const bell = (at, f, v, len = 3.4) => { const to = far(rnd(-.35, .35), .7); [[1, 1], [2.01, .5], [2.99, .22], [4.18, .12], [5.43, .06]].forEach(([m, a], i) => tone(at, len/(1 + i*.55), f*m, f*m, v*a, to, 'sine', .006)); };
+  /* a throat: one buzzing note that slides along f, through a mouth that opens at m */
+  const throat = (at, len, f, m, q, vol, to, shake = 0, type = 'sawtooth') => { const o = ctx.createOscillator(), g = gain(0, to), b = filt('bandpass', m, q, g); o.type = type; o.frequency.setValueAtTime(f[0], at); f.slice(1).forEach((x, i) => o.frequency.linearRampToValueAtTime(x, at + len*(i + 1)/(f.length - 1))); g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(vol, at + len*.18); g.gain.setValueAtTime(vol, at + len*.6); g.gain.linearRampToValueAtTime(0, at + len); let to2 = b; if(shake){ const am = gain(.6, b), l = ctx.createOscillator(), d = gain(.4, am.gain); l.frequency.value = shake; l.connect(d); l.start(at); l.stop(at + len); to2 = am; } o.connect(to2); o.start(at); o.stop(at + len + .02); };
   const HITS = { // single moments
+    cow: at => throat(at, 1.7, [118, 150, 142, 112], 480, 1.4, .13, far(rnd(-.6, .6), .3)),
+    elephant: at => { const to = far(rnd(-.6, .6), .6); throat(at, 1.1, [380, 640, 700, 520], 1300, 1.6, .12, to, 31); throat(at + .02, 1.1, [384, 646, 706, 524], 2100, 2, .04, to); },
+    snake: at => puffOf(at, 1.3, 'bandpass', 5200, 6400, 1.4, .2, far(rnd(-.5, .5), .1), white),
+    cat: at => { const to = far(rnd(-.4, .4), .4); throat(at, 1.6, [70, 104, 92, 58], 420, 1, .3, to, 24); puffOf(at, 1.6, 'bandpass', 500, 260, 1, .3, to); },
+    goat: at => throat(at, .8, [430, 470, 440, 400], 1500, 2, .36, far(rnd(-.2, .3), .15), 10),
+    bark: at => { const to = far(.1, .15); [0, .3].forEach(d => { throat(at + d, .15, [300, 520, 210], 900, 1.2, .3, to); puffOf(at + d, .12, 'bandpass', 1500, 600, 1, .15, to); }); },
+    calf: at => throat(at, 1.1, [230, 260, 190], 700, 1.4, .16, far(0, .3)),
+    donkey: at => { const to = far(0, .25); [0, .75, 1.5].forEach(d => { throat(at + d, .34, [560, 720, 640], 1500, 1.6, .16, to, 27); throat(at + d + .36, .34, [270, 230, 190], 700, 1.2, .22, to, 23); }); },
+    laugh: (at, f = 170) => { const to = far(rnd(-.2, .4), .2); for(let i=0;i<6;i++) throat(at + i*.17, .12, [f*(1.25 - i*.05), f*(1 - i*.03)], 900, 1.8, .42 - i*.04, to); },
+    coins: at => { const to = far(0, .3); for(let i=0;i<7;i++){ const f = rnd(3100, 5200); tone(at + i*rnd(.05, .11), .3, f, f, .028, to, 'sine', .002); tone(at + i*.08, .2, f*1.51, f*1.51, .014, to, 'sine', .002); } },
+    clang: (at, v = 1) => { const to = far(rnd(-.9, .9), .5), f = rnd(900, 1700); [1, 1.63, 2.41, 3.2].forEach((m, i) => tone(at, .5/(1 + i*.5), f*m, f*m*.995, .035*v/(1 + i*.6), to, 'sine', .002)); },
     chime: (at, n = 0) => { const N = [0, 2, 4, 7, 9, 12, 14, 16]; bell(at, hz(12 + N[n % 8]), .085); bell(at + .13, hz(19 + N[n % 8]), .035); },
     rise: at => { const to = far(0, .4); puffOf(at, 2.4, 'bandpass', 380, 2300, .8, .5, to); for(let i=0;i<9;i++) tone(at + rnd(.3, 2.2), .07, rnd(420, 900), rnd(1000, 1700), .035, to); },
     sink: at => { const to = far(0, .4); puffOf(at, 2.6, 'bandpass', 1900, 260, .8, .5, to); for(let i=0;i<12;i++) tone(at + rnd(.4, 2.4), .08, rnd(300, 700), rnd(700, 1200), .035, to); },
@@ -91,7 +119,7 @@ function engine(ctx, dest){
     return q - at;
   }
 
-  const next = { birds: 0, crickets: 0, bubbles: 0, drops: 0, hooves: 0, string: 0, flute: 0, drum: 0 }; let turn = 0, str = 0, mood = '', lines = 0;
+  const next = { sparks: 0, clash: 0, beat: 0, strum: 0, birds: 0, crickets: 0, bubbles: 0, drops: 0, hooves: 0, string: 0, flute: 0, drum: 0 }; const calls = { cow: [12, 30], elephant: [10, 24], snake: [7, 16], cat: [8, 18], thunder: [11, 26] }; let own = null, step16 = 0, bar = 0, turn = 0, str = 0, mood = '', lines = 0;
   const every = (name, now, end, gap, fn) => { if(next[name] < now) next[name] = now + gap()*Math.random(); while(next[name] < end){ fn(next[name]); next[name] += gap(); } };
   const crosses = (t, dt, speed, off) => { const a = t*speed + off, n = Math.ceil(a); return n < a + dt*speed ? (n - a)/speed : -1; };
   /* s: { on, talk, mood, music, t (the film's clock), beds }: plan the sound from now until now + dt */
@@ -108,33 +136,50 @@ function engine(ctx, dest){
     if(L.hooves > .02) every('hooves', now, end, () => .46, at => [0, .1, .21].forEach((d, i) => hoof(at + d + rnd(0, .012), [.16, .13, .2][i]*L.hooves)));
     if(L.oar > .02){ const q = crosses(s.t, dt, 1.5/(2*Math.PI), 0); if(q >= 0) puffOf(now + q, 1.5, 'bandpass', 500, 1300, .9, .28*L.oar, far(.35, .2)); }
     if(L.arrows > .02){ const q = crosses(s.t, dt, 1.5, 0); if(q >= 0){ const o = far(-.25, .2); tone(now + q, .22, 230, 150, .18*L.arrows, o, 'triangle', .003); puffOf(now + q, .22, 'bandpass', 3200, 1300, 2, .38*L.arrows, o); puffOf(now + q + .27, .3, 'bandpass', 1500, 700, .8, .16*L.arrows, o); } }
+    if(L.fire > .02) every('sparks', now, end, () => rnd(.03, .22), at => puffOf(at, rnd(.012, .04), 'bandpass', rnd(1500, 4200), rnd(900, 1500), 1.5, rnd(.1, .5)*L.fire, pan(rnd(-.5, .5), dry), white));
+    if(L.battle > .02){ every('clash', now, end, () => rnd(.25, 1.6)/Math.max(.3, L.battle), at => HITS.clang(at, L.battle)); every('beat', now, end, () => .42, at => { const v = [1, 0, .4, .55, 0, .75, .4, 0][step16++ % 8]; if(v) skin(at, v > .7 ? 58 : 92, .26*v*L.battle, .6); }); }
+    if(L.guitar > .02) every('strum', now, end, () => .44, at => { const C = [[-12, -5, 0, 4], [-7, 0, 5, 9], [-12, -5, 0, 4], [-5, 2, 7, 11]][Math.floor(bar/8) % 4], up = bar++ % 2; (up ? C.slice(1) : [C[0] - 12]).forEach((n, i) => { const b = ctx.createBufferSource(), g = gain(0, dry); g.connect(send(.2)); b.buffer = STRINGS[1]; b.playbackRate.value = 2**((n + 12 + key)/12); g.gain.setValueAtTime((up ? .28 : .5)*L.guitar, at + i*.012); g.gain.setTargetAtTime(0, at + (up ? .12 : .4), .07); b.connect(g); b.start(at + i*.012); b.stop(at + 1.2); }); });
+    for(const n in calls){ if(!(L[n] > .1)){ calls[n].at = 0; continue; } if(!calls[n].at) calls[n].at = now + rnd(.5, 4); if(calls[n].at < end){ HITS[n](Math.max(now, calls[n].at)); calls[n].at = end + rnd(...calls[n]); } }
     if(m > .02){
-      every('string', now, end, () => str % 4 === 0 ? 1.5 : .95, at => { const b = ctx.createBufferSource(), g = gain(str % 4 === 3 ? .8 : .6, drone); b.buffer = STRINGS[str++ % 4]; b.connect(g); b.start(at); });
+      every('string', now, end, () => str % 4 === 0 ? 1.5 : .95, at => { const b = ctx.createBufferSource(), g = gain(str % 4 === 3 ? .8 : .6, drone); b.buffer = STRINGS[str++ % 4]; b.playbackRate.value = 2**(key/12); b.connect(g); b.start(at); });
       if(s.mood !== mood){ mood = s.mood; turn = 0; next.flute = Math.max(next.flute, now + 1.2); }
       if(next.flute < now) next.flute = now + .4;
-      const P = PHRASES[mood]; if(P && next.flute < end){ const slow = mood === 'sorrow' || mood === 'tense' ? .78 : .62; next.flute += phrase(next.flute, P[turn++ % P.length], slow) + rnd(2.2, 4.8); }
+      const P = PHRASES[mood]; if(P && next.flute < end){ const slow = { sorrow: .78, tense: .78, merry: .3 }[mood] || .62; next.flute += phrase(next.flute, own ? own(mood) : P[turn++ % P.length], slow) + (mood === 'merry' ? rnd(.6, 1.6) : rnd(2.2, 4.8)); }
+      if(mood === 'merry') every('drum', now, end, () => .3, at => { const v = [1, 0, .5, .6, 0, .5, .8, 0][lines++ % 8]; if(v) skin(at, v > .7 ? 105 : 190, .13*v*m, .28); });
       if(mood === 'tense') every('drum', now, end, () => [1.2, .4, 1.6][lines++ % 3], at => skin(at, 62, .3*m, .9));
     }
   }
-  return { step, hit: (name, at, ...o) => HITS[name](at, ...o) };
+  /* a part's own key and tune; no seed: the phrases written out above, in D */
+  function part(seed){ key = seed == null ? 0 : [-3, -2, 0, 2, 3][seed % 5]; own = seed == null ? null : theme(seed); chord.forEach(([o, n]) => { o.frequency.value = hz(n); }); }
+  return { step, part, hit: (name, at, ...o) => HITS[name](at, ...o) };
 }
 
 /* ---------- what the film tells us, and the two buttons ---------- */
-const SCORES = {}, score = (part, scenes) => { SCORES[part] = scenes; };
+const SCORES = {}, score = (part, scenes, own) => { SCORES[part] = scenes; scenes.own = own; }; // own: use the part's own tune
+let auto = null; const setAuto = fn => { auto = fn; };
+const seedOf = s => [...s].reduce((a, ch) => Math.imul(a ^ ch.charCodeAt(0), 16777619) >>> 0, 2166136261);
+const seed = p => SCORES[p] && !SCORES[p].own ? null : seedOf(p);
+const known = () => !!f && !!(SCORES[f.part] || auto);
+const entry = () => f && (SCORES[f.part] ? SCORES[f.part][f.scene] : auto && auto(f, heard)) || {};
+/* what is in the picture: a drawing says Sound.hear('fire', loudness), and it is heard for as long as it is drawn */
+let heard = {}, hearing = {}; const hear = (name, v = 1) => { if(music) hearing[name] = Math.max(hearing[name] || 0, v); };
 let ctx = null, eng = null, music = false, voice = false, f = null, planned = 0, was = null, box, mBtn, vBtn, note;
 const play = () => document.querySelector('#player button').getAttribute('aria-label') === 'Pause';
-const running = () => !!f && !!SCORES[f.part] && (f.still || play());
+const running = () => known() && (f.still || play());
 
 /* ---------- the narrator ---------- */
 const synth = window.speechSynthesis; let card = null, done = false, speech = null, from = 0;
 const goodVoice = v => { const l = v.lang.replace('_', '-').toLowerCase(); if(!l.startsWith('en')) return -1; // an Indian English voice says the names best
   return (l === 'en-in' ? 4 : 0) + (/natural|enhanced|premium|neural|siri/i.test(v.name) ? 3 : 0) + (/google/i.test(v.name) ? 1 : 0) + (v.default ? 1 : 0) + (l === 'en-us' || l === 'en-gb' ? 1 : 0) - (/eloquence|espeak|compact|novelty/i.test(v.name + v.voiceURI) ? 3 : 0); };
-const pickVoice = () => synth.getVoices().reduce((a, v) => goodVoice(v) > (a ? goodVoice(a) : -1) ? v : a, null);
+const indic = d => d.lang && d.lang !== 'en', hindi = v => /^(sa|hi|mr|ne)/i.test(v.lang) ? (/^hi/i.test(v.lang) ? 4 : 0) + (/natural|enhanced|premium|neural|google/i.test(v.name) ? 1 : 0) : -1; // Hindi voices read the Sanskrit letters
+const best = score => synth.getVoices().reduce((a, v) => score(v) > (a ? score(a) : -1) ? v : a, null);
+const pickVoice = () => best(goodVoice);
 let lastWho = '';
 const words = d => (d.start ? `${d.title.replace(/\s*·\s*/g, ', ')}. ${d.big}.` : [d.who && d.who !== lastWho ? d.who + '.' : '', d.voice || '', d.text || d.count || ''].join(' ')).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').trim();
 function hush(){ if(speech){ speech = null; synth.cancel(); } }
 function read(){
-  const d = card, u = new SpeechSynthesisUtterance(words(d)), v = pickVoice(), length = u.text.length; if(v){ u.voice = v; u.lang = v.lang; } else u.lang = 'en-US'; u.rate = .95;
+  const d = card, u = new SpeechSynthesisUtterance(words(d)), other = indic(d), v = other ? best(hindi) : pickVoice(), length = u.text.length; if(other && !v && synth.getVoices().length){ done = true; return tell('This device has no Hindi voice, so it cannot read the verses.'); }
+  if(v){ u.voice = v; u.lang = v.lang; } else u.lang = other ? 'hi-IN' : 'en-US'; u.rate = other ? .8 : .95;
   const me = speech = { u, since: performance.now(), begun: false, limit: 5000 + length*130 }; // u is kept here, or some browsers forget it and never say it is over
   const over = () => { if(speech === me){ speech = null; done = true; lastWho = d.who || ''; } };
   u.onstart = () => { me.begun = true; }; u.onend = over;
@@ -150,25 +195,30 @@ function narrate(){
   if(!speech && now >= from) read();
   if(speech && !speech.begun && now - speech.since > 5000 && !synth.speaking) return noVoice();
   if(speech && now - speech.since > speech.limit){ hush(); done = true; return; }
-  if((card.b - f.at)*f.q.len < .22) Player.hold(); // the card stays until it has been read out
+  if((card.b - f.at)*f.q.len < (card.hold || .22)) Player.hold(); // the card stays until it has been read out
 }
 
 /* ---------- the scene sounds ---------- */
 function plan(){
-  if(!ctx) return; const on = music && running() && !document.hidden, now = ctx.currentTime, e = f && SCORES[f.part]?.[f.scene] || {}, beds = {};
+  if(!ctx) return; const on = music && running() && !document.hidden, now = ctx.currentTime, e = entry(), beds = {};
   BEDS.forEach(n => { const v = e[n]; if(v) beds[n] = Math.max(0, typeof v === 'function' ? v(f.k) : v); });
   if(planned < now) planned = now + .02; const dt = now + .3 - planned; if(dt <= 0) return;
   eng.step(planned, dt, { on, talk: !!speech, mood: e.mood, music: typeof e.music === 'function' ? e.music(f.k) : e.music, t: f ? f.t + planned - now : 0, beds }); planned += dt;
 }
 function hits(){ // a single sound plays when the film itself passes its moment, not when a viewer jumps over it
-  if(ctx && music && running() && was && was.part === f.part){ const near = was.scene === f.scene ? f.k - was.k : f.scene === was.scene + 1 ? f.k : -1; if(near > 0 && near < .08) (SCORES[f.part][f.scene]?.at || []).forEach(([k, name, ...o]) => { if(f.k >= k && (was.scene !== f.scene || was.k < k)) eng.hit(name, ctx.currentTime + .02, ...o); }); }
+  if(ctx && music && running() && was && was.part === f.part){ const near = was.scene === f.scene ? f.k - was.k : f.scene === was.scene + 1 ? f.k : -1; if(near > 0 && near < .08) (SCORES[f.part]?.[f.scene]?.at || []).forEach(([k, name, ...o]) => { if(f.k >= k && (was.scene !== f.scene || was.k < k)) eng.hit(name, ctx.currentTime + .02, ...o); }); }
   was = { part: f.part, scene: f.scene, k: f.k };
 }
-function tick(now){ const moved = !f || f.part !== now.part; f = now; if(moved) show(); hits(); narrate(); }
+const SEEN = { conch: ['conch', 25], rise: ['rise', 9], lightning: ['thunder', 5] }, last = {}; // heard once when it comes into the picture
+function tick(now){ const moved = !f || f.part !== now.part; f = now; if(moved){ show(); eng?.part(seed(f.part)); } heard = hearing; hearing = {};
+  if(music && ctx && !SCORES[f.part] && running()) for(const n in SEEN) if(heard[n] > .15 && !(last[n] > ctx.currentTime)){ last[n] = ctx.currentTime + SEEN[n][1]; eng.hit(SEEN[n][0], ctx.currentTime + .02); }
+  hits(); narrate(); }
+/* the films without captions: their verses are what the narrator reads */
+function film(part, scene, k, sc, t, still){ sc.told ||= { len: sc.w, cards: sc.verses.map(v => ({ text: v.el.firstChild.textContent.replace(/\n/g, ' '), lang: v.el.lang, a: v[1] + .02, b: v[2], hold: .14*(v[2] - v[1])*sc.w + .08 })) }; tick({ part, scene, k, at: k, q: sc.told, t, still }); }
 
-function wakeUp(){ if(!ctx){ const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return false; try { navigator.audioSession.type = 'playback'; } catch {} ctx = new AC(); eng = engine(ctx, ctx.destination); setInterval(plan, 100); } ctx.resume(); return true; }
+function wakeUp(){ if(!ctx){ const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return false; try { navigator.audioSession.type = 'playback'; } catch {} ctx = new AC(); eng = engine(ctx, ctx.destination); if(f) eng.part(seed(f.part)); setInterval(plan, 100); } ctx.resume(); return true; }
 let hideNote = 0; const tell = t => { note.textContent = t; note.hidden = false; clearTimeout(hideNote); hideNote = setTimeout(() => { note.hidden = true; }, 7000); };
-function show(){ const here = !!(f && SCORES[f.part]); for(const [b, on, name] of [[mBtn, music, 'Music'], [vBtn, voice, 'Narrator']]){ b.hidden = !here; b.setAttribute('aria-pressed', on); b.title = `${name}: ${on ? 'on' : 'off'}`; } }
+function show(){ const here = known(); for(const [b, on, name] of [[mBtn, music, 'Music'], [vBtn, voice, 'Narrator']]){ b.hidden = !here; b.setAttribute('aria-pressed', on); b.title = `${name}: ${on ? 'on' : 'off'}`; } }
 
 const css = document.createElement('style'); css.textContent = `
 #player button.snd{min-width:44px;padding:0 .85em;gap:.45em;background:none;box-shadow:inset 0 0 0 1.5px rgba(74,29,40,.28)}
@@ -195,5 +245,5 @@ setInterval(() => { if(voice && f?.still) narrate(); }, 200); // with reduced mo
 if(synth) synth.getVoices(); // some browsers only load their voices once asked
 document.addEventListener('visibilitychange', () => { if(document.hidden){ hush(); ctx?.suspend(); } else if(music) ctx?.resume(); });
 addEventListener('pagehide', () => { voice = false; hush(); ctx?.suspend(); });
-return { score, tick, engine, SCORES, BEDS };
+return { score, auto: setAuto, hear, tick, film, engine, SCORES, BEDS, state: () => ({ f, heard, entry: entry() }) };
 })();
