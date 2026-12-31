@@ -12,6 +12,7 @@ const BOOKS = [
   { title: 'The Court of Virata', files: ['halls.js', 'stage.js', 'book-3/forest.js', 'war.js', 'book-4/virata.js', 'book-4/disguises.js', 'book-4/kichaka.js', 'book-4/cattle-raid.js', 'book-4/one-chariot.js', 'book-4/wedding.js']  },
   { title: 'The Effort for Peace', files: ['halls.js', 'stage.js', 'book-3/forest.js', 'war.js', 'book-4/virata.js', 'book-5/peace.js', 'book-5/first-council.js', 'book-5/indra.js', 'book-5/sanjaya.js', 'book-5/krishna-goes.js', 'book-5/matali.js', 'book-5/horses.js', 'book-5/needle.js', 'book-5/brothers.js', 'book-5/amba.js'] },
   { title: 'Bhishma', files: ['halls.js', 'stage.js', 'book-3/forest.js', 'war.js', 'book-4/virata.js', 'book-5/peace.js', 'book-6/field.js', 'book-6/eyes.js', 'book-6/gita.js', 'book-6/first-days.js', 'book-6/middle-days.js', 'book-6/last-days.js'] },
+  { title: 'Drona', files: ['halls.js', 'stage.js', 'book-3/forest.js', 'war.js', 'book-4/virata.js', 'book-5/peace.js', 'book-6/field.js', 'book-7/helpers.js', 'book-7/drona-leads.js', 'book-7/elephant.js', 'book-7/wheel.js', 'book-7/sixteen-kings.js', 'book-7/vow.js', 'book-7/gate.js', 'book-7/lion-roar.js', 'book-7/night.js', 'book-7/last-day.js'] },
 ];
 let PARTS = []; // the parts of the book that is open
 const PLACES = []; // places that a book adds to the land
