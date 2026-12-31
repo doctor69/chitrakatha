@@ -48,7 +48,7 @@ Ready to watch:
 - **[Book 16: The Clubs](https://doctor69.github.io/chitrakatha/#mahabharata/16)**
 - **[Book 17: The Great Journey](https://doctor69.github.io/chitrakatha/#mahabharata/17)**
 - **[Book 18: The Ascent to Heaven](https://doctor69.github.io/chitrakatha/#mahabharata/18)**
-- **[Book 19, a bonus: Harivamsa](https://doctor69.github.io/chitrakatha/#mahabharata/19)** (the first 32 parts; more are coming)
+- **[Book 19, a bonus: Harivamsa](https://doctor69.github.io/chitrakatha/#mahabharata/19)** (the first 48 parts; more are coming)
 
 The other books are on the map and still to be made.
 
