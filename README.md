@@ -41,7 +41,7 @@ Ready to watch:
 - **[Book 9: Shalya](https://doctor69.github.io/chitrakatha/#mahabharata/9)**
 - **[Book 10: The Sleeping Warriors](https://doctor69.github.io/chitrakatha/#mahabharata/10)**
 - **[Book 11: The Women](https://doctor69.github.io/chitrakatha/#mahabharata/11)**
-- **[Book 12: Peace](https://doctor69.github.io/chitrakatha/#mahabharata/12)** (the first 25 parts; more are coming)
+- **[Book 12: Peace](https://doctor69.github.io/chitrakatha/#mahabharata/12)** (the first 40 parts; more are coming)
 
 The other books are on the map and still to be made.
 

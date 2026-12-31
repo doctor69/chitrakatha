@@ -17,7 +17,7 @@ const BOOKS = [
   { title: 'Shalya', files: ['halls.js', 'stage.js', 'book-3/forest.js', 'war.js', 'book-4/virata.js', 'book-5/peace.js', 'book-6/field.js', 'book-7/helpers.js', 'book-8/helpers.js', 'book-9/helpers.js', 'book-9/uncle.js', 'book-9/lake.js', 'book-9/river.js', 'book-9/duel.js'] },
   { title: 'The Sleeping Warriors', files: ['halls.js', 'stage.js', 'book-3/forest.js', 'war.js', 'book-4/virata.js', 'book-5/peace.js', 'book-6/field.js', 'book-7/helpers.js', 'book-8/helpers.js', 'book-9/helpers.js', 'book-10/helpers.js', 'book-10/sleepers.js'] },
   { title: 'The Women', files: ['halls.js', 'stage.js', 'book-3/forest.js', 'war.js', 'book-4/virata.js', 'book-5/peace.js', 'book-6/field.js', 'book-7/helpers.js', 'book-8/helpers.js', 'book-9/helpers.js', 'book-10/helpers.js', 'book-11/helpers.js', 'book-11/women.js'] },
-  { title: 'Peace', more: true, files: ['halls.js', 'stage.js', 'book-3/forest.js', 'war.js', 'book-4/virata.js', 'book-5/peace.js', 'book-6/field.js', 'book-7/helpers.js', 'book-8/helpers.js', 'book-9/helpers.js', 'book-10/helpers.js', 'book-11/helpers.js', 'book-12/helpers.js', 'book-12/sad-king.js', 'book-12/kings.js', 'book-12/beasts.js'] },
+  { title: 'Peace', more: true, files: ['halls.js', 'stage.js', 'book-3/forest.js', 'war.js', 'book-4/virata.js', 'book-5/peace.js', 'book-6/field.js', 'book-7/helpers.js', 'book-8/helpers.js', 'book-9/helpers.js', 'book-10/helpers.js', 'book-11/helpers.js', 'book-12/helpers.js', 'book-12/sad-king.js', 'book-12/kings.js', 'book-12/beasts.js', 'book-12/helpers-2.js', 'book-12/release-1.js', 'book-12/release-2.js'] },
 ];
 let PARTS = []; // the parts of the book that is open
 const PLACES = []; // places that a book adds to the land
@@ -85,9 +85,11 @@ function camera(u){ let i = KEYS.findIndex(q => q[0] > u); if(i < 0) i = KEYS.le
   aim(lerp(a[1], b[1], e), lerp(a[2], b[2], e) - lift*60, wider(Math.exp(lerp(Math.log(a[3]), Math.log(b[3]), e) + lift*.8))); }
 function shrink(){ host.querySelectorAll('.tell .say, .voice .say, .speech .say, .title h1').forEach(e => { e.style.width = ''; const r = document.createRange(); r.selectNodeContents(e); const w = r.getBoundingClientRect().width; if(w) e.style.width = Math.ceil(w + 2) + 'px'; }); } // cards hug their balanced lines
 addEventListener('resize', shrink);
-function placeCards(q, k){ const phone = W < 700;
-  S.forEach(p => p.cards.forEach(d => { const a = p === q ? Math.min(clamp((k - d.a)*p.len/.12 + (d.start ? 1 : 0)), clamp((d.b - k)*p.len/.12)) : 0; if(a <= 0){ if(d.on){ d.on = false; d.el.style.visibility = 'hidden'; } return; } if(!d.on){ d.on = true; d.el.style.visibility = 'visible'; } d.el.style.opacity = a.toFixed(3);
-    if(d.at){ const w = d.el.offsetWidth, h = d.el.offsetHeight, left = d.at[0] < cam.x, px = sx(d.at[0]), x = clamp(phone ? px - w/2 : left ? px - w + 20 : px - 20, 14, W - w - 14), floor = H - (phone ? 96 : 100) - h, y = clamp(sy(d.at[1]) - h - (phone ? 26 : 0), phone ? 76 : 74, floor); d.el.style.transform = `translate(${x.toFixed(1)}px,${(y + (1 - a)*8).toFixed(1)}px)`; d.el.style.setProperty('--tail', clamp((sx(d.at[0]) + (phone ? 0 : left ? 6 : -6) - x)/w*100, 12, 88) + '%'); } }));
+window.cardTop = null; // phone only: how high the words of the speaker reach, so that a picture can sit above them (null: words are at the top)
+function placeCards(q, k){ const phone = W < 700; let top;
+  S.forEach(p => p.cards.forEach(d => { const a = p === q ? Math.min(clamp((k - d.a)*p.len/.12 + (d.start ? 1 : 0)), clamp((d.b - k)*p.len/.12)) : 0; if(a <= 0){ if(d.on){ d.on = false; d.el.style.visibility = 'hidden'; } return; } if(!d.on){ d.on = true; d.el.style.visibility = 'visible'; } d.el.style.opacity = a.toFixed(3); if(!d.at) top = null;
+    if(d.at){ const w = d.el.offsetWidth, h = d.el.offsetHeight, left = d.at[0] < cam.x, px = sx(d.at[0]), x = clamp(phone ? px - w/2 : left ? px - w + 20 : px - 20, 14, W - w - 14), floor = H - (phone ? 96 : 100) - h, y = clamp(sy(d.at[1]) - h - (phone ? 26 : 0), phone ? 76 : 74, floor); top = phone && H > W ? y : null; d.el.style.transform = `translate(${x.toFixed(1)}px,${(y + (1 - a)*8).toFixed(1)}px)`; d.el.style.setProperty('--tail', clamp((sx(d.at[0]) + (phone ? 0 : left ? 6 : -6) - x)/w*100, 12, 88) + '%'); } }));
+  if(top !== undefined) window.cardTop = top;
 }
 function frame(clock){
   requestAnimationFrame(frame); const t = T = reduce ? 0 : Player.time(clock), m = document.documentElement.scrollHeight - innerHeight, target = m > 0 ? clamp(scrollY/m)*total : 0;

@@ -53,5 +53,5 @@ const flagFall = (x, y, k, col = '#5A7AC8') => { if(k <= 0) return; c.save(); c.
 const onElephant = (n, x, y, t, o = {}) => { c.save(); c.translate(x, 0); c.scale(o.dir || 1, 1); act(n, 6, y - 158*(o.s || 1), { sit: 1, s: .8, noShadow: true, ...(o.o || {}) }); elephant(0, y, o.s || 1, t, { dir: 1, cloth: o.cloth, walk: o.walk, col: o.col }); c.restore(); };
 Object.assign(NAMES, { ghatot: 'Ghatotkacha', iravan: 'Iravat', shikh: 'Shikhandin', bhagad: 'Bhagadatta', bhuri: 'Bhurishravas', alamb: 'Alambusha' });
 /* a bubble that goes with a narration card: on a phone it floats under the card, not behind it */
-const nbub = (x, y, ...a) => bubble(x, H > W ? y + 120 : y, ...a);
+const nbub = (x, y, r, ...a) => { const px = H > W && window.cardTop != null ? Math.min(r*cam.s, (window.cardTop - 72)/2) : 0; if(px > 38) bubble(x, cam.y + (window.cardTop - 8 - px - sy(cam.y))/cam.s + 165, px/cam.s, ...a); else bubble(x, H > W ? y + 120 : y, r, ...a); }; // on a phone: above the words
 window.PHONEW = w => w*(1 + .24*Math.max(0, Math.min(1, (w - 1080)/90)));
