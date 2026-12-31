@@ -1,15 +1,15 @@
-/* The film, adapted from the Mahabharata's (../mahabharata/film.js): takes the parts, runs the camera, the light, the cards and the menu of parts.
+/* The film, adapted from the Mahabharata's (../mahabharata/film.js) by way of Muna Madan (../munamadan/film.js): takes the parts, runs the camera, the light, the cards and the menu of parts.
    A scene: len (in screens of scrolling), light [from, to], cam [[k, x, y, width], ...].
    A scene with beats: true is timed by its cards: k is then the card number plus how far through it we are (2.5 = halfway through the third card),
    the camera and the light count the same way, and { wait: 1 } is a pause with no card.
    bank(k, t) = who stands on the land, over(k, t) = the air in front, cards. */
 let T = 0;
-const TITLE = 'Muna Madan', FILES = ['part-1.js', 'part-2.js', 'part-3.js', 'part-4.js', 'part-5.js', 'part-6.js'];
+const TITLE = 'The Wind in the Willows', FILES = Array.from({ length: typeof PART_COUNT === 'number' ? PART_COUNT : 12 }, (_, i) => `part-${i + 1}.js`);
 let PARTS = [];
 
 /* ---------- helpers for the scenes ---------- */
 const walkTo = (k, a, b, x0, x1) => { const q = seg(k, a, b); return { x: lerp(x0, x1, q), walk: q > 0 && q < 1 ? Math.min(1, q*8, (1 - q)*8) : 0, ph: lerp(x0, x1, q)/15 }; };
-const act = (n, x, y, o = {}) => person(n, x, y, o.s || 1, { t: T, ...o });
+const act = (n, x, y, o = {}) => person(n, x, y, o.s || CAST[n]?.s || 1, { t: T, ...o });
 const says = (k, i) => k > i + .05 && k < i + .82; // is this person speaking during beat i?
 const fade = (a, fn) => { if(a <= .01) return; c.save(); c.globalAlpha *= clamp(a); fn(); c.restore(); };
 const flipped = (x, fn) => { c.save(); c.translate(x, 0); c.scale(-1, 1); fn(); c.restore(); };
@@ -51,7 +51,7 @@ addEventListener('resize', shrink);
 window.cardTop = null; // phone only: how high the words of the speaker reach, so that a picture can sit above them (null: words are at the top)
 function placeCards(q, k){ const phone = W < 700; let top;
   S.forEach(p => p.cards.forEach(d => { const a = p === q ? Math.min(clamp((k - d.a)*p.len/.12 + (d.start ? 1 : 0)), clamp((d.b - k)*p.len/.12)) : 0; if(a <= 0){ if(d.on){ d.on = false; d.el.style.visibility = 'hidden'; } return; } if(!d.on){ d.on = true; d.el.style.visibility = 'visible'; } d.el.style.opacity = a.toFixed(3); if(!d.at) top = null;
-    if(d.at){ const w = d.el.offsetWidth, h = d.el.offsetHeight, left = d.at[0] < cam.x, px = sx(d.at[0]), x = clamp(phone ? px - w/2 : left ? px - w + 20 : px - 20, window.poemEdge || 14, W - w - 14), floor = H - (phone ? 96 : 100) - (window.poemFloor || 0) - h, y = clamp(sy(d.at[1]) - h - (phone ? 26 : 0), phone ? 76 : 74, floor); top = phone && H > W ? y : null; d.el.style.transform = `translate(${x.toFixed(1)}px,${(y + (1 - a)*8).toFixed(1)}px)`; d.el.style.setProperty('--tail', clamp((sx(d.at[0]) + (phone ? 0 : left ? 6 : -6) - x)/w*100, 12, 88) + '%'); } }));
+    if(d.at){ const w = d.el.offsetWidth, h = d.el.offsetHeight, left = d.at[0] < cam.x, px = sx(d.at[0]), x = clamp(phone ? px - w/2 : left ? px - w + 20 : px - 20, 14, W - w - 14), floor = H - (phone ? 96 : 100) - h, y = clamp(sy(d.at[1]) - h - (phone ? 26 : 0), phone ? 76 : 74, floor); top = phone && H > W ? y : null; d.el.style.transform = `translate(${x.toFixed(1)}px,${(y + (1 - a)*8).toFixed(1)}px)`; d.el.style.setProperty('--tail', clamp((sx(d.at[0]) + (phone ? 0 : left ? 6 : -6) - x)/w*100, 12, 88) + '%'); } }));
   if(top !== undefined) window.cardTop = top;
 }
 function frame(clock){
@@ -59,7 +59,7 @@ function frame(clock){
   if(reduce && !first && Math.abs(target - shown) < .0005) return; first = false;
   shown = reduce || Math.abs(target - shown) > 6 ? target : shown + (target - shown)*.12;
   let i = S.findIndex(q => shown >= q.a && shown < q.b); if(i < 0) i = S.length - 1; const q = S[i], at = clamp((shown - q.a)/q.len), k = q.marks ? beatAt(q, at) : at;
-  camera(shown); lean(q, at); if(q.lightFn) setLight(...q.lightFn(k)); else setLight(q.light[0], q.light[1], ease(clamp(k/(q.lightBy || 1))));
+  camera(shown); lean(q, at); SNOW = q.snowFn ? q.snowFn(k) : q.snow || 0; if(q.lightFn) setLight(...q.lightFn(k)); else setLight(q.light[0], q.light[1], ease(clamp(k/(q.lightBy || 1))));
   const se = q.season || ['green', 'green']; season.a = se[0]; season.b = se[1]; season.k = ease(clamp(k/(q.seasonBy || .7)));
   c.globalAlpha = 1; drawSky(t);
   if(q.inside){ land(); if(q.set) q.set(k, t); if(q.bank) q.bank(k, t); }
@@ -67,13 +67,13 @@ function frame(clock){
     if(sy(480) < H){ farHills(); land(); flock(t, 7, 300, 250, 46, .8); flock(t, 4, 1700, 330, 34, .6, '#8A9AB0'); ground(t); places(t); if(q.set) q.set(k, t); if(q.bank) q.bank(k, t); }
     else { land(); if(q.sky) q.bank(k, t); } }
   if(q.over) q.over(k, t);
-  flat(); c.fillStyle = lightNow[6]; c.fillRect(0, 0, W, H); placeCards(q, at); if(PARTS[now]) Sound.tick({ part: PARTS[now].title, book: 1, scene: i, k, at, q, t, still: reduce }); if(PARTS[now] && typeof Poem !== "undefined") Poem.tick(now, i, at); cue.style.opacity = !reduce ? 0 : clamp(1 - shown/.4);
+  flat(); c.fillStyle = lightNow[6]; c.fillRect(0, 0, W, H); placeCards(q, at); if(PARTS[now]) Sound.tick({ part: PARTS[now].title, book: 1, scene: i, k, at, q, t, still: reduce }); cue.style.opacity = !reduce ? 0 : clamp(1 - shown/.4);
 }
 
 /* ---------- the menu of the parts of this book ---------- */
 const btn = document.getElementById('chapters'), dlg = document.getElementById('books'); let was = false;
 const menuLabel = () => { btn.lastElementChild.textContent = `Part ${now + 1} of ${FILES.length}`; dlg.querySelectorAll('[data-part]').forEach(b => b.setAttribute('aria-current', +b.dataset.part === now)); };
-function buildMenu(){ const parts = document.createElement('div'); parts.className = 'parts'; PARTS.forEach((p, j) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = `Part ${j + 1}: ${p.title}`; b.dataset.part = j; b.onclick = () => { dlg.close('go'); go(j); }; parts.append(b); }); const read = document.createElement('a'); read.href = 'kavita.html'; read.className = 'read'; read.textContent = 'Read the whole poem in Nepali'; parts.append(read); dlg.querySelector('.parts')?.remove(); dlg.querySelector('h2').textContent = TITLE; dlg.append(parts); }
+function buildMenu(){ const parts = document.createElement('div'); parts.className = 'parts'; PARTS.forEach((p, j) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = `Part ${j + 1}: ${p.title}`; b.dataset.part = j; b.onclick = () => { dlg.close('go'); go(j); }; parts.append(b); }); dlg.querySelector('.parts')?.remove(); dlg.querySelector('h2').textContent = TITLE; dlg.append(parts); }
 btn.onclick = () => { was = playBtn().getAttribute('aria-label') === 'Pause'; play(false); dlg.returnValue = ''; dlg.showModal(); };
 dlg.addEventListener('close', () => { if(dlg.returnValue !== 'go' && was) play(true); });
 dlg.addEventListener('click', e => { if(e.target === dlg) dlg.close(); });
