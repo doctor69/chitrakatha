@@ -91,6 +91,7 @@ function scribe(x, y, t, sk, col, o){ contact(x, y + 2, 70, .2); c.fillStyle = c
 const lamp = (x, y, t) => { line('#8A5A2E', 6, [x, y], [x, y - 130]); poly('#8A5A2E', [x - 24, y], [x + 24, y], [x + 8, y - 12], [x - 8, y - 12]); oval(x, y - 134, 24, 9, '#C98A3A'); glow(x, y - 156, 90, 'rgba(255,206,110,.75)', .8 + .2*Math.sin(t*8 + x)); c.fillStyle = '#FFB53E'; c.beginPath(); c.moveTo(x - 8, y - 140); c.quadraticCurveTo(x - 9, y - 158, x + Math.sin(t*9 + x)*3, y - 176); c.quadraticCurveTo(x + 9, y - 158, x + 8, y - 140); c.fill(); };
 const BOOKSHALL = { id: 'books', title: 'Books', sub: 'A library in old Babylon. Pick a book from the shelves.', WORLD, PLACES: [
   { id: 'munamadan', x: 500, y: 760, w: 700, pin: 320, k: 1.4, name: 'मुनामदन', lang: 'ne', en: 'Muna Madan', about: 'Madan leaves his young wife Muna to trade in Lhasa. A long poem by Devkota, told in 6 parts.', film: true },
+  { id: 'windwillows', x: 1130, y: 760, w: 700, pin: 320, k: 1.4, name: 'The Wind in the Willows', about: 'Mole, Rat, Badger and the boastful Mr. Toad, by the river and in the Wild Wood. Grahame\'s book, told in 25 parts.', film: true },
 ], draw(t){
   c.fillStyle = '#F7E6C0'; c.fillRect(-1200, -1600, 6600, 1600); ziggurat(t); const L = library(); c.drawImage(L.q, -500, -640, L.w, L.h); c.fillStyle = '#D9B274'; c.fillRect(-1200, 1655, 6600, 1200);
   // the open roof: sky, beams and hanging gardens
