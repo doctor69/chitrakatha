@@ -73,7 +73,7 @@ nav .step{width:48px;padding:0;justify-content:center}
 /* the second map: numbered books along one road */
 #up{position:fixed;z-index:3;left:clamp(12px,2.4vw,30px);top:clamp(12px,3vh,28px)}#up[hidden]{display:none}
 .film #up{opacity:0;pointer-events:none}
-.epic header{top:calc(clamp(12px,3vh,28px) + 70px);left:clamp(18px,2.6vw,36px)}
+.inside header{top:calc(clamp(12px,3vh,28px) + 66px);left:clamp(18px,2.6vw,36px)}@media (min-width:760px){.inside:not(.epic) header{max-width:none}.inside:not(.epic) header p{max-width:none;width:fit-content;margin:.6em 0 0 -6px;padding:.4em .9em;border-radius:99px;background:var(--card)}}.inside h1{font-size:clamp(2.2rem,4.6vw,3.8rem)}
 .epic h1{font-size:clamp(2rem,3.9vw,3.3rem)}.epic header p{font-size:1.05rem;max-width:23ch}
 .epic #pins button{display:flex;align-items:center;gap:.45em;padding:3px 12px 3px 3px;font-size:.9rem;min-height:30px}
 .epic #pins b{display:grid;place-items:center;min-width:26px;height:26px;border-radius:99px;background:#E3E6EE;color:var(--ink);font-weight:700}
@@ -81,7 +81,10 @@ nav .step{width:48px;padding:0;justify-content:center}
 .epic #pins button:hover,.epic #pins button:focus-visible{z-index:2}
 .book{display:block;color:var(--rhodo);font-weight:700;font-size:.95rem;margin-bottom:2px}
 .epic .tile .soon{width:72px;height:72px}
-@media (min-width:760px) and (min-aspect-ratio:8/5){.epic #reel{display:none}}
+@media (min-width:760px) and (min-aspect-ratio:8/5){#reel{display:none}}
+body:not(.epic) #pins button{min-height:44px;padding:.35em 1.1em .4em;font-size:1.1rem}
+.home #pins button{font:italic 500 1.55rem/1.2 'Newsreader',Georgia,serif}
+#pins .later{color:var(--soft)}#pins small{display:block;color:var(--rhodo);font-size:.85rem;line-height:1.1}
 @media (max-width:1180px){.epic #pins span{display:none}.epic #pins button{padding:3px}}
 #veil{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(circle at 50% 45%,#fff,#EAF4FB)}
 .travel #veil{opacity:1;transition:opacity .45s .45s}
@@ -108,7 +111,7 @@ nav .step{width:48px;padding:0;justify-content:center}
 </header>
 <button type="button" id="pause" class="pill"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor"/></svg><span></span></button>
 <button type="button" id="up" class="pill" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2.5 4.5 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>All stories</button>
-<div id="pins" aria-hidden="true"></div>
+<div id="pins"></div>
 <main id="reel" aria-label="Stories"></main>
 <section id="place" aria-live="polite">
   <div id="card"></div>
@@ -122,6 +125,7 @@ nav .step{width:48px;padding:0;justify-content:center}
 <div id="theatre"></div>
 <script src="shared/kit.js"></script>
 <script src="epic.js"></script>
+<script src="lands.js"></script>
 <script src="world.js"></script>
 </body>
 </html>
