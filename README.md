@@ -26,7 +26,7 @@ Whole stories, told as moving pictures. *Chitrakatha* means "picture story".
 
 [![A second map: eighteen numbered places along one road, from a river palace, through battlefields and forests, up a snowy mountain to a golden city in the clouds](readme/epic.webp)](https://doctor69.github.io/chitrakatha/#mahabharata/map)
 
-**Five brothers, a hundred cousins, one throne.** The Mahabharata has a map of its own, with its 18 books as places along one road, from the river to heaven, and the Harivamsa, the life of Krishna, still to come as a bonus 19th.
+**Five brothers, a hundred cousins, one throne.** The Mahabharata has a map of its own, with its 18 books as places along one road, from the river to heaven, and the Harivamsa, the family of Krishna, up a side path as a bonus 19th.
 
 Ready to watch:
 
@@ -48,6 +48,7 @@ Ready to watch:
 - **[Book 16: The Clubs](https://doctor69.github.io/chitrakatha/#mahabharata/16)**
 - **[Book 17: The Great Journey](https://doctor69.github.io/chitrakatha/#mahabharata/17)**
 - **[Book 18: The Ascent to Heaven](https://doctor69.github.io/chitrakatha/#mahabharata/18)**
+- **[Book 19, a bonus: Harivamsa](https://doctor69.github.io/chitrakatha/#mahabharata/19)** (the first 16 parts; more are coming)
 
 The other books are on the map and still to be made.
 
