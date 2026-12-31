@@ -25,6 +25,7 @@ Ready to watch:
 - **[Book 2: The Assembly Hall](https://doctor69.github.io/chitrakatha/#mahabharata/2)**
 - **[Book 3: The Forest](https://doctor69.github.io/chitrakatha/#mahabharata/3)**
 - **[Book 4: The Court of Virata](https://doctor69.github.io/chitrakatha/#mahabharata/4)**
+- **[Book 5: The Effort for Peace](https://doctor69.github.io/chitrakatha/#mahabharata/5)**
 
 The other books are on the map and still to be made.
 
