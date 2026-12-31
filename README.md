@@ -44,6 +44,7 @@ Ready to watch:
 - **[Book 12: Peace](https://doctor69.github.io/chitrakatha/#mahabharata/12)**
 - **[Book 13: The Instructions](https://doctor69.github.io/chitrakatha/#mahabharata/13)**
 - **[Book 14: The Horse Sacrifice](https://doctor69.github.io/chitrakatha/#mahabharata/14)**
+- **[Book 15: The Hermitage](https://doctor69.github.io/chitrakatha/#mahabharata/15)**
 
 The other books are on the map and still to be made.
 
