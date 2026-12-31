@@ -43,6 +43,7 @@ Ready to watch:
 - **[Book 11: The Women](https://doctor69.github.io/chitrakatha/#mahabharata/11)**
 - **[Book 12: Peace](https://doctor69.github.io/chitrakatha/#mahabharata/12)**
 - **[Book 13: The Instructions](https://doctor69.github.io/chitrakatha/#mahabharata/13)**
+- **[Book 14: The Horse Sacrifice](https://doctor69.github.io/chitrakatha/#mahabharata/14)** (the first 22 parts; more are coming)
 
 The other books are on the map and still to be made.
 
