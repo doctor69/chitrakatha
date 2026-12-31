@@ -22,11 +22,20 @@ function beats(q){ // give each card time to be read, and note where each beat b
   const N = q.marks.length - 1, z = q.cam[q.cam.length - 1]; if(z[0] < N - .12) q.cam.push([N - .1, ...z.slice(1)]); // stay until the last card has been read
   q.len = u + .1; q.cards = q.cards.filter(d => !d.wait); q.cards.forEach(d => { d.a /= q.len; d.b /= q.len; }); q.cam = q.cam.map(([k, x, y, w]) => { const i = clamp(Math.floor(k), 0, q.marks.length - 2); return [Math.min(1, lerp(q.marks[i], q.marks[i + 1], k - i)/q.len), x, y, w]; });
 }
+/* With the poem shown beside the film, a scene that tells many of Devkota's lines plays slower, so that each line stays lit for at least LINE_SECONDS and can be read at its metre. */
+const LINE_SECONDS = 4.2, SECONDS_PER_UNIT = () => 3.4*(innerWidth < 700 ? .9 : 1); // the player moves one screen in 3.4 seconds; a unit of film is a screen (90% of one on a phone)
+function stretchOf(q){ if(typeof Poem === 'undefined' || !Poem.isOn() || !q.poem || typeof POEM === 'undefined') return 1; let n = 0; for(let j = q.poem[0]; j < q.poem[1]; j++) if(!/^\+?[#@•]/.test(POEM[j])) n++; return Math.max(1, n*LINE_SECONDS/(q.len0*SECONDS_PER_UNIT())); }
+function space(keep){ // lay the scenes out along the scroll track, keeping the same moment on screen if asked
+  let i = -1, at = 0; if(keep){ i = S.findIndex(q => shown >= q.a && shown < q.b); if(i < 0) i = S.length - 1; at = clamp((shown - S[i].a)/S[i].len); }
+  KEYS = []; total = 0; S.forEach(q => { const f = stretchOf(q); q.len = q.len0*f; if(q.marks0) q.marks = q.marks0.map(m => m*f); q.a = total; total += q.len; q.b = total; q.cam.forEach(([k, x, y, w]) => KEYS.push([q.a + k*q.len, x, y, w])); });
+  track.style.height = (total*(innerWidth < 700 ? 90 : 100) + 100) + 'vh';
+  if(keep && i >= 0){ shown = S[i].a + at*S[i].len; const m = document.documentElement.scrollHeight - innerHeight; if(m > 0) scrollTo(0, shown/total*m); }
+}
 const beatAt = (q, k) => { const u = k*q.len, M = q.marks; let i = M.findIndex(m => m > u); if(i < 0) i = M.length - 1; i = Math.max(1, i); return clamp(i - 1 + (u - M[i - 1])/(M[i] - M[i - 1]), 0, M.length - 1); };
 function load(i){
   now = i; const P = PARTS[i]; S = P.scenes; KEYS = []; total = 0; host.textContent = '';
-  S.forEach(q => { if(q.beats && !q.marks) beats(q); q.a = total; total += q.len; q.b = total; q.cam.forEach(([k, x, y, w]) => KEYS.push([q.a + k*q.len, x, y, w])); });
-  track.style.height = (total*(innerWidth < 700 ? 90 : 100) + 100) + 'vh'; scrollTo(0, 0); shown = 0; first = true;
+  S.forEach(q => { if(q.beats && !q.marks) beats(q); if(q.len0 == null){ q.len0 = q.len; q.marks0 = q.marks && q.marks.slice(); } });
+  space(false); scrollTo(0, 0); shown = 0; first = true;
   const last = S[S.length - 1], next = PARTS[i + 1], end = last.cards.find(d => d.end); if(!end) last.cards.push({ end: true, title: next ? `Next, part ${i + 2}` : TITLE, big: next ? next.title : 'The end', go: next ? i + 1 : 0, label: next ? `Play part ${i + 2}` : 'Watch again from part 1', a: 1 - 1.5/last.len, b: 9 });
   if(!S[0].cards.some(d => d.start)) S[0].cards.unshift({ start: true, title: `${TITLE} · Part ${i + 1} of ${FILES.length}`, big: P.title, a: 0, b: S[0].marks ? (S[0].marks[1] - .05)/S[0].len : .25 });
   S.forEach(q => q.cards.forEach(d => { const el = document.createElement('div'); el.className = 'card ' + (d.title ? 'title' : d.count ? 'count' : d.voice ? 'voice' : d.at ? 'speech' : 'tell') + (d.lang ? ' verse' : ''); if(d.lang) el.lang = d.lang; const add = (tag, cls, txt) => { const e = document.createElement(tag); e.className = cls; e.textContent = txt; el.appendChild(e); return e; };
@@ -81,5 +90,5 @@ dlg.querySelector('.close').onclick = () => dlg.close();
 addEventListener('keydown', e => { if(dlg.open) e.stopImmediatePropagation(); else if(e.key === ' ' && e.target.tagName === 'BUTTON') e.stopImmediatePropagation(); }, true); // the player must not also react
 
 async function start(){ const m = /^#part-(\d+)$/.exec(location.hash); await open(); load(m ? clamp(m[1] - 1, 0, PARTS.length - 1) : 0); if(document.readyState !== 'complete') await new Promise(r => addEventListener('load', r)); setTimeout(() => play(true)); (document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]) : Promise.resolve()).then(() => { shrink(); requestAnimationFrame(frame); }); }
-return { start, go, beats: () => S.flatMap(q => (q.marks || [0]).slice(0, -1).map((m, i) => (q.a + (q.marks ? lerp(m, q.marks[i + 1], .6) : 0))/total)) }; // beats: where each card sits, for checking the film
+return { start, go, respace: () => space(true), beats: () => S.flatMap(q => (q.marks || [0]).slice(0, -1).map((m, i) => (q.a + (q.marks ? lerp(m, q.marks[i + 1], .6) : 0))/total)) }; // beats: where each card sits, for checking the film
 })();
