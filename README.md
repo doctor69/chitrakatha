@@ -21,7 +21,7 @@ Whole stories, told as moving pictures. *Chitrakatha* means "picture story".
 |---|---|
 | [![Three men wait behind a rock as a man walks by with a goat on his shoulders](readme/khasi.webp)](https://doctor69.github.io/chitrakatha/khasi/)<br>**बाहुनको खसी (The Bahun's Goat)**<br>A man buys a goat. Three strangers swear it is something else. | [![A man walks a mountain road toward a glowing bag of gold](readme/dust.webp)](https://doctor69.github.io/chitrakatha/dust/)<br>**Dust**<br>Twice, gold is left on the road. Twice, nobody picks it up. |
 | [![Two elders stand before their army, then Arjuna and Krishna ride out in the chariot](readme/gita.webp)](https://doctor69.github.io/chitrakatha/gita/)<br>**श्रीमद्भगवद्गीता (The Bhagavad Gita)**<br>Between two armies, Arjuna puts down his bow and asks Krishna why. | [![Lakshmi and Saraswati stand on lotuses beside Krishna as light passes between them](readme/richness.webp)](https://doctor69.github.io/chitrakatha/richness/)<br>**Richness**<br>Bob Marley is asked if he is rich. Lakshmi and Saraswati ask Krishna for a gift. |
-| [![Muna and Madan stand on a rooftop in Kathmandu at dusk, the Himalaya behind them](readme/munamadan.webp)](https://doctor69.github.io/chitrakatha/munamadan/)<br>**मुनामदन (Muna Madan)**<br>Madan leaves his young wife Muna to trade in Lhasa. Devkota's poem, told in 6 parts. | |
+| [![Muna and Madan stand on a rooftop in Kathmandu at dusk, the Himalaya behind them](readme/munamadan.webp)](https://doctor69.github.io/chitrakatha/munamadan/)<br>**मुनामदन (Muna Madan)**<br>Madan leaves his young wife Muna to trade in Lhasa. Devkota's poem, told in 6 parts, with [his Nepali text](https://doctor69.github.io/chitrakatha/munamadan/kavita.html) beside each scene. | |
 
 ## The Mahabharata
 

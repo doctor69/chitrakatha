@@ -51,7 +51,7 @@ addEventListener('resize', shrink);
 window.cardTop = null; // phone only: how high the words of the speaker reach, so that a picture can sit above them (null: words are at the top)
 function placeCards(q, k){ const phone = W < 700; let top;
   S.forEach(p => p.cards.forEach(d => { const a = p === q ? Math.min(clamp((k - d.a)*p.len/.12 + (d.start ? 1 : 0)), clamp((d.b - k)*p.len/.12)) : 0; if(a <= 0){ if(d.on){ d.on = false; d.el.style.visibility = 'hidden'; } return; } if(!d.on){ d.on = true; d.el.style.visibility = 'visible'; } d.el.style.opacity = a.toFixed(3); if(!d.at) top = null;
-    if(d.at){ const w = d.el.offsetWidth, h = d.el.offsetHeight, left = d.at[0] < cam.x, px = sx(d.at[0]), x = clamp(phone ? px - w/2 : left ? px - w + 20 : px - 20, 14, W - w - 14), floor = H - (phone ? 96 : 100) - h, y = clamp(sy(d.at[1]) - h - (phone ? 26 : 0), phone ? 76 : 74, floor); top = phone && H > W ? y : null; d.el.style.transform = `translate(${x.toFixed(1)}px,${(y + (1 - a)*8).toFixed(1)}px)`; d.el.style.setProperty('--tail', clamp((sx(d.at[0]) + (phone ? 0 : left ? 6 : -6) - x)/w*100, 12, 88) + '%'); } }));
+    if(d.at){ const w = d.el.offsetWidth, h = d.el.offsetHeight, left = d.at[0] < cam.x, px = sx(d.at[0]), x = clamp(phone ? px - w/2 : left ? px - w + 20 : px - 20, window.poemEdge || 14, W - w - 14), floor = H - (phone ? 96 : 100) - (window.poemFloor || 0) - h, y = clamp(sy(d.at[1]) - h - (phone ? 26 : 0), phone ? 76 : 74, floor); top = phone && H > W ? y : null; d.el.style.transform = `translate(${x.toFixed(1)}px,${(y + (1 - a)*8).toFixed(1)}px)`; d.el.style.setProperty('--tail', clamp((sx(d.at[0]) + (phone ? 0 : left ? 6 : -6) - x)/w*100, 12, 88) + '%'); } }));
   if(top !== undefined) window.cardTop = top;
 }
 function frame(clock){
@@ -67,13 +67,13 @@ function frame(clock){
     if(sy(480) < H){ farHills(); land(); flock(t, 7, 300, 250, 46, .8); flock(t, 4, 1700, 330, 34, .6, '#8A9AB0'); ground(t); places(t); if(q.set) q.set(k, t); if(q.bank) q.bank(k, t); }
     else { land(); if(q.sky) q.bank(k, t); } }
   if(q.over) q.over(k, t);
-  flat(); c.fillStyle = lightNow[6]; c.fillRect(0, 0, W, H); placeCards(q, at); if(PARTS[now]) Sound.tick({ part: PARTS[now].title, book: 1, scene: i, k, at, q, t, still: reduce }); cue.style.opacity = !reduce ? 0 : clamp(1 - shown/.4);
+  flat(); c.fillStyle = lightNow[6]; c.fillRect(0, 0, W, H); placeCards(q, at); if(PARTS[now]) Sound.tick({ part: PARTS[now].title, book: 1, scene: i, k, at, q, t, still: reduce }); if(PARTS[now] && typeof Poem !== "undefined") Poem.tick(now, i, at); cue.style.opacity = !reduce ? 0 : clamp(1 - shown/.4);
 }
 
 /* ---------- the menu of the parts of this book ---------- */
 const btn = document.getElementById('chapters'), dlg = document.getElementById('books'); let was = false;
 const menuLabel = () => { btn.lastElementChild.textContent = `Part ${now + 1} of ${FILES.length}`; dlg.querySelectorAll('[data-part]').forEach(b => b.setAttribute('aria-current', +b.dataset.part === now)); };
-function buildMenu(){ const parts = document.createElement('div'); parts.className = 'parts'; PARTS.forEach((p, j) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = `Part ${j + 1}: ${p.title}`; b.dataset.part = j; b.onclick = () => { dlg.close('go'); go(j); }; parts.append(b); }); dlg.querySelector('.parts')?.remove(); dlg.querySelector('h2').textContent = TITLE; dlg.append(parts); }
+function buildMenu(){ const parts = document.createElement('div'); parts.className = 'parts'; PARTS.forEach((p, j) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = `Part ${j + 1}: ${p.title}`; b.dataset.part = j; b.onclick = () => { dlg.close('go'); go(j); }; parts.append(b); }); const read = document.createElement('a'); read.href = 'kavita.html'; read.className = 'read'; read.textContent = 'Read the whole poem in Nepali'; parts.append(read); dlg.querySelector('.parts')?.remove(); dlg.querySelector('h2').textContent = TITLE; dlg.append(parts); }
 btn.onclick = () => { was = playBtn().getAttribute('aria-label') === 'Pause'; play(false); dlg.returnValue = ''; dlg.showModal(); };
 dlg.addEventListener('close', () => { if(dlg.returnValue !== 'go' && was) play(true); });
 dlg.addEventListener('click', e => { if(e.target === dlg) dlg.close(); });
