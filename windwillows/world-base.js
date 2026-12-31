@@ -45,10 +45,10 @@ function clouds(t, thick = 1){
   if(cam.y < 100) layer(.5, () => { const R = rng(15); for(let i=0;i<12;i++){ const w = 460 + R()*520, L = 3000, x = ((R()*L + t*(9 + R()*8) - LX0) % L + L) % L + LX0 - 500; puff(x, -200 - R()*1000, w, i, .8); } });
 }
 function mountains(a = 1){ // the Downs: long low chalk hills far off, the Rat's 'Mountains of the Moon'
-  layer(.16, () => { const col = hex(lightNow[3], lightNow[2], .25), y = x => 560 - 70*(.55 + .45*Math.sin(x*.0011 + 1.3)*Math.sin(x*.00047 + .4)); const g = c.createLinearGradient(0, 470, 0, 620); g.addColorStop(0, col); g.addColorStop(1, hex(col, lightNow[2], .5)); c.globalAlpha = a*.9; c.fillStyle = g; c.beginPath(); c.moveTo(LX0 - 10, 640); for(let x=Math.floor(LX0/40)*40 - 40;x<LX1 + 80;x+=40) c.lineTo(x, y(x)); c.lineTo(LX1 + 20, 640); c.fill(); c.globalAlpha = 1; }); }
+  layer(.16, () => { const col = hex(lightNow[3], lightNow[2], .25), y = x => 560 - 70*(.55 + .45*Math.sin(x*.0011 + 1.3)*Math.sin(x*.00047 + .4)); const g = c.createLinearGradient(LX0, 470, LX0, 620); g.addColorStop(0, col); g.addColorStop(1, hex(col, lightNow[2], .5)); c.globalAlpha = a*.9; c.fillStyle = g; c.beginPath(); c.moveTo(LX0 - 10, 640); for(let x=Math.floor(LX0/40)*40 - 40;x<LX1 + 80;x+=40) c.lineTo(x, y(x)); c.lineTo(LX1 + 20, 640); c.fill(); c.globalAlpha = 1; }); }
 function hills(){
   [[.3, 3, 66, 0], [.46, 8, 44, .55]].forEach(([p, seed, amp, k], j) => layer(p, () => { const col = hex(lightNow[3], lightNow[4], .35 + k), y = x => 566 + j*24 - amp*(.5 + .5*Math.sin(x*.0031 + seed)*Math.sin(x*.0013 + seed*2)) - 8*Math.sin(x*.013 + seed);
-    const g = c.createLinearGradient(0, 500, 0, 640); g.addColorStop(0, col); g.addColorStop(1, hex(col, lightNow[2], .4)); c.fillStyle = g; c.beginPath(); c.moveTo(LX0 - 10, 660); for(let x=Math.floor(LX0/24)*24 - 24;x<LX1 + 48;x+=24) c.lineTo(x, y(x)); c.lineTo(LX1 + 20, 660); c.fill();
+    const g = c.createLinearGradient(LX0, 500, LX0, 640); g.addColorStop(0, col); g.addColorStop(1, hex(col, lightNow[2], .4)); c.fillStyle = g; c.beginPath(); c.moveTo(LX0 - 10, 660); for(let x=Math.floor(LX0/24)*24 - 24;x<LX1 + 48;x+=24) c.lineTo(x, y(x)); c.lineTo(LX1 + 20, 660); c.fill();
     if(j){ for(let i=Math.floor(LX0/34);i<LX1/34 + 1;i++){ const R = rng(i*7 + 3), q = R(); if(q < .35) continue; const x = i*34 + q*26, s = 7 + R()*R()*20; c.fillStyle = hex(lightNow[4], '#3E7E62', .22 + R()*.22); c.beginPath(); c.ellipse(x, y(x) - s*.2, s*1.35, s, 0, 0, TAU); c.fill(); } } }));
 }
 

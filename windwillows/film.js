@@ -25,7 +25,7 @@ function beats(q){ // give each card time to be read, and note where each beat b
 const beatAt = (q, k) => { const u = k*q.len, M = q.marks; let i = M.findIndex(m => m > u); if(i < 0) i = M.length - 1; i = Math.max(1, i); return clamp(i - 1 + (u - M[i - 1])/(M[i] - M[i - 1]), 0, M.length - 1); };
 function load(i){
   now = i; const P = PARTS[i]; S = P.scenes; KEYS = []; total = 0; host.textContent = '';
-  S.forEach(q => { if(q.beats && !q.marks) beats(q); q.a = total; total += q.len; q.b = total; q.cam.forEach(([k, x, y, w]) => KEYS.push([q.a + k*q.len, x, y, w])); });
+  S.forEach(q => { if(q.beats && !q.marks) beats(q); q.a = total; total += q.len; q.b = total; q.cam.forEach(([k, x, y, w]) => KEYS.push([q.a + k*q.len, x, y, w, q.a])); });
   track.style.height = (total*(innerWidth < 700 ? 90 : 100) + 100) + 'vh'; scrollTo(0, 0); shown = 0; first = true;
   const last = S[S.length - 1], next = PARTS[i + 1], end = last.cards.find(d => d.end); if(!end) last.cards.push({ end: true, title: next ? `Next, part ${i + 2}` : TITLE, big: next ? next.title : 'The end', go: next ? i + 1 : 0, label: next ? `Play part ${i + 2}` : 'Watch again from part 1', a: 1 - 1.5/last.len, b: 9 });
   if(!S[0].cards.some(d => d.start)) S[0].cards.unshift({ start: true, title: `${TITLE} · Part ${i + 1} of ${FILES.length}`, big: P.title, a: 0, b: S[0].marks ? (S[0].marks[1] - .05)/S[0].len : .25 });
@@ -45,6 +45,7 @@ let nudge = 0; // on a narrow phone the camera leans over to whoever is speaking
 const wider = w => w;
 function lean(q, at){ const d = W < H && q.cards.find(d => d.at && at >= d.a && at < d.b), room = W/cam.s*.3, off = d ? d.at[0] - cam.x : 0, goal = Math.sign(off)*Math.max(0, Math.abs(off) - room); nudge = reduce ? goal : nudge + (goal - nudge)*.07; if(Math.abs(nudge) > .5) aim(cam.x + nudge, cam.y - (H/cam.s > 1100 ? 40 : 0), cam.w); }
 function camera(u){ let i = KEYS.findIndex(q => q[0] > u); if(i < 0) i = KEYS.length; const a = KEYS[Math.max(0, i - 1)], b = KEYS[Math.min(KEYS.length - 1, i)], k = a === b ? 0 : (u - a[0])/(b[0] - a[0]), e = k*k*(3 - 2*k), far = Math.min(1.5, Math.max(0, Math.abs(b[1] - a[1]) - 2600)/6000), lift = Math.sin(e*Math.PI)*far; // long flights rise and look down on the land
+  if(a[4] !== b[4] && Math.abs(b[1] - a[1]) > 4000){ const z = u >= b[4] ? b : a; aim(z[1], z[2], z[3]); return; } // far apart, in two scenes (a room and the land): cut, don't fly
   aim(lerp(a[1], b[1], e), lerp(a[2], b[2], e) - lift*60, wider(Math.exp(lerp(Math.log(a[3]), Math.log(b[3]), e) + lift*.8))); }
 function shrink(){ host.querySelectorAll('.tell .say, .voice .say, .speech .say, .title h1').forEach(e => { e.style.width = ''; const r = document.createRange(); r.selectNodeContents(e); const w = r.getBoundingClientRect().width; if(w) e.style.width = Math.ceil(w + 2) + 'px'; }); } // cards hug their balanced lines
 addEventListener('resize', shrink);

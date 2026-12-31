@@ -1,11 +1,11 @@
 /* The country of The Wind in the Willows, laid out along one long line, x from west to east. The land meets the sky at y = 600; people stand at y = 704.
-   -1600 to 300 the Mole's meadow; 560-7900 the River (the Rat's hole at 1700, the Wild Wood seen across it at 3300, the backwater, weir and mill at 4400, the Piper's island at 5800, Toad Hall on its far bank at 7200);
+   -1600 to 300 the Mole's meadow; 560-7900 the River (the Rat's hole at 1700, the Wild Wood seen across it at 3300, the backwater, weir and mill at 4400, the Piper's island at 5800, the boat-house and the creek bridge at 6600-6700 where the river ends, Toad Hall on its lawns at 7400);
    8400 Toad Hall's stable-yard; 9000-12800 the high road and the common (the camp at 10000, the crash at 11400, the little town and its station at 12600);
    14000-17200 the Wild Wood (the old beech at 15000, the Badger's dell at 16200, the edge of the wood at 17200); 18200-19800 the fields, the lane and the wheatfield;
    20600 the village in the snow; 23000-24600 the town (the Red Lion at 23000, the market at 23700, the castle at 24600); 26000-29400 the railway (the station at 26000, the tunnel at 28400, the wood beyond);
    31000-33200 the canal; 34200 the common with the caravan; 35400-36200 the high road again and the horse-pond.
    Rooms are far to the west: see INSIDE below. */
-const MEADOW = -900, RIVER0 = 560, RATHOLE = 1700, BACKWATER = 4400, ISLAND = 5800, TOADHALL = 7200, RIVER1 = 7900, STABLE = 8500,
+const MEADOW = -900, RIVER0 = 560, RATHOLE = 1700, BACKWATER = 4400, ISLAND = 5800, TOADHALL = 7400, RIVER1 = 6760, STABLE = 8500, BOATHOUSE = 6600, CREEK = 6680,
   ROAD = 9200, CAMP = 10000, CRASH = 11400, LITTLETOWN = 12600, WOOD0 = 14000, BEECH = 15000, DELL = 16200, WOODEDGE = 17300,
   FIELDS = 18400, LANE = 19000, WHEAT = 19700, VILLAGE = 20700, TOWN = 23000, MARKET = 23700, CASTLE = 24700,
   STATION = 26000, TUNNEL = 28400, NIGHTWOOD = 29400, CANAL0 = 31000, CANAL1 = 33200, GORSE = 34200, HIGHROAD = 35300, POND = 36100;
@@ -23,7 +23,7 @@ const roadAt = x => ROADS.some(([a, b]) => x > a && x < b);
 function ground(t){
   const X0 = VX0 - 100, X1 = VX1 + 100, hg = c.createLinearGradient(X0, 0, X1, 0), n = 8; for(let i=0;i<=n;i++){ const x = lerp(X0, X1, i/n); hg.addColorStop(i/n, hex(hex(zoneCol(x), lightNow[5], .25), '#F4F6F8', SNOW*.85)); }
   c.fillStyle = hg; c.fillRect(X0, 600, X1 - X0, Math.max(1200, VY1 - 600 + 100));
-  const vg = c.createLinearGradient(0, 600, 0, 1000); vg.addColorStop(0, 'rgba(255,255,255,.22)'); vg.addColorStop(.25, 'rgba(255,255,255,0)'); vg.addColorStop(1, 'rgba(40,60,40,.18)'); c.fillStyle = vg; c.fillRect(X0, 600, X1 - X0, Math.max(1200, VY1 - 600 + 100));
+  const vg = c.createLinearGradient(X0, 600, X0, 1000); vg.addColorStop(0, 'rgba(255,255,255,.22)'); vg.addColorStop(.25, 'rgba(255,255,255,0)'); vg.addColorStop(1, 'rgba(40,60,40,.18)'); c.fillStyle = vg; c.fillRect(X0, 600, X1 - X0, Math.max(1200, VY1 - 600 + 100));
   // roads: a pale dusty band where people walk
   for(const [a, b] of ROADS){ if(b < X0 || a > X1) continue; const ra = Math.max(a, X0 - 60), rb = Math.min(b, X1 + 60); c.fillStyle = SNOW > .5 ? 'rgba(220,214,206,.55)' : 'rgba(222,200,150,.6)'; c.beginPath(); c.moveTo(ra, 690); for(let x=Math.floor(ra/80)*80;x<rb + 80;x+=80) c.lineTo(Math.min(x, rb), 690 + Math.sin(x*.002)*4); for(let x=Math.ceil(rb/80)*80;x>ra - 80;x-=80) c.lineTo(Math.max(x, ra), 730 + Math.sin(x*.0017)*5); c.fill(); }
   // tufts, stones and flowers
@@ -35,7 +35,7 @@ function ground(t){
 }
 /* the river: a far bank, the moving water, the near bank's lip, reeds */
 function water(t, x0, x1, top0, bot0){ if(x1 < VX0 - 100 || x0 > VX1 + 100) return; const a = Math.max(x0, VX0 - 100), b = Math.min(x1, VX1 + 100), canal = top0 > 630, top = top0, end = x => ease(clamp(Math.min((x - x0)/260, (x1 - x)/260))), botAt = x => top0 + (bot0 - top0)*end(x), bot = bot0;
-  const ice = SNOW*.3, g = c.createLinearGradient(0, top, 0, bot); g.addColorStop(0, hex(hex('#7AB4C8', lightNow[1], .35), '#DCE8EC', ice)); g.addColorStop(1, hex(hex('#4E92AE', lightNow[0], .25), '#C8D8E0', ice)); c.fillStyle = g;
+  const ice = SNOW*.3, g = c.createLinearGradient(a, top, a, bot); g.addColorStop(0, hex(hex('#7AB4C8', lightNow[1], .35), '#DCE8EC', ice)); g.addColorStop(1, hex(hex('#4E92AE', lightNow[0], .25), '#C8D8E0', ice)); c.fillStyle = g;
   c.beginPath(); c.moveTo(a, top + 2*Math.sin(a*.01)); for(let x=Math.floor(a/40)*40;x<=b + 40;x+=40) c.lineTo(x, top + 2*Math.sin(x*.01)); for(let x=Math.ceil(b/40)*40;x>=a - 40;x-=40) c.lineTo(x, botAt(x) + 3*Math.sin(x*.007)*end(x)); c.fill();
   // the sky's light and the far trees' shadows on the water
   c.fillStyle = 'rgba(255,255,255,.18)'; for(let i=Math.floor(a/220);i<b/220 + 1;i++){ const R = rng(i*5 + 2), x = i*220 + R()*120; if(end(x) < .8) continue; c.beginPath(); c.ellipse(x, top + 10 + R()*(bot - top - 20), 40 + R()*70, 2.4, 0, 0, TAU); c.fill(); }
@@ -55,7 +55,7 @@ function water(t, x0, x1, top0, bot0){ if(x1 < VX0 - 100 || x0 > VX1 + 100) retu
 function farHills(){ const wd = woodAt(cam.x);
   [[.3, 3, 60, 0], [.46, 8, 40, .55]].forEach(([p, seed, amp, k], j) => layer(p, () => { let col = hex(lightNow[3], lightNow[4], .35 + k); col = hex(col, '#2E4A36', wd*.5*(j + 1)); col = hex(col, '#EEF2F6', SNOW*.8);
     const y = x => 568 + j*22 - amp*(.5 + .5*Math.sin(x*.0031 + seed)*Math.sin(x*.0013 + seed*2)) - 6*Math.sin(x*.013 + seed);
-    const g = c.createLinearGradient(0, 480, 0, 640); g.addColorStop(0, col); g.addColorStop(1, hex(col, lightNow[2], .4)); c.fillStyle = g; c.beginPath(); c.moveTo(LX0 - 10, 660); for(let x=Math.floor(LX0/24)*24 - 24;x<LX1 + 48;x+=24) c.lineTo(x, y(x)); c.lineTo(LX1 + 20, 660); c.fill();
+    const g = c.createLinearGradient(LX0, 480, LX0, 640); g.addColorStop(0, col); g.addColorStop(1, hex(col, lightNow[2], .4)); c.fillStyle = g; c.beginPath(); c.moveTo(LX0 - 10, 660); for(let x=Math.floor(LX0/24)*24 - 24;x<LX1 + 48;x+=24) c.lineTo(x, y(x)); c.lineTo(LX1 + 20, 660); c.fill();
     if(j){ c.strokeStyle = hex(col, '#2E5A3A', SNOW > .5 ? .3 : .45); c.lineWidth = 3; for(let i=Math.floor(LX0/180);i<LX1/180 + 1;i++){ const x = i*180 + (rng(i)()*60); c.beginPath(); c.moveTo(x, y(x)); c.lineTo(x + 30, 640); c.stroke(); }
       for(let i=Math.floor(LX0/30);i<LX1/30 + 1;i++){ const R = rng(i*7 + 3), q = R(); if(q < .3 + (1 - wd)*.25) continue; const x = i*30 + q*20, s = 7 + R()*R()*(16 + wd*20); c.fillStyle = hex(hex(lightNow[4], '#3E7E62', .22 + R()*.22), '#1E3A2A', wd*.5); c.beginPath(); c.ellipse(x, y(x) - s*.2, s*1.35, s, 0, 0, TAU); c.fill(); } } }));
 }
@@ -93,14 +93,14 @@ const hallArt = () => sprite('toadhall', 1300, 760, 1.2, g => { g.translate(650,
   for(const x of [-430, -300, 300, 430]){ win(x, -270, 84, 90); win(x, -120, 84, 100); } win(0, -360, 150, 90); win(-90, -200, 60, 80); win(90, -200, 60, 80);
   g.fillStyle = '#5A3A2A'; g.beginPath(); g.moveTo(-44, 0); g.lineTo(-44, -120); g.quadraticCurveTo(0, -170, 44, -120); g.lineTo(44, 0); g.fill(); g.fillStyle = '#E8DCC0'; g.fillRect(-110, -10, 220, 10); g.fillRect(-90, -20, 180, 10);
   g.fillStyle = '#E8DCC0'; g.font = 'italic 28px Georgia'; g.textAlign = 'center'; });
-function toadHall(t){ if(VX1 < TOADHALL - 1200 || VX0 > STABLE + 900) return; const k = .72, x = TOADHALL, y = 616;
-  for(const [tx, s, v] of [[x - 820, .42, 0], [x + 760, .46, 2], [x + 1000, .4, 1]]) tree(tx, y - 4, s, v, t);
+function toadHall(t){ if(VX1 < BOATHOUSE - 400 || VX0 > STABLE + 900) return; const k = .72, x = TOADHALL, y = 616;
+  for(const [tx, s, v] of [[x - 560, .42, 0], [x + 560, .46, 2], [x + 760, .4, 1]]) tree(tx, y - 4, s, v, t);
   const a = hallArt(); c.drawImage(a, x - 650*k, y - 740*k + 6, 1300*k, 760*k); if(SNOW > .3){ c.fillStyle = `rgba(250,252,255,${SNOW*.8})`; c.fillRect(x - 380*k, y - 470*k, 760*k, 8); }
-  // the boat-house by the creek, and the little wooden bridge over the creek's mouth
-  c.fillStyle = '#8A6A4A'; c.fillRect(x + 420, y - 90, 170, 90); c.fillStyle = '#6A4A3A'; c.beginPath(); c.moveTo(x + 400, y - 88); c.lineTo(x + 505, y - 150); c.lineTo(x + 610, y - 88); c.fill(); c.fillStyle = '#3A2A20'; c.fillRect(x + 450, y - 60, 110, 60);
-  c.strokeStyle = '#8A6A4A'; c.lineWidth = 6; c.beginPath(); c.moveTo(x + 330, y + 2); c.quadraticCurveTo(x + 380, y - 40, x + 430, y + 2); c.stroke(); c.lineWidth = 2; for(let i=0;i<6;i++){ c.beginPath(); c.moveTo(x + 336 + i*18, y - 6 - Math.sin(i/5*Math.PI)*28); c.lineTo(x + 336 + i*18, y - 22 - Math.sin(i/5*Math.PI)*30); c.stroke(); }
-  // the notice by the creek
-  c.fillStyle = '#F4EEE0'; c.fillRect(x + 610, y - 46, 56, 26); c.fillStyle = '#6A4A3A'; c.fillRect(x + 636, y - 20, 4, 22); c.fillStyle = '#3A2A20'; c.font = '7px Georgia'; c.textAlign = 'center'; c.fillText('PRIVATE.', x + 638, y - 36); c.fillText('No landing allowed', x + 638, y - 26);
+  // the boat-house by the creek, the little wooden bridge over the creek, and the notice
+  const bx = BOATHOUSE; c.fillStyle = '#8A6A4A'; c.fillRect(bx - 110, y - 100, 220, 100); c.fillStyle = '#6A4A3A'; c.beginPath(); c.moveTo(bx - 130, y - 98); c.lineTo(bx, y - 170); c.lineTo(bx + 130, y - 98); c.fill(); c.fillStyle = '#2A1E16'; c.fillRect(bx - 70, y - 70, 140, 70);
+  for(let i=0;i<4;i++){ c.fillStyle = ['#E2B45A', '#3E6EA8', '#C8323A', '#4E8A5A'][i]; c.beginPath(); c.ellipse(bx, y - 60 + i*14, 60, 5, 0, 0, TAU); c.fill(); } // boats slung up, unused
+  const kx = CREEK; c.strokeStyle = '#8A6A4A'; c.lineWidth = 7; c.beginPath(); c.moveTo(kx - 70, y + 34); c.quadraticCurveTo(kx, y - 14, kx + 70, y + 34); c.stroke(); c.lineWidth = 2.4; for(let i=0;i<8;i++){ const q = i/7; c.beginPath(); c.moveTo(kx - 66 + q*132, y + 30 - Math.sin(q*Math.PI)*40); c.lineTo(kx - 66 + q*132, y + 12 - Math.sin(q*Math.PI)*42); c.stroke(); } c.beginPath(); c.moveTo(kx - 66, y + 12); c.quadraticCurveTo(kx, y - 36, kx + 66, y + 12); c.stroke();
+  c.fillStyle = '#F4EEE0'; c.fillRect(kx + 110, y - 48, 60, 28); c.fillStyle = '#6A4A3A'; c.fillRect(kx + 138, y - 20, 4, 22); c.fillStyle = '#3A2A20'; c.font = '7px Georgia'; c.textAlign = 'center'; c.fillText('PRIVATE.', kx + 140, y - 38); c.fillText('No landing allowed', kx + 140, y - 27);
   // pigeons on the roof line
   for(let i=0;i<6;i++){ const px = x - 300 + i*110 + Math.sin(t*.5 + i)*6; c.fillStyle = '#9A9EAE'; c.beginPath(); c.ellipse(px, y - 400*k + 8, 7, 4.4, 0, 0, TAU); c.fill(); c.beginPath(); c.arc(px + 6, y - 400*k + 4, 3, 0, TAU); c.fill(); }
   // flower beds along the terrace
@@ -160,7 +160,7 @@ function places(t){
   if(VX1 > MEADOW - 1200 && VX0 < RIVER0 + 400){ hedge(MEADOW - 900, MEADOW + 200, 630, 56, t, 3); for(const [x, s, v] of [[MEADOW - 500, .4, 0], [MEADOW + 600, .36, 2], [MEADOW + 1000, .34, 1]]) tree(x, 626, s, v, t); }
   // the river: willows on both banks, the Rat's hole, the mill, the island, the far trees
   if(VX1 > RIVER0 - 300 && VX0 < RIVER1 + 300){
-    for(let i=0;i<18;i++){ const R = rng(i + 40), x = RIVER0 + 200 + i*420 + R()*120; if(Math.abs(x - RATHOLE) < 220 || Math.abs(x - TOADHALL) < 900 || (x > 2900 && x < 3900)) continue; willow(x, 612, .34 + R()*.12, i, t); }
+    for(let i=0;i<18;i++){ const R = rng(i + 40), x = RIVER0 + 200 + i*420 + R()*120; if(Math.abs(x - RATHOLE) < 220 || x > RIVER1 - 200 || (x > 2900 && x < 3900)) continue; willow(x, 612, .34 + R()*.12, i, t); }
     ratHole(RATHOLE, t); mill(t);
     if(VX1 > 2900 && VX0 < 3900) for(let i=0;i<22;i++){ const R = rng(i + 400); woodTree(2950 + i*42 + R()*20, 606 + R()*6, .2 + R()*.08, i % 3, t); } // the Wild Wood, dark against the water-meadows
     if(VX1 > ISLAND - 600 && VX0 < ISLAND + 600){ c.fillStyle = hex('#6E9A56', lightNow[5], .25); c.beginPath(); c.ellipse(ISLAND, 652, 420, 26, 0, 0, TAU); c.fill(); for(const [dx, s, v] of [[-300, .3, 0], [-120, .34, 1], [160, .3, 2], [320, .26, 0]]) willow(ISLAND + dx, 650, s, v, t); c.fillStyle = 'rgba(255,255,255,.8)'; for(let i=0;i<30;i++){ const fx = ISLAND + 460 + i*14, fy = 640 + Math.sin(t*6 + i)*2 + (i % 3)*10; c.beginPath(); c.ellipse(fx, fy, 10, 4 + Math.sin(t*9 + i)*1.5, 0, 0, TAU); c.fill(); } }
@@ -199,12 +199,12 @@ const INSIDE = { mole: -20000, rat: -24000, badger: -28000, tunnel: -32000, hall
 /* a room: walls, floor, and what furnishes it. o: wall ('plaster', 'brick', 'stone', 'earth', 'panel'), floor, fire (x), window ({ x, kind }), and a list of things */
 function room(t, X, o = {}){ if(VX1 < X - 2400 || VX0 > X + 2400) return; const x0 = X - 2400, x1 = X + 2400, floor = o.floorY || 700, wall = o.wall || 'plaster';
   const WALL = { plaster: ['#F0E2C8', '#E4D2B4'], brick: ['#C8785A', '#B86A4E'], stone: ['#9A968E', '#8A867E'], earth: ['#A88A6A', '#9A7C5E'], panel: ['#8A5A3A', '#7A4E32'], red: ['#E2C0A0', '#D4AE8C'] }[wall];
-  const g = c.createLinearGradient(0, -400, 0, floor); g.addColorStop(0, shade(WALL[0], -.15)); g.addColorStop(1, WALL[0]); c.fillStyle = g; c.fillRect(x0, -1400, x1 - x0, floor + 1400);
+  const g = c.createLinearGradient(X, -400, X, floor); /* gradients start near what they paint: far from 0 they overflow */ g.addColorStop(0, shade(WALL[0], -.15)); g.addColorStop(1, WALL[0]); c.fillStyle = g; c.fillRect(x0, -1400, x1 - x0, floor + 1400);
   if(wall === 'brick' || wall === 'stone'){ c.strokeStyle = 'rgba(60,40,30,.14)'; c.lineWidth = 1.4; for(let y=floor - 24, r=0; y>-500; y-=24, r++){ c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke(); for(let x=x0 + (r % 2)*(wall === 'stone' ? 40 : 24); x<x1; x+= wall === 'stone' ? 80 : 48){ c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + 24); c.stroke(); } } }
   if(wall === 'earth'){ c.fillStyle = 'rgba(80,60,40,.18)'; for(let i=0;i<80;i++){ const R = rng(i + 1); c.beginPath(); c.ellipse(x0 + R()*(x1 - x0), floor - R()*900, 8 + R()*20, 4 + R()*8, 0, 0, TAU); c.fill(); } c.strokeStyle = '#6A4A32'; c.lineWidth = 18; for(let i=0;i<6;i++){ const R = rng(i + 40), rx = X - 900 + i*360 + R()*60; c.beginPath(); c.moveTo(rx, 60); c.quadraticCurveTo(rx + 30, 160, rx - 20, 300); c.stroke(); } }
   if(wall === 'panel'){ c.strokeStyle = 'rgba(40,20,10,.25)'; c.lineWidth = 3; for(let x=x0; x<x1; x+=120){ c.strokeRect(x + 10, floor - 260, 100, 200); c.strokeRect(x + 10, floor - 520, 100, 220); } }
   if(o.beams){ c.fillStyle = '#5A3E2E'; c.fillRect(x0, 180, x1 - x0, 22); for(let x=X - 1200; x<X + 1300; x+=300) c.fillRect(x, 180, 18, floor - 180); }
-  const fl = c.createLinearGradient(0, floor, 0, floor + 300); const F = { boards: ['#A87A52', '#7A5636'], tiles: ['#B8604A', '#8A4A3A'], stone: ['#8A867E', '#6A6660'], sand: ['#D8C8A0', '#B8A880'], earth: ['#8A6A4A', '#6A5038'], straw: ['#C8B070', '#9A8A5A'] }[o.floor || 'boards'];
+  const fl = c.createLinearGradient(X, floor, X, floor + 300); const F = { boards: ['#A87A52', '#7A5636'], tiles: ['#B8604A', '#8A4A3A'], stone: ['#8A867E', '#6A6660'], sand: ['#D8C8A0', '#B8A880'], earth: ['#8A6A4A', '#6A5038'], straw: ['#C8B070', '#9A8A5A'] }[o.floor || 'boards'];
   fl.addColorStop(0, F[0]); fl.addColorStop(1, F[1]); c.fillStyle = fl; c.fillRect(x0, floor, x1 - x0, 1200);
   if(o.floor === 'tiles'){ c.strokeStyle = 'rgba(60,30,20,.2)'; c.lineWidth = 1; for(let y=floor + 14; y<floor + 400; y+=18){ c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke(); } }
   else if(!o.floor || o.floor === 'boards'){ c.strokeStyle = 'rgba(60,30,20,.18)'; c.lineWidth = 1; for(let x=x0; x<x1; x+=60){ c.beginPath(); c.moveTo(x, floor); c.lineTo(x + (x - X)*.4, floor + 400); c.stroke(); } }
@@ -217,7 +217,7 @@ function room(t, X, o = {}){ if(VX1 < X - 2400 || VX0 > X + 2400) return; const 
 }
 function roomWindow(x, floor, w, t){ const kind = w.kind || 'plain', y = floor - (w.y || 330), h = w.h || 160, wd = w.w || 130;
   if(kind === 'round'){ c.fillStyle = '#6A4A32'; c.beginPath(); c.arc(x, y, wd/2 + 10, 0, TAU); c.fill(); c.fillStyle = hex(lightNow[1], '#1A2A4A', lightNow[8]); c.beginPath(); c.arc(x, y, wd/2, 0, TAU); c.fill(); return; }
-  c.fillStyle = '#E8DCC0'; c.fillRect(x - wd/2 - 12, y - h/2 - 12, wd + 24, h + 24); const sky = c.createLinearGradient(0, y - h/2, 0, y + h/2); sky.addColorStop(0, w.night ? '#1E2A4A' : lightNow[0]); sky.addColorStop(1, w.night ? '#3A4A6A' : lightNow[2]); c.fillStyle = sky; c.fillRect(x - wd/2, y - h/2, wd, h);
+  c.fillStyle = '#E8DCC0'; c.fillRect(x - wd/2 - 12, y - h/2 - 12, wd + 24, h + 24); const sky = c.createLinearGradient(x, y - h/2, x, y + h/2); sky.addColorStop(0, w.night ? '#1E2A4A' : lightNow[0]); sky.addColorStop(1, w.night ? '#3A4A6A' : lightNow[2]); c.fillStyle = sky; c.fillRect(x - wd/2, y - h/2, wd, h);
   if(w.river){ c.fillStyle = '#5E92AA'; c.fillRect(x - wd/2, y + h*.15, wd, h*.35); c.fillStyle = '#6E9A56'; c.fillRect(x - wd/2, y + h*.05, wd, h*.12); c.fillStyle = 'rgba(255,255,255,.6)'; for(let i=0;i<4;i++){ const rx = x - wd/2 + ((i*40 - t*12) % wd + wd) % wd; c.fillRect(rx, y + h*.3 + i*5, 14, 1.4); } }
   if(w.snow){ c.fillStyle = '#F4F6F8'; c.fillRect(x - wd/2, y + h*.2, wd, h*.3); }
   c.strokeStyle = kind === 'barred' ? '#2A2A30' : '#E8DCC0'; c.lineWidth = kind === 'barred' ? 6 : 5; c.beginPath();
