@@ -46,6 +46,8 @@ Ready to watch:
 - **[Book 14: The Horse Sacrifice](https://doctor69.github.io/chitrakatha/#mahabharata/14)**
 - **[Book 15: The Hermitage](https://doctor69.github.io/chitrakatha/#mahabharata/15)**
 - **[Book 16: The Clubs](https://doctor69.github.io/chitrakatha/#mahabharata/16)**
+- **[Book 17: The Great Journey](https://doctor69.github.io/chitrakatha/#mahabharata/17)**
+- **[Book 18: The Ascent to Heaven](https://doctor69.github.io/chitrakatha/#mahabharata/18)**
 
 The other books are on the map and still to be made.
 
