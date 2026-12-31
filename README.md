@@ -37,6 +37,7 @@ Ready to watch:
 - **[Book 5: The Effort for Peace](https://doctor69.github.io/chitrakatha/#mahabharata/5)**
 - **[Book 6: Bhishma](https://doctor69.github.io/chitrakatha/#mahabharata/6)**
 - **[Book 7: Drona](https://doctor69.github.io/chitrakatha/#mahabharata/7)**
+- **[Book 8: Karna](https://doctor69.github.io/chitrakatha/#mahabharata/8)**
 
 The other books are on the map and still to be made.
 
