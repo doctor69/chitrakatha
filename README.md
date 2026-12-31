@@ -2,9 +2,18 @@
 
 Whole stories, told as moving pictures. *Chitrakatha* means "picture story".
 
-[![The story map: the camera flies from the mountains to the sea, stopping at each story](readme/map.webp)](https://doctor69.github.io/chitrakatha/)
+[![The home map: the camera flies into a Babylonian library, back out, and into the land of the epics](readme/map.webp)](https://doctor69.github.io/chitrakatha/)
 
-**[Open the site](https://doctor69.github.io/chitrakatha/)**. Pick a place on the map, let the camera fly there, and press Watch.
+**[Open the site](https://doctor69.github.io/chitrakatha/)**. Pick a kind of story on the map, fly into its world, choose a story and press Watch.
+
+## The worlds
+
+- **[Epics](https://doctor69.github.io/chitrakatha/#epics)**: a travel map with the Mahabharata and the Bhagavad Gita. The Ramayana and the Bible have their places and are still to be made.
+- **[Books](https://doctor69.github.io/chitrakatha/#books)**: a library in old Babylon. No books are made yet.
+- **[Movies](https://doctor69.github.io/chitrakatha/#movies)**: an open-air cinema in the 1920s. No films are made yet.
+- **[Comedy](https://doctor69.github.io/chitrakatha/#comedy)**: a village fair, with The Bahun's Goat.
+- **[Wisdom](https://doctor69.github.io/chitrakatha/#wisdom)**: a banyan tree on a hill, with Dust and Richness.
+- **[Other](https://doctor69.github.io/chitrakatha/#other)**: a harbor market, for stories that fit nowhere else. None are made yet.
 
 ## The stories
 
@@ -17,7 +26,7 @@ Whole stories, told as moving pictures. *Chitrakatha* means "picture story".
 
 [![A second map: eighteen numbered places along one road, from a river palace, through battlefields and forests, up a snowy mountain to a golden city in the clouds](readme/epic.webp)](https://doctor69.github.io/chitrakatha/#mahabharata/map)
 
-**Five brothers, a hundred cousins, one throne.** The Mahabharata has a map of its own, with its 18 books as places along one road, from the river to heaven, and the Harivamsa, the life of Krishna, still to come as a bonus 19th.
+**Five brothers, a hundred cousins, one throne.** The Mahabharata has a map of its own, with its 18 books as places along one road, from the river to heaven, and the Harivamsa, the family of Krishna, up a side path as a bonus 19th.
 
 Ready to watch:
 
@@ -27,6 +36,19 @@ Ready to watch:
 - **[Book 4: The Court of Virata](https://doctor69.github.io/chitrakatha/#mahabharata/4)**
 - **[Book 5: The Effort for Peace](https://doctor69.github.io/chitrakatha/#mahabharata/5)**
 - **[Book 6: Bhishma](https://doctor69.github.io/chitrakatha/#mahabharata/6)**
+- **[Book 7: Drona](https://doctor69.github.io/chitrakatha/#mahabharata/7)**
+- **[Book 8: Karna](https://doctor69.github.io/chitrakatha/#mahabharata/8)**
+- **[Book 9: Shalya](https://doctor69.github.io/chitrakatha/#mahabharata/9)**
+- **[Book 10: The Sleeping Warriors](https://doctor69.github.io/chitrakatha/#mahabharata/10)**
+- **[Book 11: The Women](https://doctor69.github.io/chitrakatha/#mahabharata/11)**
+- **[Book 12: Peace](https://doctor69.github.io/chitrakatha/#mahabharata/12)**
+- **[Book 13: The Instructions](https://doctor69.github.io/chitrakatha/#mahabharata/13)**
+- **[Book 14: The Horse Sacrifice](https://doctor69.github.io/chitrakatha/#mahabharata/14)**
+- **[Book 15: The Hermitage](https://doctor69.github.io/chitrakatha/#mahabharata/15)**
+- **[Book 16: The Clubs](https://doctor69.github.io/chitrakatha/#mahabharata/16)**
+- **[Book 17: The Great Journey](https://doctor69.github.io/chitrakatha/#mahabharata/17)**
+- **[Book 18: The Ascent to Heaven](https://doctor69.github.io/chitrakatha/#mahabharata/18)**
+- **[Book 19, a bonus: Harivamsa](https://doctor69.github.io/chitrakatha/#mahabharata/19)** (the first 16 parts; more are coming)
 
 The other books are on the map and still to be made.
 
@@ -38,7 +60,7 @@ It is retold in our own words from K. M. Ganguli's English translation (1883–1
 
 - Films play by themselves. You can also scroll, or drag the bar to any moment.
 - Space or the Pause button stops everything, down to the birds and the water.
-- Escape goes back to the map. On the map, the arrow keys move between stories.
+- Escape goes back to the map. Inside a world, the arrow keys move between stories.
 - If your device is set to reduce motion, everything starts paused.
 
 ## How it is made
@@ -47,7 +69,8 @@ Plain HTML and JavaScript, drawn on a canvas. There is nothing to install or bui
 
 | Path | What it holds |
 |---|---|
-| `index.html`, `world.js` | The first map, its places and the camera |
+| `index.html`, `world.js` | The home map, the cards and the camera |
+| `lands.js` | The six worlds and the stories in each |
 | `epic.js` | The Mahabharata's map and its 19 places |
 | `shared/player.js` | Play, Pause and the bar, used by every film |
 | `shared/kit.js` | Characters and drawing helpers for the map |
@@ -62,4 +85,4 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
-To add a story, make a folder with its own `index.html` and `film.js`, add a poster to `posters/`, and add a line to the `STORIES` list at the top of `world.js`.
+To add a story, make a folder with its own `index.html` and `film.js`, add a poster to `posters/`, and add a line to the `PLACES` list of its world in `lands.js`.

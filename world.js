@@ -1,16 +1,19 @@
-/* The maps. The first is one painted land with a river running through it. Every story has a place on it.
-   The camera flies between places; opening a story zooms in and fades to the film, with no page load.
-   A story with `inside` opens a second map instead of a film (see epic.js); both use the same camera and cards.
+/* The home page and the camera. Home is one painted land with a place for every kind of story; each place opens a world of
+   its own (lands.js), and the Mahabharata opens one more, with a place for every book (epic.js). They all use the same
+   camera, labels and cards, and nothing loads a new page.
+   A place is { id, x, y: where the camera looks, w, h: how much it takes in, pin: where its label stands }.
+   `inside` names the land it opens; `film: true` opens <id>/index.html; with neither, its card reads "Not made yet".
    World size is 4200 wide; sky runs up from y = 850 and grass runs down past y = 1500. */
 {
 let WORLD = { x0: 0, x1: 4200, y0: -520, y1: 1560 };
 let STORIES = [
-  { id: 'khasi', x: 660, y: 1010, w: 1050, name: 'बाहुनको खसी', lang: 'ne', en: "The Bahun's Goat", about: 'A man buys a goat. Three strangers swear it is something else.', film: true },
-  { id: 'dust', x: 1640, y: 1310, w: 980, name: 'Dust', about: 'Twice, gold is left on the road. Twice, nobody picks it up.', film: true },
-  { id: 'gita', x: 2080, y: 920, w: 1180, name: 'श्रीमद्भगवद्गीता', lang: 'sa', en: 'The Bhagavad Gita', about: 'Between two armies, Arjuna puts down his bow and asks Krishna why.', film: true },
-  { id: 'mahabharata', x: 2840, y: 1040, w: 1000, name: 'The Mahabharata', about: 'Five brothers, a hundred cousins, one throne. Told in 18 books.', film: true, inside: 'mahabharata' },
-  { id: 'richness', x: 3620, y: 1160, w: 1050, name: 'Richness', about: 'Bob Marley is asked if he is rich. Lakshmi and Saraswati ask Krishna for a gift.', film: true },
-];
+  { id: 'epics', x: 2850, y: 960, w: 1000, pin: 690, k: 1.1, name: 'Epics' },
+  { id: 'books', x: 2010, y: 900, w: 900, pin: 640, k: 1.2, name: 'Books' },
+  { id: 'movies', x: 3700, y: 1190, w: 1000, pin: 1046, k: 1, name: 'Movies' },
+  { id: 'comedy', x: 660, y: 1010, w: 1050, pin: 770, k: 1.4, name: 'Comedy' },
+  { id: 'wisdom', x: 1560, y: 1230, w: 980, pin: 1024, k: 1, name: 'Wisdom' },
+  { id: 'other', x: 640, y: 1330, w: 900, pin: 1196, k: .8, name: 'Other' },
+].map(p => ({ ...p, inside: p.id }));
 const $ = id => document.getElementById(id), cv = $('map'), ctx = cv.getContext('2d');
 c = ctx;
 
@@ -109,18 +112,23 @@ function field(t){ // Kurukshetra
 }
 function road(t){ // the road to Pandharpur
   trail([[-900, 1530], [300, 1520], [1000, 1470], [1300, 1424], [1700, 1412], [2200, 1440], [2760, 1410], [3200, 1440], [5000, 1500]], 74, '#EBD09A');
-  const x = 1560, y = 1366, dawn = '#E2A982';
+  temple(1560, 1366, t); wagon(640, 1452, t); folk(t);
+}
+function temple(x, y, t){ const dawn = '#E2A982';
   c.fillStyle = '#D89A74'; c.fillRect(x - 128, y - 70, 256, 70); c.fillStyle = dawn; c.fillRect(x - 142, y - 82, 284, 16); c.fillRect(x - 142, y - 8, 284, 12);
   c.fillStyle = dawn; c.beginPath(); c.moveTo(x - 62, y - 80); c.lineTo(x - 62, y - 170); c.quadraticCurveTo(x - 60, y - 250, x, y - 310); c.quadraticCurveTo(x + 60, y - 250, x + 62, y - 170); c.lineTo(x + 62, y - 80); c.fill();
   c.strokeStyle = 'rgba(140,70,50,.4)'; c.lineWidth = 2.5; c.beginPath(); for(let i=0;i<7;i++){ const w = 62*Math.min(1, Math.pow(1 - Math.max(0, i - 3)/5.4, .8)); c.moveTo(x - w, y - 100 - i*27); c.lineTo(x + w, y - 100 - i*27); } for(let i=-1;i<2;i++){ c.moveTo(x + i*30, y - 82); c.lineTo(x + i*16, y - 264); } c.stroke();
   c.fillStyle = '#7A3428'; for(let i=-1;i<2;i++){ c.beginPath(); c.moveTo(x + i*78 - 20, y - 8); c.lineTo(x + i*78 - 20, y - 40); c.arc(x + i*78, y - 40, 20, Math.PI, 0); c.lineTo(x + i*78 + 20, y - 8); c.fill(); glow(x + i*78, y - 18, 34, 'rgba(255,190,90,.8)', .8 + .2*Math.sin(t*7 + i)); }
   c.fillStyle = GOLD; c.beginPath(); c.arc(x, y - 314, 9, 0, TAU); c.fill(); pennant(x, y - 316, 46, '#E8862E', t, 1);
   for(let i=0;i<5;i++) bird(x + Math.cos(t*.5 + i*1.25)*170, y - 280 + Math.sin(t*.5 + i*1.25)*46, .55, t*9 + i, '#6A5A6A');
+}
+function folk(t){
   gold(1880, 1424, 1.05, .9, t, 'pouch');
+  const r = stroll(t, 2560, 3240, 44, 6); if(r.go) for(let i=0;i<8;i++){ const q = (t*1.3 + i/8) % 1; c.fillStyle = `rgba(236,206,150,${(.6*(1 - q)).toFixed(2)})`; c.beginPath(); c.arc(r.x - r.dir*(40 + q*130), 1410 - q*26, 7 + q*20, 0, TAU); c.fill(); } contact(r.x + r.dir*110, 1414, 300, .22); facing(r.x, 1414, r.dir, () => chariot(0, 0, .62, { t, gallop: t*5, wheel: r.x*r.dir/36, still: !r.go, halo: .5 }));
   const a = stroll(t, 1330, 2120, 40, 12); facing(a.x, 1420, a.dir, () => walker(0, 0, .98, { skin: '#9A6440', cloth: '#F0E2C0', ph: a.go ? t*5 : 0, load: true, eyes: 'open' }));
   const w = stroll(t, 1260, 2050, 40, 12); facing(w.x, 1432, w.dir, () => woman(0, 0, .95, { t, ph: w.go ? t*5 : 0, sari: '#3E8E6A', load: true }));
-  const p = stroll(t, 2150, 3050, 36, 40); facing(p.x, 1436, p.dir, () => woman(0, 0, .95, { t, ph: p.go ? t*5 : 0, sari: '#C8486A' }));
-  const q = stroll(t, 2300, 3300, 44, 3); facing(q.x, 1424, q.dir, () => walker(0, 0, .98, { skin: '#B07850', cloth: '#F6F0E0', ph: q.go ? t*5 : 0, shawl: '#E8862E', stick: true }));
+  const p = stroll(t, 2150, 2500, 30, 40); facing(p.x, 1436, p.dir, () => woman(0, 0, .95, { t, ph: p.go ? t*5 : 0, sari: '#C8486A' }));
+  const q = stroll(t, 2180, 2520, 34, 3); facing(q.x, 1424, q.dir, () => walker(0, 0, .98, { skin: '#B07850', cloth: '#F6F0E0', ph: q.go ? t*5 : 0, shawl: '#E8862E', stick: true }));
 }
 function city(t){ // Hastinapur, on the bank of the Ganga
   const y = 1064, dome = (x, b, r, h, col) => { c.fillStyle = col; c.fillRect(x - r, b - h, r*2, h); c.fillStyle = '#F2C46B'; c.beginPath(); c.moveTo(x - r*1.08, b - h); c.bezierCurveTo(x - r*1.4, b - h - r*1.1, x - r*.3, b - h - r*1.3, x, b - h - r*1.9); c.bezierCurveTo(x + r*.3, b - h - r*1.3, x + r*1.4, b - h - r*1.1, x + r*1.08, b - h); c.fill(); c.fillStyle = 'rgba(255,250,220,.5)'; c.beginPath(); c.ellipse(x - r*.45, b - h - r*.6, r*.14, r*.4, .3, 0, TAU); c.fill(); c.fillStyle = '#8A4A44'; const n = Math.max(1, Math.round(r/22)); for(let i=0;i<n;i++){ const wx = x + (i - (n - 1)/2)*34; c.beginPath(); c.moveTo(wx - 9, b - h*.3); c.lineTo(wx - 9, b - h*.62); c.arc(wx, b - h*.62, 9, Math.PI, 0); c.lineTo(wx + 9, b - h*.3); c.fill(); } };
@@ -139,27 +147,67 @@ function rowboat(t){ const b = stroll(t, 2050, 2920, 26, 8), y = 1172 + Math.sin
 function palm(x, y, s, t){ const sw = Math.sin(t*.9 + x)*.05; contact(x, y, 60*s, .2); c.save(); c.translate(x, y); c.scale(s, s); c.strokeStyle = '#9A6E42'; c.lineWidth = 15; c.lineCap = 'round'; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(-8, -170, -70 + sw*60, -300); c.stroke(); c.translate(-70 + sw*60, -300);
   for(let i=0;i<9;i++){ const a = -Math.PI/2 + (i - 4)*.44 + sw*(1 + i*.2), ex = Math.cos(a)*150, ey = Math.sin(a)*96 + 74; c.fillStyle = i % 2 ? '#4E9A4A' : '#76B84E'; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(Math.cos(a)*84, Math.sin(a)*96 - 18, ex, ey); c.quadraticCurveTo(Math.cos(a)*66, Math.sin(a)*70 + 22, 0, 6); c.fill(); }
   c.fillStyle = '#8A5A34'; [[-8, 8], [8, 10], [0, 16]].forEach(([dx, dy]) => { c.beginPath(); c.arc(dx, dy, 9, 0, TAU); c.fill(); }); c.restore(); }
-function beach(t){
-  c.fillStyle = vgrad([[0, '#F6E6BA'], [1, '#EBD4A0']], 1210, 1440); c.beginPath(); c.moveTo(3290, 1204); c.quadraticCurveTo(3480, 1192, 3760, 1210); c.quadraticCurveTo(4100, 1290, 5100, 1280); c.lineTo(5100, 1460); c.lineTo(3560, 1446); c.quadraticCurveTo(3300, 1430, 3250, 1340); c.quadraticCurveTo(3222, 1258, 3290, 1204); c.fill();
-  palm(3420, 1300, .9, t); palm(3990, 1330, 1.05, t + 2);
-  const x = 3700, y = 1312; contact(x, y + 2, 180, .2); // the house with music in it
+function picture(L, T, w, h, t){ // an old film on a screen: a steam train crosses
+  const k = w/360, H = h/k, q = (t % 14)/14; c.save(); c.translate(L, T); c.scale(k, k); c.beginPath(); c.rect(0, 0, 360, H); c.clip(); c.fillStyle = vgrad([[0, '#F6ECD6'], [1, '#D9C8A6']], 0, H); c.fillRect(0, 0, 360, H); const g = H - 46;
+  c.fillStyle = '#FFF8E6'; c.beginPath(); c.arc(288, 38, 17, 0, TAU); c.fill(); c.fillStyle = '#CBBB98'; c.beginPath(); c.moveTo(0, g); for(let i=0;i<=12;i++) c.lineTo(i*30, g - 52 - Math.abs(Math.sin(i*1.9 + 1))*50); c.lineTo(360, g); c.fill(); c.fillStyle = '#B7A583'; c.beginPath(); c.moveTo(0, g); for(let i=0;i<=12;i++) c.lineTo(i*30, g - 22 - Math.abs(Math.sin(i*1.3))*40); c.lineTo(360, g); c.fill(); c.fillStyle = '#8C7A5C'; c.fillRect(0, g, 360, 60); c.fillStyle = '#5A4A36'; c.fillRect(0, g + 6, 360, 4); for(let i=0;i<24;i++) c.fillRect(i*16 + 3, g + 10, 7, 4);
+  const tx = -230 + q*(360 + 420), y0 = g - 140, ink = '#40342A', rect = (a, b, d, e) => c.fillRect(tx + a, y0 + b, d, e); c.fillStyle = ink; rect(0, 112, 62, 26); rect(68, 112, 62, 26); rect(138, 104, 34, 34); rect(134, 100, 42, 5); rect(172, 114, 46, 22); rect(200, 94, 9, 22); rect(62, 128, 76, 4); c.beginPath(); c.moveTo(tx + 216, y0 + 124); c.lineTo(tx + 234, y0 + 141); c.lineTo(tx + 214, y0 + 141); c.fill();
+  [12, 48, 80, 116, 150, 182, 206].forEach(a => { c.beginPath(); c.arc(tx + a, g, 8, 0, TAU); c.fill(); }); c.fillStyle = '#F6ECD6'; [8, 24, 40, 76, 92, 108, 146].forEach(a => rect(a, 117, 10, 9)); [12, 48, 80, 116, 150, 182, 206].forEach((a, i) => { c.save(); c.translate(tx + a, g); c.rotate(tx/8); c.fillRect(-6, -1, 12, 2); c.restore(); });
+  for(let i=0;i<8;i++){ const e = (t*.5 + i/8) % 1; c.fillStyle = `rgba(110,98,82,${(.6*(1 - e)).toFixed(2)})`; c.beginPath(); c.arc(tx + 204 - e*150, y0 + 88 - e*44, 7 + e*20, 0, TAU); c.fill(); }
+  c.fillStyle = `rgba(60,44,24,${(.05 + .05*Math.sin(t*23)).toFixed(3)})`; c.fillRect(0, 0, 360, H); c.strokeStyle = 'rgba(80,64,40,.3)'; c.lineWidth = 1; const sx = (t*3 | 0)*97 % 360; c.beginPath(); c.moveTo(sx, 0); c.lineTo(sx, H); c.stroke(); const v = c.createRadialGradient(180, H/2, H*.45, 180, H/2, 230); v.addColorStop(0, 'rgba(70,46,24,0)'); v.addColorStop(1, 'rgba(70,46,24,.38)'); c.fillStyle = v; c.fillRect(0, 0, 360, H); c.restore();
+}
+function cinema(x, y, t){ // an open-air screen on the sand, and people watching it
+  contact(x, y + 2, 230, .18); c.fillStyle = '#6A4630'; c.fillRect(x - 196, y - 236, 14, 240); c.fillRect(x + 182, y - 236, 14, 240); c.fillStyle = '#7A5238'; c.fillRect(x - 206, y - 246, 412, 16); picture(x - 180, y - 226, 360, 186, t);
+  bunting(x - 200, y - 246, x + 200, y - 246, 22, 14, t, 12);
+  const R = rng(17); for(let row=0;row<2;row++) for(let i=0;i<8;i++){ const px = x - 176 + i*48 + row*22 + R()*8, py = y + 26 + row*30, col = ['#C8486A', '#2E6DA4', '#E8862E', '#3E8E6A', '#F2C46B', '#8A5AA8'][(R()*6) | 0], sk = ['#9A6440', '#7A4E32', '#B07850', '#C99A72'][(R()*4) | 0], bob = Math.sin(t*1.4 + i*2 + row)*1.4; // seen from behind, sitting on the sand
+    c.fillStyle = 'rgba(120,90,50,.2)'; c.beginPath(); c.ellipse(px, py + 2, 22, 5, 0, 0, TAU); c.fill(); c.fillStyle = col; c.beginPath(); c.moveTo(px - 19, py); c.quadraticCurveTo(px - 17, py - 32, px, py - 33); c.quadraticCurveTo(px + 17, py - 32, px + 19, py); c.fill(); c.fillStyle = sk; c.beginPath(); c.arc(px + bob, py - 41, 10, 0, TAU); c.fill(); c.fillStyle = '#2A1C18'; c.beginPath(); c.arc(px + bob, py - 43, 10.5, Math.PI*.96, Math.PI*2.04); c.fill(); if(i % 3 === row){ c.beginPath(); c.arc(px + bob, py - 54, 5, 0, TAU); c.fill(); } }
+}
+const GATE = sprite(760, 460, 1.6, () => { // the library of Babylon: glazed blue brick, gold lions and stepped towers
+  const B = '#2F6DB0', D = '#24568F', box = (col, x, y, w, h) => { c.fillStyle = col; c.fillRect(x, y, w, h); }, steps = (x, y, w, n, u) => { for(let i=0;i<n;i++){ box(B, x + i*w/n + 2, y - u, w/n*.66, u); box(B, x + i*w/n + 2 + w/n*.17, y - u*1.7, w/n*.33, u); } }, rose = (x, y, r) => { for(let i=0;i<8;i++){ const a = i*TAU/8; c.fillStyle = '#FFF3D0'; c.beginPath(); c.ellipse(x + Math.cos(a)*r*.6, y + Math.sin(a)*r*.6, r*.36, r*.2, a, 0, TAU); c.fill(); } c.fillStyle = GOLD; c.beginPath(); c.arc(x, y, r*.28, 0, TAU); c.fill(); };
+  box('#E9CB92', 0, 236, 760, 218); box('#DDB878', 0, 236, 760, 8); for(let i=0;i<19;i++){ box('#F2DBAA', 4 + i*40, 214, 26, 24); } [[230, 208, 300, 46], [262, 160, 236, 48], [296, 116, 168, 44], [330, 78, 100, 38]].forEach(([x, y, w, h], i) => { box(i === 3 ? B : ['#E2B981', '#D9AC70', '#E6C08A'][i], x, y, w, h); box('rgba(120,70,30,.2)', x + w*.68, y, w*.32, h); for(let k=0;k<w/22;k++){ c.fillStyle = k % 2 ? '#5E9A44' : '#7DB450'; c.beginPath(); c.ellipse(x + 10 + k*22, y - 2, 14, 8, 0, 0, TAU); c.fill(); } }); // the ziggurat behind
+  [40, 610].forEach(x => { for(let k=0;k<2;k++){ const a = x + k*62 - (x > 400 ? 14 : 0); c.fillStyle = '#A8683A'; c.beginPath(); c.moveTo(a, 400); c.lineTo(a, 316); c.arc(a + 21, 316, 21, Math.PI, 0); c.lineTo(a + 42, 400); c.fill(); [336, 358, 380, 400].forEach((y, j) => { box('#6A4024', a, y - 3, 42, 4); for(let q=0;q<4;q++) box(['#EBC492', '#D39A60', '#F2DDB0'][(q + j + k) % 3], a + 3 + q*10, y - 17 + (q % 2)*3, 7, 14 - (q % 2)*3); }); } });
+  box(B, 0, 408, 760, 40); box(GOLD, 0, 406, 760, 4); for(let i=0;i<19;i++) rose(20 + i*40, 429, 12);
+  [170, 480].forEach(x => { c.fillStyle = vgrad([[0, B], [1, D]], 130, 454); c.fillRect(x, 130, 110, 324); steps(x, 132, 110, 3, 17); box(GOLD, x - 4, 134, 118, 6); box(GOLD, x, 440, 110, 6); [180, 262, 344].forEach((y, i) => { [24, 55, 86].forEach(k => rose(x + k, y - 16, 9)); c.save(); c.translate(x + 55, y + 48); c.scale(x < 300 ? .42 : -.42, .42); c.fillStyle = '#F0C46A'; c.beginPath(); c.ellipse(0, -58, 66, 21, 0, 0, TAU); c.fill(); c.strokeStyle = '#F0C46A'; c.lineWidth = 13; c.lineCap = 'round'; c.beginPath(); [-50, -28, 34, 54].forEach((a, i) => { c.moveTo(a, -46); c.lineTo(a + (i % 2 ? 10 : -4), -2); }); c.stroke(); c.lineWidth = 7; c.beginPath(); c.moveTo(-62, -62); c.quadraticCurveTo(-98, -74, -90, -106); c.stroke(); c.fillStyle = '#C98A3A'; c.beginPath(); c.arc(62, -76, 31, 0, TAU); c.fill(); c.fillStyle = '#F0C46A'; c.beginPath(); c.arc(76, -82, 19, 0, TAU); c.fill(); c.restore(); }); });
+  box(B, 280, 196, 200, 258); steps(280, 198, 200, 5, 17); box(GOLD, 280, 200, 200, 6); for(let i=0;i<9;i++){ const a = Math.PI + (i + .5)*Math.PI/9; rose(380 + Math.cos(a)*84, 310 + Math.sin(a)*84, 11); } c.fillStyle = GOLD; c.beginPath(); c.moveTo(308, 454); c.lineTo(308, 310); c.arc(380, 310, 72, Math.PI, 0); c.lineTo(452, 454); c.fill(); c.fillStyle = vgrad([[0, '#8A5630'], [1, '#C98A4E']], 240, 454); c.beginPath(); c.moveTo(315, 454); c.lineTo(315, 310); c.arc(380, 310, 65, Math.PI, 0); c.lineTo(445, 454); c.fill(); [340, 380, 420, 454].forEach((y, j) => [322, 408].forEach(x => { box('#5A341C', x - 2, y - 4, 32, 4); for(let q=0;q<3;q++) box(['#EBC492', '#D39A60', '#F2DDB0'][(q + j) % 3], x + 1 + q*9, y - 24, 7, 20); })); });
+function babylon(x, y, t){ contact(x, y + 2, 420, .24); c.drawImage(GATE.q, x - 380, y - 454, 760, 460); glow(x, y - 90, 110, 'rgba(255,210,120,.7)', .8 + .15*Math.sin(t*2)); palm(x - 430, y + 14, .62, t); palm(x + 440, y + 16, .66, t + 2);
+  for(let i=0;i<7;i++){ const q = (t*.06 + i/7) % 1, px = x + Math.sin(q*8 + i*2)*46 + (i % 2 ? 1 : -1)*q*250, py = y - 150 - q*330, f = Math.sin(t*8 + i*1.7)*.8; c.save(); c.globalAlpha = Math.min(1, q*7)*Math.min(1, (1 - q)*4); c.translate(px, py); c.rotate(i % 2 ? -.25 : .25); c.fillStyle = '#FFFDF4'; c.beginPath(); c.moveTo(0, 0); c.lineTo(-19, -9 - f*13); c.lineTo(-17, 6 - f*11); c.lineTo(0, 13); c.lineTo(17, 6 - f*11); c.lineTo(19, -9 - f*13); c.closePath(); c.fill(); c.strokeStyle = 'rgba(120,100,70,.55)'; c.lineWidth = 1.3; c.stroke(); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 13); c.stroke(); c.restore(); } // pages that fly like birds
+  const a = stroll(t, x - 250, x + 60, 26, 3); facing(a.x, y + 34, a.dir, () => walker(0, 0, .66, { skin: '#9A6440', cloth: '#F4EBD8', ph: a.go ? t*5 : 0, load: true })); const b = stroll(t, x - 20, x + 290, 22, 11); facing(b.x, y + 42, b.dir, () => woman(0, 0, .66, { t, ph: b.go ? t*5 : 0, sari: '#C8486A' })); }
+function wagon(x, y, t){ // the puppet cart
+  contact(x, y + 2, 210, .2); const wheel = wx => { c.strokeStyle = '#6A3E24'; c.lineWidth = 8; c.beginPath(); c.arc(wx, y - 34, 32, 0, TAU); c.stroke(); c.lineWidth = 4; c.beginPath(); for(let i=0;i<4;i++){ const a = i*Math.PI/4 + .3; c.moveTo(wx - Math.cos(a)*30, y - 34 - Math.sin(a)*30); c.lineTo(wx + Math.cos(a)*30, y - 34 + Math.sin(a)*30); } c.stroke(); c.fillStyle = '#F2C46B'; c.beginPath(); c.arc(wx, y - 34, 8, 0, TAU); c.fill(); };
+  c.fillStyle = '#2E5A7A'; c.fillRect(x - 118, y - 178, 236, 112); c.fillStyle = vgrad([[0, '#23486A'], [1, '#3E7A9A']], y - 178, y - 70); c.fillRect(x - 100, y - 172, 200, 100);
+  c.fillStyle = '#FFE9A8'; for(let i=0;i<9;i++){ c.globalAlpha = .4 + .6*Math.abs(Math.sin(t*1.5 + i)); c.fillRect(x - 88 + i*22, y - 160 + (i*37 % 44), 3, 3); } c.globalAlpha = 1;
+  const puppet = (px, col, turban, ph) => { const hop = Math.abs(Math.sin(t*3 + ph))*10, sw = Math.sin(t*3 + ph)*.16, py = y - 78 - hop; c.strokeStyle = 'rgba(255,245,220,.75)'; c.lineWidth = 1; c.beginPath(); [-12, 0, 12].forEach(d => { c.moveTo(px + d*1.4, y - 176); c.lineTo(px + d, py - 40); }); c.stroke(); c.save(); c.translate(px, py); c.rotate(sw); c.fillStyle = col; c.beginPath(); c.moveTo(-7, -36); c.lineTo(7, -36); c.lineTo(22, 0); c.lineTo(-22, 0); c.fill(); c.strokeStyle = GOLD; c.lineWidth = 3; c.beginPath(); c.moveTo(-20, -3); c.lineTo(20, -3); c.stroke(); c.strokeStyle = col; c.lineWidth = 6; c.lineCap = 'round'; c.beginPath(); c.moveTo(-6, -32); c.lineTo(-22, -34 - Math.sin(t*3 + ph)*12); c.moveTo(6, -32); c.lineTo(22, -34 + Math.sin(t*3 + ph)*12); c.stroke(); c.fillStyle = '#C98A5A'; c.beginPath(); c.arc(0, -45, 9, 0, TAU); c.fill(); c.fillStyle = turban; c.beginPath(); c.ellipse(0, -52, 12, 7, 0, 0, TAU); c.fill(); c.restore(); }; puppet(x - 42, '#D8484A', '#F2C46B', 0); puppet(x + 40, '#F2A23A', '#C8486A', 1.5);
+  c.fillStyle = '#C0392B'; [[-104, 1], [104, -1]].forEach(([d, k]) => { c.beginPath(); c.moveTo(x + d, y - 176); c.quadraticCurveTo(x + d + 46*k, y - 146, x + d + 8*k, y - 104); c.lineTo(x + d + 14*k, y - 70); c.lineTo(x + d - 8*k, y - 70); c.lineTo(x + d - 8*k, y - 176); c.fill(); });
+  for(let i=0;i<10;i++){ c.fillStyle = i % 2 ? '#FFF6E0' : '#E8862E'; c.beginPath(); c.moveTo(x - 110 + i*22, y - 226); c.lineTo(x - 88 + i*22, y - 226); c.lineTo(x - 112 + (i + 1)*26 - 18, y - 176); c.arc(x - 143 + (i + 1)*26, y - 176, 13, 0, Math.PI); c.closePath(); c.fill(); }
+  c.fillStyle = '#A85A34'; c.fillRect(x - 134, y - 74, 268, 26); c.fillStyle = '#F2C46B'; for(let i=0;i<9;i++){ c.beginPath(); c.arc(x - 116 + i*29, y - 61, 5, 0, TAU); c.fill(); } wheel(x - 78); wheel(x + 78); pennant(x - 104, y - 224, 40, '#2E8A7A', t, .9); pennant(x + 104, y - 224, 40, '#C8486A', t + 1, .9);
+  const kid = (dx, s, dir, o) => facing(x + dx, y + 8, dir, () => walker(0, 0, s, { eyes: 'open', ...o })); kid(-214, .62, 1, { skin: '#9A6440', cloth: '#F2C46B', feel: .6 + .4*Math.sin(t*3) }); kid(-262, .5, 1, { skin: '#B07850', cloth: '#5AA0E0' }); kid(206, .56, -1, { skin: '#7A4E32', cloth: '#E86A9A', feel: .6 + .4*Math.sin(t*3 + 1) }); facing(x + 256, y + 8, -1, () => woman(0, 0, .72, { t, sari: '#3E8E6A' }));
+}
+function beachHouse(x, y, t){ // the house with music in it
+  contact(x, y + 2, 180, .2);
   c.fillStyle = '#F6C85A'; c.fillRect(x - 120, y - 120, 240, 120); c.fillStyle = '#E2604A'; c.beginPath(); c.moveTo(x - 154, y - 112); c.lineTo(x - 92, y - 186); c.lineTo(x + 92, y - 186); c.lineTo(x + 154, y - 112); c.fill();
   c.fillStyle = 'rgba(255,255,255,.25)'; for(let i=0;i<7;i++) c.fillRect(x - 90 + i*28, y - 184, 6, 70);
   c.fillStyle = '#2E8A7A'; c.fillRect(x + 36, y - 84, 50, 84); c.fillStyle = '#7A3428'; c.fillRect(x - 84, y - 88, 84, 50); glow(x - 42, y - 62, 80, 'rgba(255,240,180,.75)', .85 + .15*Math.sin(t*3)); c.fillStyle = '#FFF4DE'; c.fillRect(x - 90, y - 92, 96, 6); c.fillRect(x - 90, y - 38, 96, 7); c.fillRect(x - 45, y - 88, 5, 50);
   for(let i=0;i<7;i++){ const q = (t*.09 + i/7) % 1; c.globalAlpha = Math.min(1, q*6)*(1 - q); note(x - 40 + Math.sin(q*7 + i)*34 + q*120, y - 80 - q*300, 1 + q*.7, ['#C0392B', '#2E8A5A', '#C8913A'][i % 3]); } c.globalAlpha = 1;
+}
+function sand(t){
+  c.fillStyle = vgrad([[0, '#F6E6BA'], [1, '#EBD4A0']], 1210, 1440); c.beginPath(); c.moveTo(3290, 1204); c.quadraticCurveTo(3480, 1192, 3760, 1210); c.quadraticCurveTo(4100, 1290, 5100, 1280); c.lineTo(5100, 1460); c.lineTo(3560, 1446); c.quadraticCurveTo(3300, 1430, 3250, 1340); c.quadraticCurveTo(3222, 1258, 3290, 1204); c.fill();
+}
+const palms = t => { palm(3420, 1300, .9, t); palm(3990, 1330, 1.05, t + 2); };
+function kites(t){
   const k = stroll(t, 3320, 4080, 62, 5); facing(k.x, 1392, k.dir, () => walker(0, 0, .72, { skin: '#7A4E32', cloth: '#E8503E', ph: k.go ? t*9 : 0 })); const k2 = stroll(t, 3270, 4030, 62, 5.4); facing(k2.x, 1400, k2.dir, () => walker(0, 0, .68, { skin: '#8A5A3A', cloth: '#3E9AC8', ph: k2.go ? t*9 + 1 : 0 }));
   const kx = k.x + k.dir*30 + Math.sin(t*.8)*50, ky = 1010 + Math.sin(t*1.1)*26; c.strokeStyle = 'rgba(90,70,60,.6)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(k.x + k.dir*20, 1330); c.quadraticCurveTo(k.x, 1160, kx, ky); c.stroke(); c.save(); c.translate(kx, ky); c.rotate(.3 + Math.sin(t*1.7)*.16); c.fillStyle = '#E8503E'; c.beginPath(); c.moveTo(0, -44); c.lineTo(30, 0); c.lineTo(0, 0); c.fill(); c.fillStyle = '#F2C46B'; c.beginPath(); c.moveTo(0, -44); c.lineTo(-30, 0); c.lineTo(0, 0); c.fill(); c.fillStyle = '#2E8A7A'; c.beginPath(); c.moveTo(-30, 0); c.lineTo(30, 0); c.lineTo(0, 46); c.fill(); c.restore(); // a kite
+}
+function swans(t){
   const s = stroll(t, 3300, 3560, 12, 0); c.save(); c.translate(0, Math.sin(t*1.2)*2); (s.dir > 0 ? swan : swanL)(s.x, 1172, .62, t); c.restore();
 }
-const GROVE = [[20, 1400, .85, 0], [1120, 1010, .5, 1], [1300, 960, .42, 0], [1390, 930, .36, 1], [1060, 1410, .8, 1], [2470, 1440, .62, 1], [2340, 1300, .42, 2], [2010, 1320, .5, 0], [2640, 1460, .7, 0], [2500, 940, .4, 0], [3130, 1310, .62, 2], [3170, 1000, .36, 1], [330, 1430, .72, 2], [1650, 930, .34, 0], [2060, 1500, .6, 2], [1240, 1220, .5, 0]];
+const GROVE = [[20, 1400, .85, 0], [1120, 1010, .5, 1], [1300, 960, .42, 0], [1390, 930, .36, 1], [1060, 1410, .8, 1], [2380, 1430, .55, 1], [2340, 1300, .42, 2], [2010, 1320, .5, 0], [3340, 1470, .6, 0], [3130, 1310, .62, 2], [3170, 1000, .36, 1], [220, 1430, .66, 2], [1650, 930, .34, 0], [2060, 1500, .6, 2], [1240, 1220, .5, 0]];
 function near(t){ // what passes close to us
   for(let i=0;i<14;i++){ const r = rng(i + 70), x = 200 + r()*3700 + Math.sin(t*.5 + i)*70, y = 1230 + r()*260 + Math.sin(t*1.3 + i*2)*26, f = Math.abs(Math.sin(t*9 + i)); c.fillStyle = ['#F2A23A', '#FFFFFF', '#E86A9A', '#5AA0E0'][i % 4]; c.beginPath(); c.ellipse(x - 5*f - 1, y, 6*f + 1, 8, -.4, 0, TAU); c.ellipse(x + 5*f + 1, y, 6*f + 1, 8, .4, 0, TAU); c.fill(); }
   const j = (t % 7)/1.1; if(j < 1){ const n = Math.floor(t/7) % 4, x = 1750 + n*290 + j*70, y = 1170 - Math.sin(j*Math.PI)*66; c.save(); c.translate(x, y); c.rotate(-.9 + j*1.8); c.fillStyle = '#F08A4A'; c.beginPath(); c.ellipse(0, 0, 17, 7, 0, 0, TAU); c.fill(); c.beginPath(); c.moveTo(-14, 0); c.lineTo(-26, -8); c.lineTo(-26, 8); c.fill(); c.restore(); } // a fish leaps
 }
 function world(t){
   land(t); flock(t, 9, 330, 62, 1, '#5A6A8A', 900); flock(t, 5, 40, 44, .8, '#7A86A6', 3400);
-  sea(t); goatHill(t); river(t); field(t); city(t);
-  GROVE.filter(g => g[1] < 1150).forEach(g => tree(...g, t)); rowboat(t); beach(t);
+  sea(t); goatHill(t); river(t); babylon(2010, 1042, t); city(t);
+  GROVE.filter(g => g[1] < 1150).forEach(g => tree(...g, t)); rowboat(t); sand(t); palms(t); cinema(3700, 1330, t); kites(t); swans(t);
   GROVE.filter(g => g[1] >= 1150 && g[1] < 1360).forEach(g => tree(...g, t)); road(t); GROVE.filter(g => g[1] >= 1360).forEach(g => tree(g[0], g[1] + 90, g[2], g[3], t));
   near(t); flock(t, 7, 640, 92, 1.5, '#FFFFFF', 2300);
 }
@@ -172,7 +220,7 @@ const wide = () => Math.max(W/(WORLD.x1 + (area.pad || 0)), H/(WORLD.y1 - WORLD.
 function aim(i, close){ // where the camera should be: the whole land, or one place beside its card
   if(i < 0){ const s = wide(); return { x: 2100, y: WORLD.y1 - H/2/s, s }; }
   const p = STORIES[i], card = $('card').getBoundingClientRect(), side = W >= 760, fw = side ? W - 400 : W, fh = side ? H : H - (card.height || 250) - 10, s = Math.max(wide()*1.15, Math.min(fw/p.w, fh/(p.h || 560), 2.2/(p.k || 1)))*(close ? 2.4 : 1);
-  const y = p.y + (close ? 60*(p.k || 1) : 0); return { x: p.x - (side && !close ? 195/s : 0), y: close ? y : Math.min(y - (side ? 40/s : 0) + (side ? 0 : (H - fh)/2/s), WORLD.y1 + (side || !area.id ? 240 : 760) - H/2/s), s };
+  const y = p.y + (close ? 60*(p.k || 1) : 0); return { x: p.x - (side && !close ? 195/s : 0), y: close ? y : Math.min(y - (side ? 40/s : 0) + (side ? 0 : (H - fh)/2/s), WORLD.y1 + (side ? 240 : books() ? 760 : 620) - H/2/s), s };
 }
 function peek(i){ const a = aim(-1), half = W/2/a.s, p = STORIES[i]; return { x: Math.min(Math.max(p.x, half), WORLD.x1 - half), y: a.y, s: a.s }; }
 function fly(to, ms){ if(reduce) ms = 1; flight = { from: { ...cam }, to, t0: performance.now(), ms }; dirty = true; }
@@ -180,11 +228,11 @@ function step(now){
   if(flight){ const q = clamp((now - flight.t0)/flight.ms), e = q < .5 ? 4*q*q*q : 1 - Math.pow(-2*q + 2, 3)/2, a = flight.from, b = flight.to(), far = Math.abs(b.x - a.x);
     const lift = Math.sin(q*Math.PI)*Math.min(.45, far/4200)*(flight.flat ? 0 : 1); // pull back a little on long flights
     cam.s = Math.exp(lerp(Math.log(a.s), Math.log(b.s), e) - lift); cam.s = Math.max(cam.s, wide()); cam.x = lerp(a.x, b.x, e); cam.y = lerp(a.y, b.y, e); if(q >= 1) flight = null; dirty = true; }
-  else if(!still){ const b = here < 0 && look >= 0 ? peek(look) : aim(here), half = W/2/b.s, room = Math.max(0, WORLD.x1/2 - half), sway = here < 0 && look < 0 ? Math.sin(clock*.07)*room : 0; cam.x += (b.x + sway - cam.x)*.03; cam.y += (b.y - cam.y)*.05; cam.s += (b.s - cam.s)*.05; }
+  else if(!still){ const b = here < 0 && look >= 0 ? peek(look) : aim(here), half = W/2/b.s, room = Math.max(0, WORLD.x1/2 - half), sway = here < 0 && look < 0 ? Math.sin((clock - arrived)*.07)*room : 0; cam.x += (b.x + sway - cam.x)*.03; cam.y += (b.y - cam.y)*.05; cam.s += (b.s - cam.s)*.05; }
   else if(here < 0 && look >= 0){ const b = peek(look), dx = (b.x - cam.x)*.08; if(Math.abs(dx) > .05){ cam.x += dx; dirty = true; } }
 }
 const BG = '#6FB2E6';
-let clock = 24, last = 0, slow = 0, open = null;
+let clock = 24, arrived = 24, last = 0, slow = 0, open = null;
 function frame(now){
   requestAnimationFrame(frame); const raw = last ? now - last : 16; last = now; if(open && open.shown) return;
   const dt = Math.min(raw, 100)/1000; if(!still) clock += dt; step(now); if(still && !dirty) return; dirty = false;
@@ -194,47 +242,50 @@ function frame(now){
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = BG; ctx.fillRect(0, 0, cv.width, cv.height); ctx.setTransform(D*s, 0, 0, D*s, D*(W/2 - x*s), D*(H/2 - y*s));
   c = ctx; area.draw(clock, { x0: x - hx, x1: x + hx, y0: y - H/2/s, y1: y + H/2/s }); labels(x, y, s);
 }
-function labels(x, y, s){ document.querySelectorAll('#pins button').forEach((b, i) => { const p = STORIES[i], px = ((p.pinx || p.x) - x)*s + W/2, py = (p.pin - y)*s + H/2; b.style.transform = `translate(${px.toFixed(1)}px,${py.toFixed(1)}px) translate(-50%,-100%)`; }); }
-[770, 988, 700, 690, 1010].forEach((y, i) => { STORIES[i].pin = y; }); STORIES[1].pinx = 1560;
+function labels(x, y, s){ document.querySelectorAll('#pins button').forEach((b, i) => { const p = STORIES[i], half = b.offsetWidth/2, at = ((p.pinx || p.x) - x)*s + W/2, px = books() ? at : Math.min(Math.max(at, Math.min(half + 10, at + half)), Math.max(W - half - 10, at - half)), py = (p.pin - y)*s + H/2; b.style.transform = `translate(${px.toFixed(1)}px,${py.toFixed(1)}px) translate(-50%,-100%)`; }); }
 
 /* ---------- the two lands ---------- */
 const HOME = { id: '', WORLD, PLACES: STORIES, draw: world, title: $('title').textContent, sub: $('sub').textContent };
 const EPIC = makeEpic({ sprite, tree, stroll, facing, flock, trail, pennant, bird, tufts: TUFTS, himal }); EPIC.pad = 1500; EPIC.PLACES.forEach(p => { p.film = !!p.src; });
-const LANDS = { mahabharata: EPIC }; let area = HOME;
+const LANDS = { ...makeLands({ sprite, tree, stroll, facing, flock, trail, pennant, bird, bunting, land, sea, river, field, city, rowboat, palm, sail, goatHill, wagon, temple, beachHouse, sand, kites, picture, GROVE }), mahabharata: EPIC };
+Object.values(LANDS).forEach(l => { l.up = HOME; }); EPIC.up = LANDS.epics; let area = HOME; const books = () => area === EPIC;
 
 /* the small pictures on the second map's cards are cut from one painting of the whole land */
-let painting = null;
+let paintings = {}, painting = null;
 function stills(){ const tiles = document.querySelectorAll('canvas.soon'); if(!tiles.length || !himal.complete) return; const k = .62, w = WORLD.x1*k, h = (WORLD.y1 - WORLD.y0)*k;
-  if(!painting){ painting = document.createElement('canvas'); painting.width = w; painting.height = h; c = painting.getContext('2d'); c.setTransform(k, 0, 0, k, 0, -WORLD.y0*k); area.draw(24, { x0: 0, x1: WORLD.x1, y0: WORLD.y0, y1: WORLD.y1 }); c = ctx; }
-  tiles.forEach(q => { const p = STORIES[+q.closest('[data-i]').dataset.i], g = q.getContext('2d'), v = 430*p.k; g.drawImage(painting, (p.x - v/2)*k, (p.y - v*.56 - WORLD.y0)*k, v*k, v*k, 0, 0, q.width, q.height); }); }
+  painting = paintings[area.id]; if(!painting){ painting = paintings[area.id] = document.createElement('canvas'); painting.width = w; painting.height = h; c = painting.getContext('2d'); c.setTransform(k, 0, 0, k, 0, -WORLD.y0*k); area.draw(24, { x0: 0, x1: WORLD.x1, y0: WORLD.y0, y1: WORLD.y1 }); c = ctx; }
+  tiles.forEach(q => { const p = STORIES[+q.closest('[data-i]').dataset.i], g = q.getContext('2d'), v = 430*(p.k || 1); g.drawImage(painting, (p.x - v/2)*k, (p.y - v*.56 - WORLD.y0)*k, v*k, v*k, 0, 0, q.width, q.height); }); }
 
 /* ---------- the floating cards ---------- */
 const nameTag = p => `<span class="name"${p.lang ? ` lang="${p.lang}"` : ''}>${p.name}</span>${p.en ? `<span class="en">${p.en}</span>` : ''}`;
-const art = p => p.n ? `<canvas class="soon" width="144" height="144" aria-hidden="true"></canvas>` : `<img src="posters/${p.id}.webp" alt="" width="600" height="900">`;
+const art = p => p.film && !p.inside && !p.n ? `<img src="posters/${p.id}.webp" alt="" width="600" height="900">` : '<canvas class="soon" width="144" height="144" aria-hidden="true"></canvas>';
+const tally = p => { const n = LANDS[p.inside].PLACES.filter(made).length; return n ? `${n} ${n > 1 ? 'stories' : 'story'}` : 'No stories yet'; };
+const made = p => p.film || p.inside;
 function furnish(){ // labels and cards for the land we are in
-  const books = area !== HOME; document.body.classList.toggle('epic', books); $('title').textContent = area.title; $('sub').textContent = area.sub; $('up').hidden = !books; $('reel').setAttribute('aria-label', area.title); $('reel').scrollLeft = 0; $('pins').toggleAttribute('aria-hidden', !books); if(!books) $('pins').setAttribute('aria-hidden', 'true');
-  $('pins').innerHTML = STORIES.map((p, i) => p.n ? `<button type="button" data-i="${i}" class="${p.film ? 'made' : ''}" aria-label="Book ${p.n}, ${p.name}${p.film ? '' : ', not made yet'}"><b>${p.n}</b><span>${p.name}</span></button>` : `<button type="button" data-i="${i}" tabindex="-1">${p.en || p.name}</button>`).join('');
-  $('reel').innerHTML = STORIES.map((p, i) => `<button type="button" class="tile" data-i="${i}">${art(p)}<span class="words">${p.n ? `<span class="book">Book ${p.n}</span>` : ''}${p.n ? `<span class="name">${p.name}</span>` : nameTag(p)}${p.film ? '' : '<span class="next">Not made yet</span>'}</span></button>`).join('');
+  const bk = books(), b = document.body.classList; b.toggle('epic', bk); b.toggle('home', area === HOME); b.toggle('inside', area !== HOME); $('title').textContent = area.title; $('sub').textContent = area.sub; $('up').hidden = area === HOME; $('up').lastChild.textContent = !area.up || area.up === HOME ? 'All stories' : area.up.title; $('reel').setAttribute('aria-label', area.title); $('reel').scrollLeft = 0;
+  $('pins').innerHTML = STORIES.map((p, i) => bk ? `<button type="button" data-i="${i}" class="${p.film ? 'made' : ''}" aria-label="Book ${p.n}, ${p.name}${p.film ? '' : ', not made yet'}"><b>${p.n}</b><span>${p.name}</span></button>` : `<button type="button" data-i="${i}" class="${made(p) ? '' : 'later'}">${p.en || p.name}${made(p) ? '' : '<small>Not made yet</small>'}</button>`).join('');
+  $('reel').innerHTML = STORIES.map((p, i) => `<button type="button" class="tile" data-i="${i}">${art(p)}<span class="words">${p.n ? `<span class="book">Book ${p.n}</span>` : ''}${p.n ? `<span class="name">${p.name}</span>` : nameTag(p)}${area === HOME ? `<span class="en">${tally(p)}</span>` : made(p) ? '' : '<span class="next">Not made yet</span>'}</span></button>`).join('');
   stills();
 }
-function settle(to){ area = to; WORLD = to.WORLD; STORIES = to.PLACES; here = look = -1; flight = null; document.body.classList.remove('near'); furnish(); if(W < 760) look = 0; }
+function settle(to){ area = to; WORLD = to.WORLD; STORIES = to.PLACES; here = look = -1; flight = null; arrived = clock; document.body.classList.remove('near'); furnish(); if(W < 760 && STORIES.length) look = 0; }
 let moving = 0;
 function travel(to, from, then){ // fly into the clouds, change the land, fly out over the new one
   if(area === to) return then(); const id = ++moving; document.body.classList.add('travel'); if(from) fly(from, 1100);
   setTimeout(() => { if(id !== moving) return; settle(to); then(); requestAnimationFrame(() => document.body.classList.remove('travel')); }, reduce ? 0 : from ? 1000 : 480);
 }
-const enter = (push = true) => travel(EPIC, () => aim(3, true), () => { Object.assign(cam, aim(0, true)); show(-1, push); fly(() => look >= 0 ? peek(look) : aim(-1), 2400); });
-const leave = (push = true) => travel(HOME, null, () => { Object.assign(cam, aim(3, true)); show(-1, push); fly(() => look >= 0 ? peek(look) : aim(-1), 2200); });
+const enter = (i, push = true) => { const to = LANDS[STORIES[i].inside]; here = -1; document.body.classList.remove('near'); travel(to, () => aim(i, true), () => { const a = aim(-1); Object.assign(cam, STORIES.length ? aim(0, true) : { x: a.x, y: a.y, s: a.s*1.5 }); show(-1, push); fly(() => look >= 0 ? peek(look) : aim(-1), 2400); }); };
+const leave = (push = true) => { const was = area, to = area.up; travel(to, null, () => { const i = Math.max(0, STORIES.findIndex(p => p.inside === was.id)); Object.assign(cam, aim(i, true)); show(-1, push); if(W < 760) look = i; fly(() => look >= 0 ? peek(look) : aim(-1), 2200); }); };
 $('up').onclick = () => leave();
+const PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2 13 8l-9 5.8z" fill="currentColor"/></svg>';
 function show(i, push = true){
   const near = here; here = i; if(i < 0 && near >= 0 && W < 760) $('reel').children[near].scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'instant' }); document.body.classList.toggle('near', i >= 0);
-  if(i >= 0){ const p = STORIES[i]; $('card').innerHTML = `${p.n ? `<span class="book">${p.bonus ? `Book ${p.n}, a bonus` : `Book ${p.n} of 18`}</span>` : ''}<h2>${nameTag(p)}</h2><p>${p.about}</p>${p.film ? `<button type="button" id="watch"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2 13 8l-9 5.8z" fill="currentColor"/></svg>${p.inside ? 'Start' : 'Watch'}</button>` : '<p class="note">Not made yet.</p>'}`; if(p.film) $('watch').onclick = () => p.inside ? enter() : watch(i); }
-  $('map').setAttribute('aria-label', i >= 0 ? `${STORIES[i].en || STORIES[i].name}, its place on the map` : area !== HOME ? 'An animated land where each of the eighteen books of the Mahabharata has its place along a road, from the river to heaven, with the Harivamsa on a hill beside it' : 'An animated land with a river, mountains and the sea, where each story has its place');
-  look = i < 0 && W < 760 ? Math.max(0, near) : -1; fly(() => i < 0 && look >= 0 ? peek(look) : aim(i), 1700); if(push) route(area === HOME ? (i >= 0 ? STORIES[i].id : '') : area.id + '/' + (i >= 0 ? STORIES[i].id : 'map'));
+  if(i >= 0){ const p = STORIES[i]; $('card').innerHTML = `${p.n ? `<span class="book">${p.bonus ? `Book ${p.n}, a bonus` : `Book ${p.n} of 18`}</span>` : ''}<h2>${nameTag(p)}</h2><p>${p.about}</p>${made(p) ? `<button type="button" id="watch">${PLAY}${p.inside ? 'Start' : 'Watch'}</button>` : '<p class="note">Not made yet.</p>'}`; if(made(p)) $('watch').onclick = () => p.inside ? enter(i) : watch(i); $('prev').hidden = $('nextp').hidden = STORIES.length < 2; }
+  $('map').setAttribute('aria-label', i >= 0 ? `${STORIES[i].name}, its place on the map` : books() ? 'An animated land where each of the eighteen books of the Mahabharata has its place along a road, from the river to heaven, with the Harivamsa on a hill beside it' : 'An animated land with a river, mountains and the sea, where each kind of story has its place'.slice(0, area === HOME ? 999 : 0) || `An animated world: ${area.title}. ${area.sub}`);
+  look = i < 0 && W < 760 && STORIES.length ? Math.max(0, near) : -1; fly(() => i < 0 && look >= 0 ? peek(look) : aim(i), 1700); if(push) route(books() ? area.id + '/' + (i >= 0 ? STORIES[i].id : 'map') : i >= 0 ? STORIES[i].id : area.id);
 }
 function route(h){ if(location.hash.slice(1) !== h) try { history.pushState(null, '', h ? '#' + h : location.pathname + location.search); } catch { location.hash = h; } }
 function watch(i, push = true){
-  if(open) return; const p = STORIES[i]; here = i; document.body.classList.add('near', 'film'); fly(() => aim(i, true), 1500); if(push) route((area.id && area.id + '/') + p.id + '-film');
+  if(open) return; const p = STORIES[i]; here = i; document.body.classList.add('near', 'film'); fly(() => aim(i, true), 1500); if(push) route((books() ? area.id + '/' : '') + p.id + '-film');
   const f = document.createElement('iframe'); f.title = p.en || p.name; f.allow = 'fullscreen'; f.src = p.src || p.id + '/index.html'; $('theatre').replaceChildren(f);
   open = { i, t: performance.now(), shown: false };
 }
@@ -242,20 +293,22 @@ function reveal(){ const o = open; if(!o) return; setTimeout(() => { if(open !==
 function close(push = true){ if(!open) return; const i = open.i; open = null; last = 0; Object.assign(cam, aim(i, true)); document.body.classList.remove('film'); $('theatre').classList.remove('on'); setTimeout(() => { if(!open) $('theatre').replaceChildren(); }, 800); show(i, push); setTimeout(() => $('watch')?.focus({ preventScroll: true }), 60); }
 addEventListener('message', e => { const f = $('theatre').firstChild; if(!f || e.source !== f.contentWindow) return; if(e.data?.film === 'ready') reveal(); if(e.data?.film === 'close') close(); });
 
+const choose = i => area === HOME ? enter(i) : show(i); // at home a place opens its world at once
 const pick = e => e.target.closest('[data-i]');
-$('reel').onclick = $('pins').onclick = e => { const b = pick(e); if(b) show(+b.dataset.i); };
+$('reel').onclick = $('pins').onclick = e => { const b = pick(e); if(b) choose(+b.dataset.i); };
 $('reel').onpointerover = e => { const b = pick(e); if(b && e.pointerType === 'mouse') look = +b.dataset.i; }; $('reel').onpointerleave = () => { look = -1; };
 $('reel').addEventListener('focusin', e => { const b = pick(e); if(b && b.matches(':focus-visible')) look = +b.dataset.i; });
-let swipe = 0; $('reel').addEventListener('scroll', () => { clearTimeout(swipe); swipe = setTimeout(() => { const r = $('reel').getBoundingClientRect(), mid = r.left + r.width/2; let best = 0, d = 1e9; [...$('reel').children].forEach((b, i) => { const q = b.getBoundingClientRect(), e = Math.abs(q.left + q.width/2 - mid); if(e < d){ d = e; best = i; } }); look = best; }, 90); }, { passive: true });
-const turn = d => show((here + d + STORIES.length) % STORIES.length);
+let swipe = 0; $('reel').addEventListener('scroll', () => { clearTimeout(swipe); swipe = setTimeout(() => { const r = $('reel').getBoundingClientRect(), mid = r.left + r.width/2; let best = 0, d = 1e9; [...$('reel').children].forEach((b, i) => { const q = b.getBoundingClientRect(), e = Math.abs(q.left + q.width/2 - mid); if(e < d){ d = e; best = i; } }); look = STORIES.length ? best : -1; }, 90); }, { passive: true });
+const turn = d => STORIES.length && area !== HOME && show((here + d + STORIES.length) % STORIES.length);
 $('prev').onclick = () => turn(-1); $('nextp').onclick = () => turn(1); $('back').onclick = () => show(-1);
 function motion(on){ still = !on; dirty = true; $('pause').querySelector('path').setAttribute('d', on ? 'M4 2.5h3v11H4zM9 2.5h3v11H9z' : 'M4 2.2 13 8l-9 5.8z'); $('pause').querySelector('span').textContent = on ? 'Pause' : 'Play'; }
 $('pause').onclick = () => motion(still);
-addEventListener('keydown', e => { if(open) return; if(e.key === 'ArrowRight') here < 0 ? show(0) : turn(1); else if(e.key === 'ArrowLeft') here < 0 ? show(STORIES.length - 1) : turn(-1); else if(e.key === 'Escape'){ if(here >= 0) show(-1); else if(area !== HOME) leave(); } });
+addEventListener('keydown', e => { if(open || area === HOME) return; if(e.key === 'ArrowRight') here < 0 ? STORIES.length && show(0) : turn(1); else if(e.key === 'ArrowLeft') here < 0 ? STORIES.length && show(STORIES.length - 1) : turn(-1); else if(e.key === 'Escape'){ if(here >= 0) show(-1); else if(area !== HOME) leave(); } });
 addEventListener('pointermove', e => { if(e.pointerType === 'mouse') mouse = { x: e.clientX/W*2 - 1, y: e.clientY/H*2 - 1 }; });
 addEventListener('resize', size);
-function follow(){ const [a, b] = location.hash.slice(1).split('/'), to = b && LANDS[a] || HOME, h = b || a, film = h.endsWith('-film'), id = h.replace('-film', '');
-  const go = () => { const i = STORIES.findIndex(p => p.id === id); if(film && i >= 0 && STORIES[i].film && !STORIES[i].inside){ if(!open) watch(i, false); } else if(open) close(false); else if(i !== here) show(i, false); };
+function follow(){ // an address names a land, or a story inside one
+  const [a, b] = location.hash.slice(1).split('/'), h = b || a, film = h.endsWith('-film'), id = h.replace('-film', ''), to = b ? LANDS[a] || HOME : Object.values(LANDS).find(l => l !== EPIC && (l.id === id || l.PLACES.some(p => p.id === id))) || HOME;
+  const go = () => { const i = to === HOME ? -1 : STORIES.findIndex(p => p.id === id); if(film && i >= 0 && STORIES[i].film && !STORIES[i].inside){ if(!open) watch(i, false); } else if(open) close(false); else if(i !== here) show(i, false); };
   if(area === to) return go(); if(open) close(false); travel(to, null, () => { Object.assign(cam, aim(-1)); go(); }); }
 addEventListener('popstate', follow); addEventListener('hashchange', follow);
 
