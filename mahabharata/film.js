@@ -11,6 +11,7 @@ const BOOKS = [
   { title: 'The forest', files: ['halls.js', 'stage.js', 'book-3/forest.js', 'book-3/into-the-forest.js', 'book-3/flying-city.js', 'book-3/patience-or-anger.js', 'book-3/the-hunter.js', 'book-3/nala.js', 'book-3/damayanti.js', 'book-3/pilgrim-road.js', 'book-3/sea-drinker.js', 'book-3/deer-boy.js', 'book-3/axe.js', 'book-3/bride-of-the-anthill.js', 'book-3/hawk-and-pigeon.js','book-3/hanuman.js','book-3/god-of-riches.js', 'book-3/great-snake.js', 'book-3/child-on-the-water.js', 'book-3/frog-princess.js', 'book-3/wise-butcher.js', 'book-3/six-mothers.js', 'book-3/cattle-trip.js', 'book-3/jayadratha.js', 'book-3/rama.js', 'book-3/savitri.js', 'book-3/earrings.js'] },
   { title: 'The Court of Virata', files: ['halls.js', 'stage.js', 'book-3/forest.js', 'war.js', 'book-4/virata.js', 'book-4/disguises.js', 'book-4/kichaka.js', 'book-4/cattle-raid.js', 'book-4/one-chariot.js', 'book-4/wedding.js']  },
   { title: 'The Effort for Peace', files: ['halls.js', 'stage.js', 'book-3/forest.js', 'war.js', 'book-4/virata.js', 'book-5/peace.js', 'book-5/first-council.js', 'book-5/indra.js', 'book-5/sanjaya.js', 'book-5/krishna-goes.js', 'book-5/matali.js', 'book-5/horses.js', 'book-5/needle.js', 'book-5/brothers.js', 'book-5/amba.js'] },
+  { title: 'Bhishma', files: ['halls.js', 'stage.js', 'book-3/forest.js', 'war.js', 'book-4/virata.js', 'book-5/peace.js', 'book-6/field.js', 'book-6/eyes.js', 'book-6/gita.js', 'book-6/first-days.js', 'book-6/middle-days.js', 'book-6/last-days.js'] },
 ];
 let PARTS = []; // the parts of the book that is open
 const PLACES = []; // places that a book adds to the land
@@ -72,9 +73,10 @@ async function go(i, b = book){ if(moving) return; moving = true; play(false); v
 const playBtn = () => document.querySelector('#player button');
 function play(on){ const b = playBtn(); if(reduce && on) return; if(b && (b.getAttribute('aria-label') === 'Pause') !== on) b.click(); }
 let nudge = 0; // on a narrow phone the camera leans over to whoever is speaking
+const wider = w => H > W && window.PHONEW ? window.PHONEW(w) : w; // the battle books show a little more of the field on a phone
 function lean(q, at){ const d = W < H && q.cards.find(d => d.at && at >= d.a && at < d.b), room = W/cam.s*.3, off = d ? d.at[0] - cam.x : 0, goal = Math.sign(off)*Math.max(0, Math.abs(off) - room); nudge = reduce ? goal : nudge + (goal - nudge)*.07; if(Math.abs(nudge) > .5) aim(cam.x + nudge, cam.y - (H/cam.s > 1100 ? 40 : 0), cam.w); }
 function camera(u){ let i = KEYS.findIndex(q => q[0] > u); if(i < 0) i = KEYS.length; const a = KEYS[Math.max(0, i - 1)], b = KEYS[Math.min(KEYS.length - 1, i)], k = a === b ? 0 : (u - a[0])/(b[0] - a[0]), e = k*k*(3 - 2*k), far = Math.min(1.5, Math.max(0, Math.abs(b[1] - a[1]) - 2600)/6000), lift = Math.sin(e*Math.PI)*far; // long flights rise and look down on the land
-  aim(lerp(a[1], b[1], e), lerp(a[2], b[2], e) - lift*60, Math.exp(lerp(Math.log(a[3]), Math.log(b[3]), e) + lift*.8)); }
+  aim(lerp(a[1], b[1], e), lerp(a[2], b[2], e) - lift*60, wider(Math.exp(lerp(Math.log(a[3]), Math.log(b[3]), e) + lift*.8))); }
 function shrink(){ host.querySelectorAll('.tell .say, .voice .say, .speech .say, .title h1').forEach(e => { e.style.width = ''; const r = document.createRange(); r.selectNodeContents(e); const w = r.getBoundingClientRect().width; if(w) e.style.width = Math.ceil(w + 2) + 'px'; }); } // cards hug their balanced lines
 addEventListener('resize', shrink);
 function placeCards(q, k){ const phone = W < 700;
