@@ -38,6 +38,7 @@ Ready to watch:
 - **[Book 6: Bhishma](https://doctor69.github.io/chitrakatha/#mahabharata/6)**
 - **[Book 7: Drona](https://doctor69.github.io/chitrakatha/#mahabharata/7)**
 - **[Book 8: Karna](https://doctor69.github.io/chitrakatha/#mahabharata/8)**
+- **[Book 9: Shalya](https://doctor69.github.io/chitrakatha/#mahabharata/9)**
 
 The other books are on the map and still to be made.
 

@@ -26,7 +26,7 @@ const BOOKS = [
   ['Harivamsa', 'The family of Krishna', 'The life of Krishna, from the cowherds’ village to his city by the sea.', 1560, 430, .58],
 ].map(([name, en, about, x, y, k], i) => ({ id: String(i + 1), n: i + 1, name, en, about, x, k, ground: y, y: y - 110*k, pin: y - [318, 240, 250, 230, 250, 215, 225, 235, 215, 235, 200, 300, 270, 215, 250, 300, 190, 330, 300][i]*k, w: 760*k, h: 470*k, src: '' }));
 BOOKS[18].bonus = true;
-BOOKS[0].src = 'mahabharata/index.html'; BOOKS[1].src = 'mahabharata/index.html?book=2'; BOOKS[2].src = 'mahabharata/index.html?book=3'; BOOKS[3].src = 'mahabharata/index.html?book=4'; BOOKS[4].src = 'mahabharata/index.html?book=5'; BOOKS[5].src = 'mahabharata/index.html?book=6'; BOOKS[6].src = 'mahabharata/index.html?book=7'; BOOKS[7].src = 'mahabharata/index.html?book=8';
+BOOKS[0].src = 'mahabharata/index.html'; BOOKS[1].src = 'mahabharata/index.html?book=2'; BOOKS[2].src = 'mahabharata/index.html?book=3'; BOOKS[3].src = 'mahabharata/index.html?book=4'; BOOKS[4].src = 'mahabharata/index.html?book=5'; BOOKS[5].src = 'mahabharata/index.html?book=6'; BOOKS[6].src = 'mahabharata/index.html?book=7'; BOOKS[7].src = 'mahabharata/index.html?book=8'; BOOKS[8].src = 'mahabharata/index.html?book=9';
 
 const local = (b, fn) => { c.save(); c.translate(b.x, b.ground); c.scale(b.k, b.k); fn(); c.restore(); };
 const poly = (col, ...p) => { c.fillStyle = col; c.beginPath(); p.forEach(q => c.lineTo(q[0], q[1])); c.closePath(); c.fill(); };
