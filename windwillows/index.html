@@ -57,7 +57,7 @@ button:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
 #veil{position:fixed;inset:0;background:#FFFAF0;opacity:0;pointer-events:none;transition:opacity .4s;z-index:2}
 #veil.on{opacity:1}
 @media (prefers-reduced-motion:reduce){#veil{transition:none}}
-.verse p.say{font-style:italic;line-height:1.5}
+.verse p.say{font-style:italic;line-height:1.5;white-space:pre-line}
 .verse .who{font-family:'Karla',system-ui,sans-serif}
 @media (max-width:700px){.card{font-size:1.18rem}.shout{font-size:2.1em}.title{padding:1em 1.2em 1.1em}}
 @media (max-height:480px){.card{font-size:1rem;padding:.5em .9em}.tell,.voice,.count{top:12px;max-width:62vw}.title{top:12vh}.title h1{font-size:2rem}}
@@ -82,7 +82,7 @@ button:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
 <script src="helpers.js"></script>
 <script src="stage.js"></script>
 <script src="sounds.js"></script>
-<script>const PART_COUNT = 8; // how many parts are written so far</script>
+<script>const PART_COUNT = 9; // how many parts are written so far</script>
 <script src="film.js"></script>
 <script>Film.start();</script>
 </body>
