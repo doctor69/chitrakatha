@@ -23,6 +23,7 @@ Ready to watch:
 
 - **[Book 1: The Beginning](https://doctor69.github.io/chitrakatha/#mahabharata/1)**
 - **[Book 2: The Assembly Hall](https://doctor69.github.io/chitrakatha/#mahabharata/2)**
+- **[Book 3: The Forest](https://doctor69.github.io/chitrakatha/#mahabharata/3)**
 
 The other books are on the map and still to be made.
 
