@@ -16,13 +16,13 @@ function wager(x, y, t, who = 'toad', o = {}){ const dir = o.dir || 1; c.save();
   c.strokeStyle = '#C8A070'; c.lineWidth = 3; for(const d of [-1, 1]){ const r = Math.sin(t*9); c.beginPath(); c.moveTo(20, -30); c.lineTo(-20 - r*50, d*6 + 6); c.stroke(); } for(let i=0;i<8;i++){ const q = (t*3 + i/8) % 1; c.fillStyle = `rgba(255,255,255,${.8*(1 - q)})`; c.beginPath(); c.arc(-30 + Math.sin(i*3)*40, 4 - q*20, 3 + q*4, 0, TAU); c.fill(); } c.restore(); }
 /* the gipsy caravan of chapter II: canary-yellow picked out with green, red wheels; o.wreck: 0..1 lying in the ditch */
 function caravan(x, y, t, o = {}){ const wr = o.wreck || 0, s = o.s || 1, sp = o.speed || 0; c.save(); c.translate(x, y); c.scale(s*(o.dir || 1), s); contact(0, 2, 170, .22); c.rotate(wr*.35); c.translate(0, wr*24);
-  const wheel = (wx, r) => { c.save(); c.translate(wx, -r); c.rotate(t*sp*2 + wx); c.strokeStyle = '#C8323A'; c.lineWidth = 7; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.stroke(); c.lineWidth = 3.4; for(let i=0;i<10;i++){ const a = i*TAU/10; c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(a)*r, Math.sin(a)*r); c.stroke(); } c.fillStyle = '#8A2A2A'; c.beginPath(); c.arc(0, 0, 8, 0, TAU); c.fill(); c.restore(); };
+  const wheel = (wx, r) => { c.save(); c.translate(wx, -r); c.rotate(t*sp*2 + wx); c.strokeStyle = (o.dingy ? '#6A3A2E' : '#C8323A'); c.lineWidth = 7; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.stroke(); c.lineWidth = 3.4; for(let i=0;i<10;i++){ const a = i*TAU/10; c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(a)*r, Math.sin(a)*r); c.stroke(); } c.fillStyle = '#8A2A2A'; c.beginPath(); c.arc(0, 0, 8, 0, TAU); c.fill(); c.restore(); };
   wheel(-90, 52); if(wr < .5 || true) wheel(96, 42);
-  c.fillStyle = '#F2C83A'; c.beginPath(); c.moveTo(-150, -64); c.lineTo(150, -64); c.lineTo(160, -230); c.lineTo(-160, -230); c.fill();
-  c.fillStyle = '#3E8A4E'; c.fillRect(-156, -238, 312, 14); c.fillRect(-152, -72, 304, 10); c.beginPath(); c.moveTo(-172, -230); c.quadraticCurveTo(0, -320, 172, -230); c.lineTo(160, -222); c.quadraticCurveTo(0, -300, -160, -222); c.fill();
-  c.fillStyle = '#E8B42A'; c.beginPath(); c.moveTo(-164, -228); c.quadraticCurveTo(0, -306, 164, -228); c.fill();
-  c.strokeStyle = '#3E8A4E'; c.lineWidth = 3; for(const px of [-110, -40, 40, 110]){ c.strokeRect(px - 26, -200, 52, 100); }
-  c.fillStyle = wr > .4 ? '#2A2A30' : '#BFDCEC'; c.fillRect(-60, -196, 60, 54); c.fillStyle = '#C8323A'; c.fillRect(-64, -150, 68, 8); c.fillStyle = '#E8546A'; for(let i=0;i<5;i++){ c.beginPath(); c.arc(-56 + i*13, -154, 5, 0, TAU); c.fill(); }
+  c.fillStyle = (o.dingy ? '#8A7A62' : '#F2C83A'); c.beginPath(); c.moveTo(-150, -64); c.lineTo(150, -64); c.lineTo(160, -230); c.lineTo(-160, -230); c.fill();
+  c.fillStyle = (o.dingy ? '#4A4A44' : '#3E8A4E'); c.fillRect(-156, -238, 312, 14); c.fillRect(-152, -72, 304, 10); c.beginPath(); c.moveTo(-172, -230); c.quadraticCurveTo(0, -320, 172, -230); c.lineTo(160, -222); c.quadraticCurveTo(0, -300, -160, -222); c.fill();
+  c.fillStyle = (o.dingy ? '#6E604C' : '#E8B42A'); c.beginPath(); c.moveTo(-164, -228); c.quadraticCurveTo(0, -306, 164, -228); c.fill();
+  c.strokeStyle = (o.dingy ? '#4A4A44' : '#3E8A4E'); c.lineWidth = 3; for(const px of [-110, -40, 40, 110]){ c.strokeRect(px - 26, -200, 52, 100); }
+  c.fillStyle = wr > .4 ? '#2A2A30' : '#BFDCEC'; c.fillRect(-60, -196, 60, 54); c.fillStyle = (o.dingy ? '#6A3A2E' : '#C8323A'); c.fillRect(-64, -150, 68, 8); c.fillStyle = '#E8546A'; for(let i=0;i<5;i++){ c.beginPath(); c.arc(-56 + i*13, -154, 5, 0, TAU); c.fill(); }
   if(wr > .3){ c.strokeStyle = '#3A2A20'; c.lineWidth = 2; c.beginPath(); c.moveTo(-58, -190); c.lineTo(-20, -150); c.moveTo(-40, -194); c.lineTo(-56, -160); c.moveTo(80, -180); c.lineTo(120, -120); c.stroke(); }
   c.fillStyle = '#6A4A2E'; c.fillRect(150, -150, 40, 10); c.fillRect(186, -150, 8, 150*(1 - wr)); // the shafts
   c.restore();
