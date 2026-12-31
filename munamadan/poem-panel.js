@@ -1,6 +1,6 @@
 /* The poem beside the film: a Poem button (कविता) in the player opens a panel with Devkota's own Nepali lines for the scene on screen.
    Each scene names the lines it tells as poem: [from, to] (positions in POEM, poem.js, `to` not included). The line being told is lit,
-   moving through the scene's lines as the scene plays. The panel also links to kavita.html, the whole poem on one page. */
+   moving through the scene's lines as the scene plays; while the panel is open the film slows where a scene has many lines (film.js, LINE_SECONDS). The panel also links to kavita.html, the whole poem on one page. */
 var Poem = (() => {
   const css = document.createElement('style'); css.textContent = `
 #poem{position:fixed;z-index:3;left:14px;top:74px;bottom:96px;width:min(360px,31vw);display:flex;flex-direction:column;background:rgba(255,250,240,.93);border-radius:18px;box-shadow:0 18px 44px -22px rgba(74,29,40,.6);color:#4A1D28;overflow:hidden}
@@ -33,7 +33,7 @@ body.poem-side .card.tell,body.poem-side .card.voice,body.poem-side .card.count,
   const layout = () => { const r = on ? el.getBoundingClientRect() : null, side = r && innerWidth > 760; window.poemEdge = side ? r.right + 12 : 0; window.poemFloor = r && !side ? r.height + 4 : 0; document.body.style.setProperty('--poem-edge', (side ? r.right : 0) + 'px'); document.body.classList.toggle('poem-side', !!side); };
   const show = () => { btn.setAttribute('aria-pressed', on); btn.title = `The poem in Nepali: ${on ? 'on' : 'off'}`; el.hidden = !on; if(on){ range = null; lit = -1; } layout(); };
   addEventListener('resize', layout);
-  btn.onclick = () => { on = !on; localStorage.setItem('munamadan-poem', on ? 'on' : 'off'); show(); };
+  btn.onclick = () => { on = !on; localStorage.setItem('munamadan-poem', on ? 'on' : 'off'); show(); if(typeof Film !== 'undefined' && Film.respace) Film.respace(); };
   const place = () => { const p = document.getElementById('player'); if(p) p.append(btn); else setTimeout(place, 200); }; place(); show();
   function build(a, b){
     list.textContent = ''; rows = [];
@@ -50,5 +50,5 @@ body.poem-side .card.tell,body.poem-side .card.voice,body.poem-side .card.count,
     if(n !== lit){ rows[lit]?.classList.remove('now'); rows[n].classList.add('now'); lit = n; const r = rows[n]; goal = r.offsetTop + r.offsetHeight/2 - box.clientHeight/2; }
     y = reduce || Math.abs(goal - y) > 600 ? goal : y + (goal - y)*.08; list.style.transform = `translateY(${(-y).toFixed(1)}px)`;
   }
-  return { tick };
+  return { tick, isOn: () => on };
 })();
