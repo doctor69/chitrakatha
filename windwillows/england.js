@@ -172,7 +172,7 @@ function places(t){
     for(let i=0;i<22;i++){ const R = rng(i + 190), x = WOOD0 + 100 + i*150 + R()*60; if(Math.abs(x - DELL) < 200 || Math.abs(x - BEECH) < 160) continue; woodTree(x, 680 + R()*8, .5 + R()*.2, (i + 1) % 3, t); }
     beechTree(BEECH, 700, t); }
   // the fields, the lane and the wheat; the village in the snow
-  if(VX1 > FIELDS - 900 && VX0 < WHEAT + 900){ hedge(FIELDS - 700, LANE + 400, 636, 44, t, 9); for(let i=0;i<6;i++) tree(FIELDS - 600 + i*400, 626, .34, i % 3, t); if(VX1 > WHEAT - 700) wheat(WHEAT, t); stile(WOODEDGE + 300, 700); }
+  if(VX1 > FIELDS - 900 && VX0 < WHEAT + 900){ hedge(FIELDS - 700, LANE + 400, 636, 44, t, 9); for(let i=0;i<6;i++) tree(FIELDS - 600 + i*400, 626, .34, i % 3, t); if(VX1 > WHEAT - 700 && season.a !== 'bare') wheat(WHEAT, t); stile(WOODEDGE + 300, 700); }
   if(VX1 > VILLAGE - 900 && VX0 < VILLAGE + 900){ for(let i=0;i<6;i++){ const x = VILLAGE - 650 + i*260; cottage(x, 640, .62, ['#F2E6D0', '#EAD8C0', '#F4EAD8'][i % 3], ['#8A4A3A', '#6A5A52', '#9A5A3A'][i % 3], { lit: clamp(lightNow[8]*1.4 + (1 - lightNow[7])*.5), smoke: true, t, scene: VILLAGE_SCENES[i % VILLAGE_SCENES.length] }); } }
   town(t); railway(t);
   if(VX1 > NIGHTWOOD - 500 && VX0 < NIGHTWOOD + 1600) for(let i=0;i<16;i++){ const R = rng(i + 300), x = NIGHTWOOD + i*110 + R()*50; woodTree(x, 630 + R()*12, .38 + R()*.18, i % 3, t); }
