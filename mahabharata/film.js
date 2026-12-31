@@ -16,6 +16,7 @@ const BOOKS = [
   { title: 'Karna', files: ['halls.js', 'stage.js', 'book-3/forest.js', 'war.js', 'book-4/virata.js', 'book-5/peace.js', 'book-6/field.js', 'book-7/helpers.js', 'book-8/helpers.js', 'book-8/new-sun.js', 'book-8/driver.js', 'book-8/seventeenth.js', 'book-8/quarrel.js', 'book-8/oath.js', 'book-8/wheel.js'] },
   { title: 'Shalya', files: ['halls.js', 'stage.js', 'book-3/forest.js', 'war.js', 'book-4/virata.js', 'book-5/peace.js', 'book-6/field.js', 'book-7/helpers.js', 'book-8/helpers.js', 'book-9/helpers.js', 'book-9/uncle.js', 'book-9/lake.js', 'book-9/river.js', 'book-9/duel.js'] },
   { title: 'The Sleeping Warriors', files: ['halls.js', 'stage.js', 'book-3/forest.js', 'war.js', 'book-4/virata.js', 'book-5/peace.js', 'book-6/field.js', 'book-7/helpers.js', 'book-8/helpers.js', 'book-9/helpers.js', 'book-10/helpers.js', 'book-10/sleepers.js'] },
+  { title: 'The Women', files: ['halls.js', 'stage.js', 'book-3/forest.js', 'war.js', 'book-4/virata.js', 'book-5/peace.js', 'book-6/field.js', 'book-7/helpers.js', 'book-8/helpers.js', 'book-9/helpers.js', 'book-10/helpers.js', 'book-11/helpers.js', 'book-11/women.js'] },
 ];
 let PARTS = []; // the parts of the book that is open
 const PLACES = []; // places that a book adds to the land

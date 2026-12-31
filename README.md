@@ -40,6 +40,7 @@ Ready to watch:
 - **[Book 8: Karna](https://doctor69.github.io/chitrakatha/#mahabharata/8)**
 - **[Book 9: Shalya](https://doctor69.github.io/chitrakatha/#mahabharata/9)**
 - **[Book 10: The Sleeping Warriors](https://doctor69.github.io/chitrakatha/#mahabharata/10)**
+- **[Book 11: The Women](https://doctor69.github.io/chitrakatha/#mahabharata/11)**
 
 The other books are on the map and still to be made.
 
