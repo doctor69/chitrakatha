@@ -8,10 +8,11 @@
      mood   calm, love, sorrow, heaven, tense, merry: the scale and phrases of the flute
      music  how loud the flute and drone are (1 if left out)
      at     single sounds, each at one moment of the scene
-     beds   river, wind, rain, storm, air, wheels, birds, crickets, hooves, oar, arrows, fire, sea, battle, guitar: 0..1, or a function of k
+     band   the old cinema piano instead of flute and drone: waltz, march, stars, lull, mystery, chase, palace
+     beds   river, wind, rain, storm, air, wheels, birds, crickets, hooves, oar, arrows, fire, sea, battle, guitar, crowd, forge: 0..1, or a function of k
      now and then: cow, elephant, snake, cat, thunder: how much of it is in the picture; it calls every so often */
 const Sound = (() => {
-const BEDS = ['river', 'wind', 'rain', 'storm', 'air', 'wheels', 'birds', 'crickets', 'hooves', 'oar', 'arrows', 'fire', 'sea', 'battle', 'guitar', 'cow', 'elephant', 'snake', 'cat', 'thunder'];
+const BEDS = ['river', 'wind', 'rain', 'storm', 'air', 'wheels', 'birds', 'crickets', 'hooves', 'oar', 'arrows', 'fire', 'sea', 'battle', 'guitar', 'crowd', 'forge', 'cow', 'elephant', 'snake', 'cat', 'thunder'];
 let key = 0; // each part has its own key
 const SA = 293.66, hz = n => SA*2**((n + key)/12);
 const PHRASES = { // [steps above Sa, beats]
@@ -21,6 +22,17 @@ const PHRASES = { // [steps above Sa, beats]
   heaven: [[[-1,1],[2,1],[4,2],[6,1],[7,3]], [[7,1],[6,1],[4,2],[2,1],[-1,1],[0,4]], [[7,1],[11,1],[12,4],[11,1],[7,3]]],
   tense: [[[0,3],[1,3],[0,4]], [[5,2],[4,1],[1,4],[0,4]], [[7,2],[8,3],[7,1],[5,1],[4,4]]],
   merry: [[[0,1],[2,1],[4,1],[7,1],[9,1],[7,1],[4,2]], [[12,1],[9,1],[7,1],[9,.5],[7,.5],[4,1],[2,1],[0,2]]],
+};
+/* the cinema piano: [seconds a beat, beats a bar, chords (one a bar: steps above middle C, kind), tune (one list a bar: [steps, beats], null rests)] */
+const CHORDS = { M: [0, 4, 7], m: [0, 3, 7], 7: [0, 4, 7, 10], o: [0, 3, 6, 9] };
+const BAND = {
+  waltz: { beat: .3, meter: 3, bars: [['0M', [7,1],[12,1],[16,1]], ['0M', [19,2],[16,1]], ['77', [17,1],[14,1],[11,1]], ['77', [14,3]], ['77', [7,1],[11,1],[14,1]], ['77', [17,2],[14,1]], ['0M', [16,1],[12,1],[7,1]], ['0M', [12,3]], ['5M', [21,1],[17,1],[21,1]], ['5M', [24,2],[21,1]], ['0M', [19,1],[16,1],[19,1]], ['9m', [21,2],[16,1]], ['27', [18,1],[14,1],[18,1]], ['77', [17,1],[14,1],[11,1]], ['0M', [12,1],[16,1],[14,1]], ['0M', [12,3]]] },
+  march: { beat: .27, meter: 4, bars: [['5M', [12,1.5],[12,.5],[17,1],[12,1]], ['5M', [21,2],[17,2]], ['07', [19,1.5],[21,.5],[22,1],[19,1]], ['07', [16,4]], ['07', [12,1.5],[12,.5],[16,1],[19,1]], ['07', [22,2],[19,2]], ['5M', [21,1],[24,1],[21,1],[17,1]], ['5M', [17,3],[null,1]], ['10M', [22,1.5],[21,.5],[22,1],[26,1]], ['5M', [24,2],[21,2]], ['77', [23,1],[19,1],[21,1],[23,1]], ['07', [24,2],[22,2]], ['5M', [21,1.5],[19,.5],[17,1],[21,1]], ['07', [19,1],[16,1],[12,1],[16,1]], ['5M', [17,1],[21,1],[24,1],[21,1]], ['5M', [17,3],[null,1]]] },
+  stars: { beat: .44, meter: 3, run: true, bars: [['0M', [19,3]], ['4m', [23,2],[19,1]], ['5M', [21,3]], ['0M', [16,2],[19,1]], ['9m', [24,2],[23,1]], ['4m', [19,3]], ['5M', [17,1],[21,1],[24,1]], ['77', [23,3]], ['0M', [28,3]], ['4m', [26,1],[23,1],[19,1]], ['5M', [24,2],[21,1]], ['5m', [20,3]], ['0M', [19,1],[24,1],[28,1]], ['77', [26,2],[23,1]], ['0M', [24,3]], ['0M', [null,3]]] },
+  lull: { beat: .62, meter: 3, run: true, up: 12, soft: .7, bars: [['5M', [9,2],[5,1]], ['5M', [12,3]], ['10M', [14,2],[10,1]], ['5M', [9,3]], ['7m', [10,1],[9,1],[7,1]], ['07', [4,2],[7,1]], ['5M', [5,2],[9,1]], ['07', [7,3]], ['5M', [9,2],[5,1]], ['2m', [14,3]], ['10m', [13,2],[10,1]], ['5M', [9,3]], ['07', [10,1],[7,1],[4,1]], ['5M', [5,3]]] },
+  mystery: { beat: .36, meter: 4, bars: [['9m', [9,1],[null,1],[12,1],[null,1]], ['9m', [11,.5],[12,.5],[11,.5],[9,.5],[8,2]], ['11o', [11,1],[null,1],[14,1],[null,1]], ['47', [12,.5],[11,.5],[8,1],[4,2]], ['9m', [9,1],[null,1],[16,1],[null,1]], ['2m', [17,.5],[16,.5],[14,.5],[12,.5],[14,2]], ['47', [11,.5],[12,.5],[14,1],[8,2]], ['9m', [9,3],[null,1]], ['5M', [12,1],[null,1],[17,1],[null,1]], ['8o', [16,.5],[17,.5],[16,.5],[14,.5],[13,2]], ['9m', [12,1],[16,1],[21,1],[16,1]], ['47', [20,2],[16,2]]] },
+  chase: { beat: .19, meter: 4, bars: [['9m', [21,.5],[20,.5],[21,.5],[23,.5],[24,1],[21,1]], ['9m', [16,.5],[17,.5],[16,.5],[15,.5],[16,2]], ['2m', [17,.5],[16,.5],[17,.5],[19,.5],[21,1],[17,1]], ['47', [20,1],[23,1],[16,2]], ['9m', [21,.5],[20,.5],[21,.5],[23,.5],[24,1],[28,1]], ['2m', [26,.5],[24,.5],[23,.5],[21,.5],[26,2]], ['47', [23,.5],[21,.5],[20,.5],[18,.5],[16,1],[20,1]], ['9m', [21,2],[9,2]], ['0M', [24,1],[19,.5],[16,.5],[24,1],[19,1]], ['77', [23,1],[19,.5],[14,.5],[23,2]], ['11o', [20,.5],[21,.5],[22,.5],[23,.5],[24,.5],[25,.5],[26,.5],[27,.5]], ['47', [28,1],[23,1],[20,1],[16,1]]] },
+  palace: { beat: .4, meter: 4, bars: [['2m', [14,1.5],[14,.5],[14,1],[9,1]], ['2m', [17,2],[14,2]], ['97', [16,1.5],[13,.5],[16,1],[19,1]], ['2m', [17,3],[null,1]], ['10M', [17,1.5],[17,.5],[17,1],[14,1]], ['5M', [21,2],[17,2]], ['8o', [20,1],[17,1],[14,1],[11,1]], ['97', [13,2],[9,2]]] },
 };
 /* every part also has a tune of its own: one short shape in one scale, turned and moved about */
 const SCALES = { calm: [[0,2,4,7,9], [0,2,4,7,11], [0,2,5,7,9]], love: [[0,2,5,7,9,11], [0,2,4,5,7,9,10], [0,4,5,7,11]], sorrow: [[0,2,3,7,9], [0,1,3,5,7,8,10], [0,3,5,7,10]], heaven: [[0,2,4,6,7,9,11], [0,2,4,7,11]], tense: [[0,1,4,5,7,8,11], [0,1,3,6,7,8,11]], merry: [[0,2,4,7,9], [0,2,4,5,7,9,10]] };
@@ -61,6 +73,7 @@ function engine(ctx, dest){
   bed('fire', g => { loop(pink, .5, filt('lowpass', 260, .6, gain(.5, g))); const lick = gain(.12, g); sway(lick.gain, 2.7, .05); sway(lick.gain, 1.1, .04); loop(pink, 1.1, filt('bandpass', 900, .8, lick)); });
   bed('sea', g => { const swell = gain(.4, g), hiss = gain(.05, g); sway(swell.gain, .11, .28); sway(hiss.gain, .11, .045); loop(pink, .7, filt('lowpass', 620, .4, swell)); loop(white, .8, filt('bandpass', 3200, .5, hiss)); });
   bed('battle', g => { const far = gain(.4, g), f = filt('bandpass', 380, .9, far); sway(far.gain, .31, .14); sway(f.frequency, .13, 90); loop(pink, .62, f); loop(pink, .45, filt('lowpass', 130, .7, gain(.4, g))); });
+  bed('crowd', g => { const f = filt('bandpass', 700, .8, g), a = gain(.34, f), b = gain(.2, filt('bandpass', 1250, 1.4, g)); sway(a.gain, .7, .09); sway(a.gain, 1.9, .06); sway(b.gain, 1.3, .1); loop(pink, .8, a); loop(pink, 1.1, b); });
   bed('wheels', g => { const shake = gain(.4, g); sway(shake.gain, 7.4, .22); loop(pink, .6, filt('bandpass', 260, .9, shake)); });
 
   /* small sounds */
@@ -99,9 +112,28 @@ function engine(ctx, dest){
     thunder: at => { const to = far(rnd(-.4, .4), .5); puffOf(at, .5, 'lowpass', 1500, 200, .4, .2, to, white); puffOf(at + .08, 4.2, 'lowpass', 240, 45, .6, .6, to); puffOf(at + .8, 3.2, 'lowpass', 160, 50, .6, .4, to); },
     drum: (at, v = .5) => skin(at, 68, v, 1.1),
     conch: at => { const to = far(.1, 1), f = filt('lowpass', 500, .8, to), g = gain(0, f), o = ctx.createOscillator(), o2 = ctx.createOscillator(); f.frequency.setValueAtTime(350, at); f.frequency.linearRampToValueAtTime(1300, at + 1.2); f.frequency.linearRampToValueAtTime(420, at + 4); o.type = o2.type = 'sawtooth'; for(const [x, m] of [[o, 1], [o2, 1.004]]){ x.frequency.setValueAtTime(205*m, at); x.frequency.exponentialRampToValueAtTime(220*m, at + .5); x.frequency.setValueAtTime(220*m, at + 3.2); x.frequency.exponentialRampToValueAtTime(208*m, at + 4.1); x.connect(g); x.start(at); x.stop(at + 4.2); } g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.14, at + .6); g.gain.setValueAtTime(.14, at + 3); g.gain.linearRampToValueAtTime(0, at + 4.1); },
+    boom: at => { const to = far(0, .8); tone(at, 2.2, 120, 28, .8, to, 'sine', .004); puffOf(at, .5, 'lowpass', 3800, 200, .4, .6, to, white); puffOf(at + .04, 3, 'lowpass', 420, 50, .6, .8, to); },
+    pop: at => { const to = far(rnd(-.3, .3), .3); tone(at, .12, 260, 900, .3, to, 'sine', .004); puffOf(at + .05, .5, 'bandpass', 2600, 700, .7, .4, to, white); [12, 16, 19, 24].forEach((n, i) => bell(at + .1 + i*.05, hz(n + 12), .02, 1.2)); },
+    splat: at => { const to = far(0, .3); puffOf(at, .35, 'lowpass', 1600, 180, 2, .9, to); tone(at, .3, 200, 70, .4, to, 'sine', .004); tone(at + .22, .5, 300, 620, .1, to, 'triangle', .05); },
+    whistle: at => { const o = far(.2, .4); tone(at, 2.4, 1900, 300, .07, o, 'sine', .1); },
+    cheer: (at, v = 1) => { const to = far(rnd(-.2, .2), .4), a = filt('bandpass', 900, 1.2, to); puffOf(at, 2.6, 'bandpass', 800, 1300, .7, .4*v, to); for(let i=0;i<7;i++){ const f = rnd(210, 420); throat(at + rnd(0, .5), rnd(.8, 1.7), [f, f*1.35, f*1.2, f*.9], rnd(800, 1300), 1.6, .06*v, a); } },
+    horn: at => { const to = far(.2, .7); [0, .95].forEach((d, i) => [174, 220].forEach(f => throat(at + d, i ? 1.5 : .7, [f*.97, f, f], 500, .9, .14, to))); },
+    brush: at => { const to = far(0, .3); puffOf(at, .7, 'bandpass', 3000, 900, .8, .3, to, white); },
+    tada: at => { [[0, 0], [4, 0], [7, 0], [12, 0], [0, .22], [4, .22], [7, .22], [12, .22], [16, .22]].forEach(([n, d]) => key1(at + d, n, .34, d ? 2.2 : .2, dry)); },
     flowers: at => { [0, 4, 7, 12, 16, 19, 24, 19, 16, 12, 16, 19, 24, 28].forEach((n, i) => bell(at + i*.17 + rnd(0, .04), hz(n + 12), .026, 2.2)); },
     voices: at => { const to = far(0, .9), a = filt('bandpass', 620, 3, to), b = filt('bandpass', 1050, 5, to), g = gain(0); g.connect(a); g.connect(b); g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.12, at + 1.4); g.gain.setValueAtTime(.12, at + 3.2); g.gain.linearRampToValueAtTime(0, at + 6); [-12, -5, 0, 4, 7].forEach(n => [-9, 7].forEach(cents => { const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = hz(n); o.detune.value = cents + rnd(-3, 3); o.connect(g); o.start(at); o.stop(at + 6.1); })); },
   };
+
+  /* the piano: one hammered string at five pitches, each stretched a little up and down, a touch out of tune with itself */
+  const keys = gain(0, duck); keys.connect(send(.16)); let HAMMER = null;
+  const strings = () => HAMMER ||= [-24, -12, 0, 12, 24].map(n => { const r = 22050, f = 261.63*2**(n/12), N = Math.floor(r*(2.6 - n*.03)), b = ctx.createBuffer(1, N, r), d = b.getChannelData(0); for(const [cents, a] of [[-3.5, .55], [4, .45]]) for(let h=1;h<=14;h++){ const w = 2*Math.PI*f*2**(cents/1200)*h*Math.sqrt(1 + h*h*.0005)/r; if(w > 2.6) break; const k = 2*Math.cos(w), amp = a*.3*Math.exp(-h*.33)*(h % 7 ? 1 : .2), fade = Math.exp(-(1.5 + n*.03 + h*.55)/r); let y1 = 0, y2 = Math.sin(-w), e = amp; for(let i=0;i<N;i++){ const y = k*y1 - y2; y2 = y1; y1 = y; e *= fade; d[i] += y*e*Math.min(1, i/40); } } for(let i=0;i<r*.012;i++) d[i] += (Math.random()*2 - 1)*.05*(1 - i/(r*.012)); for(let i=0;i<2000;i++) d[N - 1 - i] *= i/2000; return b; });
+  function key1(at, n, v, len, to = keys){ const i = clampN(Math.round(n/12) + 2, 0, 4), s = ctx.createBufferSource(), g = gain(v, to); s.buffer = strings()[i]; s.playbackRate.value = 2**((n - (i - 2)*12)/12); s.connect(g); g.gain.setValueAtTime(v, at + len); g.gain.setTargetAtTime(0, at + len, .07); s.start(at); s.stop(at + len + .5); }
+  const clampN = (x, a, b) => Math.max(a, Math.min(b, x));
+  let band = '', barNo = 0;
+  function playBar(at, B){ const round = Math.floor(barNo/B.bars.length), [ch, ...tuneBar] = B.bars[barNo++ % B.bars.length], root = +ch.slice(0, -1), C = CHORDS[ch.slice(-1)], b = B.beat, v = B.soft || 1, low = root > 6 ? root - 24 : root - 12, up = (B.up || 0) + (round % 3 === 2 ? 12 : 0), h = () => rnd(0, .012);
+    if(B.run) [0, 1, 2, 1, 2, 1].forEach((q, i) => { const L = [low, low + C[2], low + 12, low + 12 + C[1]]; key1(at + i*b/2 + h(), L[i ? 1 + q : 0], (i ? .2 : .3)*v, b*1.6); });
+    else for(let i=0;i<B.meter;i++){ if(B.meter === 3 ? i === 0 : i % 2 === 0) key1(at + i*b, i ? low + C[2] - 12 : low - (low > -14 ? 12 : 0), .42*v, b*.9); else C.forEach(n => key1(at + i*b + h(), low + 12 + n, .16*v, b*.45)); }
+    let q = at; tuneBar.forEach(([n, len]) => { if(n != null){ key1(q + h(), n + up, .44*v*(q === at ? 1.1 : .95), len*b*.92); if(round % 2 && !B.run && len >= 1) key1(q + h(), n + up - 12, .22*v, len*b*.9); if(len >= 3 && !B.run) [0, 1, 2, 3].forEach(i => key1(q + b*(1 + i*.5), n + up + (i % 2 ? 0 : C[1]), .16*v, b*.4)); } q += len*b; }); return b*B.meter; }
 
   /* the drone: one long pluck for each string, its overtones waking one after another */
   const pluck = f => { const r = 22050, n = Math.floor(r*4.5), b = ctx.createBuffer(1, n, r), d = b.getChannelData(0); for(let h=1;h<=16;h++){ const w = 2*Math.PI*f*h*(1 + h*h*.00002)/r, k = 2*Math.cos(w), amp = .2/h**.75; let y1 = Math.sin(-w), y2 = Math.sin(-2*w); for(let i=0;i<n;i++){ const y = k*y1 - y2, s = i/r; y2 = y1; y1 = y; const wake = Math.min(1, s/(.01 + h*.045)); d[i] += y*amp*wake*Math.exp(-s*(.55 + h*.09)); } } for(let i=0;i<r*.3;i++) d[n - 1 - i] *= i/(r*.3); return b; };
@@ -119,7 +151,7 @@ function engine(ctx, dest){
     return q - at;
   }
 
-  const next = { sparks: 0, clash: 0, beat: 0, strum: 0, birds: 0, crickets: 0, bubbles: 0, drops: 0, hooves: 0, string: 0, flute: 0, drum: 0 }; const calls = { cow: [12, 30], elephant: [10, 24], snake: [7, 16], cat: [8, 18], thunder: [11, 26] }; let own = null, step16 = 0, bar = 0, turn = 0, str = 0, mood = '', lines = 0;
+  const next = { sparks: 0, clash: 0, beat: 0, strum: 0, birds: 0, crickets: 0, bubbles: 0, drops: 0, hooves: 0, string: 0, flute: 0, drum: 0, band: 0, forge: 0 }; const calls = { cow: [12, 30], elephant: [10, 24], snake: [7, 16], cat: [8, 18], thunder: [11, 26] }; let own = null, step16 = 0, bar = 0, turn = 0, str = 0, mood = '', lines = 0;
   const every = (name, now, end, gap, fn) => { if(next[name] < now) next[name] = now + gap()*Math.random(); while(next[name] < end){ fn(next[name]); next[name] += gap(); } };
   const crosses = (t, dt, speed, off) => { const a = t*speed + off, n = Math.ceil(a); return n < a + dt*speed ? (n - a)/speed : -1; };
   /* s: { on, talk, mood, music, t (the film's clock), beds }: plan the sound from now until now + dt */
@@ -127,7 +159,8 @@ function engine(ctx, dest){
     const to = (p, v, slow) => p.setTargetAtTime(v, now, slow), L = s.beds || {}, end = now + dt;
     to(master.gain, s.on ? .9 : 0, s.on ? .5 : .16); to(duck.gain, s.talk ? .42 : 1, s.talk ? .12 : .5);
     Object.keys(level).forEach(n => to(level[n].gain, L[n] || 0, .7));
-    const m = s.music ?? 1; to(drone.gain, .5*m, 1); to(flute.gain, m, .6);
+    const B = BAND[s.band], pm = B ? s.music ?? 1 : 0; to(keys.gain, 1.05*pm, .25);
+    const m = B ? 0 : s.music ?? 1; to(drone.gain, .5*m, 1); to(flute.gain, m, .6);
     if(!s.on) return;
     if(L.birds > .02) every('birds', now, end, () => rnd(.7, 3.2)/Math.max(.25, L.birds), at => { const i = Math.random() < .1 ? 2 : [0, 1, 3][Math.floor(Math.random()*3)]; BIRDS[i](at, rnd(.03, .08)*(.5 + L.birds*.5), far(rnd(-.9, .9), rnd(.2, .5))); });
     if(L.crickets > .02) every('crickets', now, end, () => rnd(.55, .75), at => { const to = pan(rnd(-.8, .8), dry), f = rnd(4100, 4500); for(let i=0;i<4;i++) tone(at + i*.045, .035, f, f, .03*L.crickets, to); });
@@ -139,6 +172,8 @@ function engine(ctx, dest){
     if(L.fire > .02) every('sparks', now, end, () => rnd(.03, .22), at => puffOf(at, rnd(.012, .04), 'bandpass', rnd(1500, 4200), rnd(900, 1500), 1.5, rnd(.1, .5)*L.fire, pan(rnd(-.5, .5), dry), white));
     if(L.battle > .02){ every('clash', now, end, () => rnd(.25, 1.6)/Math.max(.3, L.battle), at => HITS.clang(at, L.battle)); every('beat', now, end, () => .42, at => { const v = [1, 0, .4, .55, 0, .75, .4, 0][step16++ % 8]; if(v) skin(at, v > .7 ? 58 : 92, .26*v*L.battle, .6); }); }
     if(L.guitar > .02) every('strum', now, end, () => .44, at => { const C = [[-12, -5, 0, 4], [-7, 0, 5, 9], [-12, -5, 0, 4], [-5, 2, 7, 11]][Math.floor(bar/8) % 4], up = bar++ % 2; (up ? C.slice(1) : [C[0] - 12]).forEach((n, i) => { const b = ctx.createBufferSource(), g = gain(0, dry); g.connect(send(.2)); b.buffer = STRINGS[1]; b.playbackRate.value = 2**((n + 12 + key)/12); g.gain.setValueAtTime((up ? .28 : .5)*L.guitar, at + i*.012); g.gain.setTargetAtTime(0, at + (up ? .12 : .4), .07); b.connect(g); b.start(at + i*.012); b.stop(at + 1.2); }); });
+    if(L.forge > .02) every('forge', now, end, () => rnd(.38, .62), at => { const v = rnd(.6, 1.5)*L.forge; HITS.clang(at, v); tone(at, .12, 190, 90, .1*v, dry, 'sine', .003); });
+    if(B && pm > .02){ if(band !== s.band){ band = s.band; barNo = 0; next.band = Math.max(next.band, now + .1); } if(next.band < now) next.band = now + .05; while(next.band < end) next.band += playBar(next.band, B); } else if(!B) band = '';
     for(const n in calls){ if(!(L[n] > .1)){ calls[n].at = 0; continue; } if(!calls[n].at) calls[n].at = now + rnd(.5, 4); if(calls[n].at < end){ HITS[n](Math.max(now, calls[n].at)); calls[n].at = end + rnd(...calls[n]); } }
     if(m > .02){
       every('string', now, end, () => str % 4 === 0 ? 1.5 : .95, at => { const b = ctx.createBufferSource(), g = gain(str % 4 === 3 ? .8 : .6, drone); b.buffer = STRINGS[str++ % 4]; b.playbackRate.value = 2**(key/12); b.connect(g); b.start(at); });
@@ -203,7 +238,7 @@ function plan(){
   if(!ctx) return; const on = music && running() && !document.hidden, now = ctx.currentTime, e = entry(), beds = {};
   BEDS.forEach(n => { const v = e[n]; if(v) beds[n] = Math.max(0, typeof v === 'function' ? v(f.k) : v); });
   if(planned < now) planned = now + .02; const dt = now + .3 - planned; if(dt <= 0) return;
-  eng.step(planned, dt, { on, talk: !!speech, mood: e.mood, music: typeof e.music === 'function' ? e.music(f.k) : e.music, t: f ? f.t + planned - now : 0, beds }); planned += dt;
+  eng.step(planned, dt, { on, talk: !!speech, mood: e.mood, band: e.band, music: typeof e.music === 'function' ? e.music(f.k) : e.music, t: f ? f.t + planned - now : 0, beds }); planned += dt;
 }
 function hits(){ // a single sound plays when the film itself passes its moment, not when a viewer jumps over it
   if(ctx && music && running() && was && was.part === f.part){ const near = was.scene === f.scene ? f.k - was.k : f.scene === was.scene + 1 ? f.k : -1; if(near > 0 && near < .08) (SCORES[f.part]?.[f.scene]?.at || []).forEach(([k, name, ...o]) => { if(f.k >= k && (was.scene !== f.scene || was.k < k)) eng.hit(name, ctx.currentTime + .02, ...o); }); }
