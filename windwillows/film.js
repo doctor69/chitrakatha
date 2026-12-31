@@ -9,7 +9,8 @@ let PARTS = [];
 
 /* ---------- helpers for the scenes ---------- */
 const walkTo = (k, a, b, x0, x1) => { const q = seg(k, a, b); return { x: lerp(x0, x1, q), walk: q > 0 && q < 1 ? Math.min(1, q*8, (1 - q)*8) : 0, ph: lerp(x0, x1, q)/15 }; };
-const act = (n, x, y, o = {}) => person(n, x, y, o.s || CAST[n]?.s || 1, { t: T, ...o });
+let SEEN = [], SEEN_PREV = []; const MAIN = /^(mole|rat|toad|badger)/; // where the four friends were drawn last frame, on the screen, so a phone's narrow view can keep them in sight
+const act = (n, x, y, o = {}) => { if(MAIN.test(n)){ const m = c.getTransform(); SEEN.push((m.a*x + m.c*(y - 80) + m.e)/DPR); } return person(n, x, y, o.s || CAST[n]?.s || 1, { t: T, ...o }); };
 const says = (k, i) => k > i + .05 && k < i + .82; // is this person speaking during beat i?
 const fade = (a, fn) => { if(a <= .01) return; c.save(); c.globalAlpha *= clamp(a); fn(); c.restore(); };
 const flipped = (x, fn) => { c.save(); c.translate(x, 0); c.scale(-1, 1); fn(); c.restore(); };
@@ -43,7 +44,8 @@ const playBtn = () => document.querySelector('#player button');
 function play(on){ const b = playBtn(); if(reduce && on) return; if(b && (b.getAttribute('aria-label') === 'Pause') !== on) b.click(); }
 let nudge = 0; // on a narrow phone the camera leans over to whoever is speaking
 const wider = w => w;
-function lean(q, at){ const d = W < H && q.cards.find(d => d.at && at >= d.a && at < d.b), room = W/cam.s*.3, off = d ? d.at[0] - cam.x : 0, goal = Math.sign(off)*Math.max(0, Math.abs(off) - room); nudge = reduce ? goal : nudge + (goal - nudge)*.07; if(Math.abs(nudge) > .5) aim(cam.x + nudge, cam.y - (H/cam.s > 1100 ? 40 : 0), cam.w); }
+function lean(q, at){ const d = W < H && q.cards.find(d => d.at && at >= d.a && at < d.b), room = W/cam.s*.3, off = d ? d.at[0] - cam.x : 0; let goal = Math.sign(off)*Math.max(0, Math.abs(off) - room);
+  if(W < H && !d){ const s = SEEN_PREV; if(s.length){ const lo = Math.min(...s), hi = Math.max(...s), mid = (lo + hi)/2, ow = (mid - W/2)/cam.s; goal = Math.abs(ow) > room*.5 && hi - lo < W*.9 ? nudge + ow : nudge; } else goal = 0; } nudge = reduce ? goal : nudge + (goal - nudge)*.07; if(Math.abs(nudge) > .5) aim(cam.x + nudge, cam.y - (H/cam.s > 1100 ? 40 : 0), cam.w); }
 function camera(u){ let i = KEYS.findIndex(q => q[0] > u); if(i < 0) i = KEYS.length; const a = KEYS[Math.max(0, i - 1)], b = KEYS[Math.min(KEYS.length - 1, i)], k = a === b ? 0 : (u - a[0])/(b[0] - a[0]), e = k*k*(3 - 2*k), far = Math.min(1.5, Math.max(0, Math.abs(b[1] - a[1]) - 2600)/6000), lift = Math.sin(e*Math.PI)*far; // long flights rise and look down on the land
   if(a[4] !== b[4] && Math.abs(b[1] - a[1]) > 4000){ const z = u >= b[4] ? b : a; aim(z[1], z[2], z[3]); return; } // far apart, in two scenes (a room and the land): cut, don't fly
   aim(lerp(a[1], b[1], e), lerp(a[2], b[2], e) - lift*60, wider(Math.exp(lerp(Math.log(a[3]), Math.log(b[3]), e) + lift*.8))); }
@@ -60,7 +62,7 @@ function frame(clock){
   if(reduce && !first && Math.abs(target - shown) < .0005) return; first = false;
   shown = reduce || Math.abs(target - shown) > 6 ? target : shown + (target - shown)*.12;
   let i = S.findIndex(q => shown >= q.a && shown < q.b); if(i < 0) i = S.length - 1; const q = S[i], at = clamp((shown - q.a)/q.len), k = q.marks ? beatAt(q, at) : at;
-  camera(shown); lean(q, at); SNOW = q.snowFn ? q.snowFn(k) : q.snow || 0; if(q.lightFn) setLight(...q.lightFn(k)); else setLight(q.light[0], q.light[1], ease(clamp(k/(q.lightBy || 1))));
+  camera(shown); lean(q, at); SEEN_PREV = SEEN; SEEN = []; SNOW = q.snowFn ? q.snowFn(k) : q.snow || 0; if(q.lightFn) setLight(...q.lightFn(k)); else setLight(q.light[0], q.light[1], ease(clamp(k/(q.lightBy || 1))));
   const se = q.season || ['green', 'green']; season.a = se[0]; season.b = se[1]; season.k = ease(clamp(k/(q.seasonBy || .7)));
   c.globalAlpha = 1; drawSky(t);
   if(q.inside){ land(); if(q.set) q.set(k, t); if(q.bank) q.bank(k, t); }
