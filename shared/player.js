@@ -81,5 +81,5 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
   document.addEventListener('visibilitychange', () => { last = 0; });
   try { history.scrollRestoration = 'manual'; } catch {}
   addEventListener('load', () => { scrollTo(0, 0); set(!calm); if(framed) parent.postMessage({ film: 'ready' }, '*'); });
-  return { time, dpr };
+  return { time, dpr, hold };
 })();

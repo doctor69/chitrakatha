@@ -94,7 +94,7 @@ function frame(clock){
   if(sy(480) < H){ hills(); land(); flock(t, 9, 300, 250, 46, .8); flock(t, 5, 1700, 330, 34, .6, '#8A9AB0'); bank(t); city(t); newCity(t); village(t); hermitage(t); well(t); arena(t); lacHouse(t); hallOfDrupada(t); potter(t); PLACES.forEach(f => f(t)); if(q.bank) q.bank(k, t); const dry = q.dry ? q.dry(k) : 0, stone = q.floor ? q.floor(k) : 0; if(stone < 1) river(t, { dam: q.dam ? q.dam(k) : 0, dry }); if(stone > 0) polished(t, stone, q.stone); if(cam.y < 900 && !stone) ducks(t, dry); if(!stone && (!dry || cam.x < 1900)) lilies(t, dry); land(); if(q.water) q.water(k, t); if(cam.y < 800 && !stone) reeds(t, q.dry ? 1 - Math.min(1, dry*3) : 1); }
   else { land(); if(q.sky) q.bank(k, t); if(q.water) q.water(k, t); }
   if(q.over) q.over(k, t);
-  flat(); c.fillStyle = lightNow[6]; c.fillRect(0, 0, W, H); placeCards(q, at); cue.style.opacity = !reduce ? 0 : clamp(1 - shown/.4);
+  flat(); c.fillStyle = lightNow[6]; c.fillRect(0, 0, W, H); placeCards(q, at); if(typeof Sound === 'object') Sound.tick({ part: PARTS[now].title, scene: i, k, at, q, t, still: reduce }); cue.style.opacity = !reduce ? 0 : clamp(1 - shown/.4);
 }
 
 /* ---------- the menu of the parts of this book ---------- */
