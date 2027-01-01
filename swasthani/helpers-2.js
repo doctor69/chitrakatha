@@ -1,6 +1,6 @@
 /* More people and places for the Swasthani, from chapter 7 on. */
 const phone_ = () => innerWidth < innerHeight, near_ = (a, b) => phone_() ? b : a;
-const WOOD = o => ({ at: GROVE2, light: ['day', 'day'], ...o }), FIELD = o => ({ at: MEADOW, light: ['day', 'day'], ...o }), FOREST = o => ({ at: PINEWOOD, light: ['day', 'day'], ...o }), SHORE = o => ({ at: SEA, light: ['day', 'day'], ...o });
+const WOOD = o => ({ at: GROVE2, light: ['day', 'day'], ...o }), FIELD = o => ({ at: MEADOW, light: ['day', 'day'], ...o }), FOREST = o => ({ at: PINEWOOD, light: ['day', 'day'], ...o }), SHORE = o => ({ at: SEA, light: ['day', 'day'], ...o, back: (k, t, X, Y) => { if(!o.sea) riverBank(X, Y, t); if(o.back) o.back(k, t, X, Y); } });
 const SPACE = o => ({ at: 0, y: HEAVEN, light: ['dawn', 'heaven'], ...o, back: (k, t, X, Y) => { stars(X, t, o.stars ?? .5); if(o.back) o.back(k, t, X, Y); } });
 /* Skanda and Agastya for a few cards: TALK(light, cards, more) */
 const TALK = (S, light, cards, o = {}) => katha(S, TELL({ light: Array.isArray(light) ? light : [light, light], cards, ...o }));
@@ -70,3 +70,5 @@ const bokaDaksha = (x, y, o = {}) => { const s = o.s || 1, d = (o.dir || 1)*(o.t
 /* what is left of Sati, told as a light: a garland in a soft glow */
 const satiLight = (x, y, t, s = 1) => { glow(x, y, 90*s, 'rgba(255,214,140,.95)', 1); glow(x, y, 44*s, 'rgba(255,250,226,1)', 1); garland(x, y - 20*s, 1.15*s); for(let i=0;i<4;i++) spark(x + Math.cos(t*.7 + i*1.6)*42*s, y + Math.sin(t*.7 + i*1.6)*30*s, 3, .8, t + i); };
 const tears = (x, y, t) => { for(let i=0;i<6;i++){ const q = (t*.5 + i/6) % 1; c.fillStyle = `rgba(190,226,250,${1 - q*.7})`; c.beginPath(); c.arc(x + (i % 2 ? 7 : 2), y + q*120, 3.2, 0, TAU); c.fill(); } };
+/* dry land at the edge of wide water, with a few trees */
+const riverBank = (X, Y, t) => { const w = near_(1, .7); for(const [a, v, z] of [[-470, 1, .62], [-350, 2, .46], [400, 0, .5], [500, 1, .66]]) tree(X + a*near_(1, .62), Y - 26, z, v, t); const g = c.createLinearGradient(0, Y - 60, 0, Y + 12); g.addColorStop(0, '#8ABF6E'); g.addColorStop(.7, '#7AAE62'); g.addColorStop(1, '#D9BE8A'); c.fillStyle = g; c.beginPath(); c.moveTo(X - 760*w, Y + 10); c.bezierCurveTo(X - 620*w, Y - 52, X - 260*w, Y - 44, X, Y - 48); c.bezierCurveTo(X + 260*w, Y - 52, X + 620*w, Y - 44, X + 760*w, Y + 10); c.fill(); c.strokeStyle = 'rgba(70,120,60,.5)'; c.lineWidth = 2; c.beginPath(); for(let i=0;i<26;i++){ const R = rng(i + 3), x = X + (R() - .5)*1100*w, y = Y - 8 - R()*26; c.moveTo(x, y); c.lineTo(x - 3, y - 8); c.moveTo(x, y); c.lineTo(x + 3, y - 9); } c.stroke(); };
