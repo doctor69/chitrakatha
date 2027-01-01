@@ -8,7 +8,7 @@ Whole stories, told as moving pictures. *Chitrakatha* means "picture story".
 
 ## The worlds
 
-- **[Epics](https://doctor69.github.io/chitrakatha/#epics)**: a travel map with the Mahabharata and the Bhagavad Gita. The Ramayana and the Bible have their places and are still to be made.
+- **[Epics](https://doctor69.github.io/chitrakatha/#epics)**: a travel map with the Mahabharata, the Bhagavad Gita and the Swasthani. The Ramayana and the Bible have their places and are still to be made.
 - **[Books](https://doctor69.github.io/chitrakatha/#books)**: a library in old Babylon, with Muna Madan.
 - **[Movies](https://doctor69.github.io/chitrakatha/#movies)**: an open-air cinema in the 1920s, with A Trip to the Moon, The Great Train Robbery, Nosferatu, Raja Harishchandra, The Phantom of the Opera and The General.
 - **[Comedy](https://doctor69.github.io/chitrakatha/#comedy)**: a village fair, with The Bahun's Goat.
@@ -25,6 +25,7 @@ Whole stories, told as moving pictures. *Chitrakatha* means "picture story".
 | [![A silver shell flies toward a smiling Moon with a face](readme/moon.webp)](https://doctor69.github.io/chitrakatha/moon/)<br>**A Trip to the Moon**<br>Six astronomers, one giant gun and a very surprised Moon. All 30 scenes of the 1902 film by Georges Méliès, newly drawn. | [![Bandits ride a steam engine across the plain, with mountains behind](readme/train.webp)](https://doctor69.github.io/chitrakatha/train/)<br>**The Great Train Robbery**<br>Four bandits, one steam train and a very brave little girl. All 14 scenes of the 1903 film by Edwin S. Porter, newly drawn. |
 | [![The Count meets his young guest at the castle gate, between two torches](readme/nosferatu.webp)](https://doctor69.github.io/chitrakatha/nosferatu/)<br>**Nosferatu**<br>A young man visits a Count who only wakes at night. All 50 scenes of the 1922 film by F. W. Murnau, newly drawn. | [![The king and his family in the palace garden, beside a peacock with its tail open](readme/harishchandra.webp)](https://doctor69.github.io/chitrakatha/harishchandra/)<br>**Raja Harishchandra**<br>A king who never breaks his word gives away everything he has. From the 1913 film by Dadasaheb Phalke, India's first feature film, newly drawn in 30 scenes. |
 | [![On the Opera roof at night, Raoul and Christine talk under a golden statue while a red figure listens](readme/phantom.webp)](https://doctor69.github.io/chitrakatha/phantom/)<br>**The Phantom of the Opera**<br>A masked man lives five cellars under the Paris Opera, and he has chosen a singer. All 70 scenes of the silent film of 1925, newly drawn, about 20 minutes. | [![A red steam engine crosses a tall wooden trestle bridge above a green one](readme/general.webp)](https://doctor69.github.io/chitrakatha/general/)<br>**The General**<br>Spies steal a railway engine, and its driver sets off after it, all alone. All 78 scenes of the silent film of 1926, newly drawn, about 26 minutes. |
+| [![Goma kneels by the river at dusk as the goddess Swasthani appears on a golden lotus](readme/swasthani.webp)](https://doctor69.github.io/chitrakatha/swasthani/)<br>**श्री स्वस्थानी व्रतकथा (The Swasthani)**<br>The winter story of the goddess Swasthani, in the words of an old Nepali book. Told in 31 parts, one for each day of the reading, with temple music. | |
 
 ## The Mahabharata
 

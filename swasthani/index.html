@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>श्री स्वस्थानी व्रतकथा · Swasthani Vrata Katha</title>
+<meta name="description" content="The Swasthani Vrata Katha in Nepali, in its original words, animated: one chapter for each day of the month of reading.">
+<meta property="og:title" content="श्री स्वस्थानी व्रतकथा">
+<meta property="og:description" content="The Swasthani story in Nepali, animated, one chapter a day.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Karla:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#F2C46B;--ink:#4A1D28;--paper:#FFFAF0;--saffron:#E8862E;--rust:#A5482A}
+*{box-sizing:border-box}
+html{background:#CFEBF8}
+body{margin:0;color:var(--ink);font-family:'Tiro Devanagari Sanskrit',Georgia,serif;overflow-x:hidden}
+#track{position:relative;pointer-events:none}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block}
+.card{position:fixed;z-index:2;visibility:hidden;opacity:0;pointer-events:none;background:rgba(255,250,240,.93);border-radius:18px;padding:.7em 1.15em .75em;box-shadow:0 18px 44px -22px rgba(74,29,40,.6);font-size:clamp(1.15rem,1.65vw,1.75rem);line-height:1.35}
+.card p,.card h1{margin:0;text-wrap:balance}
+.tell,.voice,.count,.title{left:0;right:0;margin:0 auto;width:fit-content;text-align:center}
+.tell{top:max(72px,9vh);max-width:min(88vw,30em)}
+.count{top:max(72px,9vh);padding:.4em 1.2em .45em}
+.speech{left:0;top:0;width:max-content;max-width:min(84vw,17em);will-change:transform}
+.speech::after{content:"";position:absolute;bottom:-11px;left:var(--tail,50%);margin-left:-11px;border:11px solid transparent;border-bottom:0;border-top-color:rgba(255,250,240,.93)}
+.tell p,.voice .say,.title h1{margin:0 auto!important}
+.say{overflow-wrap:break-word}
+.who{font:700 .62em/1.3 'Karla',system-ui,sans-serif;color:var(--rust);margin-bottom:.25em!important}
+.voice{top:max(72px,8vh);max-width:min(88vw,27em)}
+.card [lang=ne]{line-height:1.5}
+.card .who{font-size:.74em}
+.title h1{line-height:1.3}
+.shout{font-size:2.5em;line-height:1.1;color:var(--rust)}
+.title{top:20vh;max-width:min(90vw,30em);padding:1em 1.8em 1.1em}
+.title h1{font-weight:400;font-size:clamp(2.1rem,5vw,4.6rem);line-height:1.08}
+.title .sub{font:500 clamp(1rem,1.3vw,1.3rem)/1.4 'Karla',system-ui,sans-serif;color:var(--rust);margin-bottom:.4em}
+#cue{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);width:26px;height:42px;border:2px solid var(--ink);background:rgba(255,250,240,.8);border-radius:14px;opacity:0}
+#home{position:fixed;top:14px;left:14px;z-index:3;color:var(--ink);background:rgba(255,250,240,.9);text-decoration:none;line-height:1;border-radius:999px;box-shadow:0 10px 26px -14px rgba(74,29,40,.6);display:flex;align-items:center;gap:.5em;font:500 1rem 'Karla',system-ui,sans-serif;padding:.9em 1.1em .9em .9em}
+#home svg{width:1.1em;height:1.1em}
+#home:hover{background:#FFFDF8}
+#home:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+.title .go{pointer-events:auto;margin-top:.9em;font:700 1.05rem 'Karla',system-ui,sans-serif;color:var(--ink);background:var(--gold);border:0;border-radius:999px;min-height:46px;padding:0 1.4em;cursor:pointer}
+.title .go:hover{background:#F6D084}
+#chapters{position:fixed;top:14px;right:14px;z-index:3;display:flex;align-items:center;gap:.55em;font:500 1rem/1 'Karla',system-ui,sans-serif;color:var(--ink);background:rgba(255,250,240,.9);border:0;border-radius:999px;min-height:44px;padding:0 1.1em 0 1em;box-shadow:0 10px 26px -14px rgba(74,29,40,.6);cursor:pointer}
+#chapters svg{width:1.05em;height:1.05em}
+#chapters:hover{background:#FFFDF8}
+button:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+#books{border:0;border-radius:22px;padding:0;margin:66px 14px auto auto;width:min(27rem,calc(100vw - 28px));max-height:calc(100dvh - 90px);color:var(--ink);background:rgba(255,250,240,.97);box-shadow:0 30px 70px -26px rgba(74,29,40,.7);overflow:auto;overscroll-behavior:contain}
+#books::backdrop{background:rgba(74,29,40,.18)}
+#books header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:.8em .8em .6em 1.3em;background:rgba(255,250,240,.97);z-index:1}
+#books h2{margin:0;font-weight:400;font-size:1.4rem}
+#books .close{border:0;background:none;color:inherit;width:44px;height:44px;border-radius:50%;cursor:pointer}
+#books .close:hover{background:#F6E6C8}
+#books .close svg{width:18px;height:18px}
+#books .parts{display:grid;gap:8px;padding:0 1.3em 1.3em}
+#books .parts button{text-align:left;font:500 1rem/1.3 'Karla',system-ui,sans-serif;color:var(--ink);background:#F9ECD2;border:0;border-radius:12px;min-height:44px;padding:.5em .9em;cursor:pointer}
+#books .parts button:hover{background:#F6DFB0}
+#books .parts button[aria-current=true]{background:var(--gold)}
+#veil{position:fixed;inset:0;background:#FFFAF0;opacity:0;pointer-events:none;transition:opacity .4s;z-index:2}
+#veil.on{opacity:1}
+@media (prefers-reduced-motion:reduce){#veil{transition:none}}
+@media (max-width:700px){.card{font-size:1.18rem}.shout{font-size:2.1em}.title{padding:1em 1.2em 1.1em}}
+@media (max-height:480px){.card{font-size:1rem;padding:.5em .9em}.tell,.voice,.count{top:12px;max-width:62vw}.title{top:12vh}.title h1{font-size:2rem}}
+</style>
+</head>
+<body>
+<canvas id="stage" role="img" aria-label="Animated film of the Swasthani Vrata Katha"></canvas>
+<a id="home" href="../"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2.5 4.5 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Stories</a>
+<button id="chapters" type="button" aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h12M2 8h12M2 12.5h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span lang="ne">अध्याय १</span></button>
+<div id="veil"></div>
+<div id="cards"></div>
+<dialog id="books" aria-labelledby="books-title"><header><h2 id="books-title" lang="ne">श्री स्वस्थानी व्रतकथा</h2><button class="close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header></dialog>
+<div id="cue" aria-hidden="true"></div>
+<div id="track"></div>
+<script src="../shared/kit.js"></script>
+<script src="../shared/player.js"></script>
+<script src="../shared/sound.js"></script>
+<script src="../mahabharata/people.js"></script>
+<script src="../mahabharata/world.js"></script>
+<script src="../mahabharata/sounds.js"></script>
+<script src="music.js"></script>
+<script src="film.js"></script>
+<script>Film.start();</script>
+</body>
+</html>

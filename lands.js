@@ -40,15 +40,36 @@ function lanka(t){ // the bridge of stones, and the golden city across the water
   for(let i=0;i<34;i++){ const [x, y] = at(i/33), s = lerp(1.25, .55, i/33), w = Math.sin(t*1.2 + i)*1.5; oval(x + (R() - .5)*16, y + 9*s + w, 30*s, 9*s, 'rgba(255,255,255,.7)'); oval(x + (R() - .5)*16, y + w, 26*s, 13*s, ['#A89C8C', '#BCB09E', '#93887A'][i % 3]); }
   for(let i=0;i<6;i++){ const q = (t*.035 + i/6) % 1, [x, y] = at(q), s = lerp(.92, .45, q), h = Math.abs(Math.sin(t*5 + i))*7*s; c.save(); c.translate(x, y - 8*s - h); c.scale(s, s); c.strokeStyle = '#7A4E2C'; c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); c.moveTo(-14, -12); c.quadraticCurveTo(-36, -18, -30, -44); c.stroke(); line('#8A5A34', 7, [-8, -8], [-10 + Math.sin(t*10 + i)*7, 6]); line('#8A5A34', 7, [6, -8], [8 - Math.sin(t*10 + i)*7, 6]); oval(0, -20, 14, 17, '#9A683E'); line('#8A5A34', 6, [-8, -28], [-14, -52]); line('#8A5A34', 6, [8, -28], [14, -52]); oval(4, -42, 11, 10, '#9A683E'); oval(8, -40, 7, 6, '#E8B88E'); oval(10, -42, 1.5, 1.5, '#201A24'); oval(0, -64, 20, 12, '#A89C8C'); c.restore(); } // the monkeys bring the stones
 }
+/* a small temple of Nepal by the river, where a family reads the Swasthani by lamplight: x = its middle, y = the foot of its steps */
+function mandir(x, y, t){
+  contact(x, y + 4, 190, .22); glow(x, y - 110, 210, 'rgba(255,214,130,.55)', .8 + .2*Math.sin(t*1.3));
+  [[150, 0, 16], [126, 16, 14], [104, 30, 14]].forEach(([w, a, h], i) => { box(['#B5654A', '#C77A5A', '#D48C6A'][i], x - w, y - a - h, w*2, h); box('rgba(255,235,205,.5)', x - w, y - a - h, w*2, 3); });
+  const roof = (b, w, h, top) => { [-1, 1].forEach(d => { for(let i=0;i<5;i++) line('#6B3A22', 4, [x + d*(w*.5 + i*w*.02), b + 24 - i*2], [x + d*(w*(.66 + i*.07)), b + 2]); }); c.fillStyle = vgrad([[0, '#C8503A'], [1, '#93301F']], b - h, b); c.beginPath(); c.moveTo(x - w - 12, b - 8); c.quadraticCurveTo(x - w*.72, b - h*.34, x - top, b - h); c.lineTo(x + top, b - h); c.quadraticCurveTo(x + w*.72, b - h*.34, x + w + 12, b - 8); c.quadraticCurveTo(x, b + 10, x - w - 12, b - 8); c.fill(); c.strokeStyle = GOLD; c.lineWidth = 4; c.beginPath(); c.moveTo(x - w - 12, b - 8); c.quadraticCurveTo(x, b + 10, x + w + 12, b - 8); c.stroke();
+    for(let i=-4;i<=4;i++){ const bx = x + i*w/4.3, by = b + 5 - Math.abs(i)*2.6, sw = Math.sin(t*2 + i)*1.6; line('#D9A03E', 2, [bx, by], [bx + sw, by + 7]); oval(bx + sw, by + 9, 3, 3.6, '#F2C46B'); } };
+  box('#B4583E', x - 78, y - 118, 156, 74); for(let r=0;r<6;r++) for(let i=0;i<9;i++) if((i + r) % 2) box('rgba(255,220,180,.16)', x - 78 + i*17.3, y - 118 + r*12.4, 17.3, 1.8);
+  [-58, 58].forEach(a => { box('#6B3A22', x + a - 7, y - 122, 14, 78); box('#8A4E2E', x + a - 11, y - 122, 22, 8); });
+  c.fillStyle = '#6B3A22'; arch(x, y - 44, 64, 72); c.fill(); c.fillStyle = vgrad([[0, '#FFE9A8'], [1, '#F2A84A']], y - 112, y - 44); arch(x, y - 44, 50, 62); c.fill();
+  for(let i=0;i<7;i++){ const a = Math.PI + (i + .5)*Math.PI/7; oval(x + Math.cos(a)*13, y - 52 + Math.sin(a)*9, 9, 4, ['#F29AB8', '#FFC4D6'][i % 2], a); } oval(x, y - 80, 7, 8, '#E2B08A'); poly('#C8344A', [x - 11, y - 54], [x + 11, y - 54], [x + 6, y - 72], [x - 6, y - 72]); poly(GOLD, [x - 7, y - 86], [x + 7, y - 86], [x, y - 99]);
+  roof(y - 116, 128, 58, 46); box('#B4583E', x - 40, y - 196, 80, 28); [-24, 0, 24].forEach(a => { c.fillStyle = '#5A2E1C'; arch(x + a, y - 170, 14, 22); c.fill(); }); roof(y - 194, 78, 62, 7);
+  box(GOLD, x - 10, y - 264, 20, 8); oval(x, y - 272, 9, 9, '#F6D488'); poly(GOLD, [x - 5, y - 278], [x + 5, y - 278], [x, y - 304]); pennant(x + 168, y - 4, 200, '#C8344A', t, 1.1);
+  // those who read and those who listen
+  const sit = (a, col, sk, s, d, hair) => facing(x + a, y + 14, d, () => { c.scale(s, s); contact(0, 2, 34, .2); oval(2, -9, 31, 12, col); c.fillStyle = col; c.beginPath(); c.moveTo(-17, -8); c.quadraticCurveTo(-19, -46, -4, -50); c.quadraticCurveTo(15, -48, 15, -8); c.fill(); oval(1, -61, 11, 12, sk); oval(-3, -66, 12, 9, hair ? '#F2F2F2' : '#201A24'); if(!hair) oval(-12, -59, 6, 9, '#201A24'); line(sk, 5, [6, -36], [22, -26 + Math.sin(t*1.4 + a)*1.5]); });
+  sit(-118, '#C8344A', '#B07850', .96, 1, 1); box('#8A5630', x - 92, y + 2, 34, 6); box('#FFF6DC', x - 90, y - 3, 30, 5); line('#C8344A', 1.5, [x - 75, y - 3], [x - 75, y + 2]);
+  sit(6, '#3E8E6A', '#9A6440', .9, -1); sit(56, '#E8862E', '#B07850', .9, -1); sit(98, '#2E6DA4', '#9A6440', .64, -1); sit(128, '#F2C46B', '#B07850', .6, -1);
+  [-40, -24].forEach((a, i) => { oval(x + a, y + 15, 9, 4, '#B5793A'); glow(x + a, y + 4, 34, 'rgba(255,206,110,.9)', .8 + .2*Math.sin(t*8 + i*2)); c.fillStyle = '#FFB53E'; c.beginPath(); c.moveTo(x + a - 4, y + 12); c.quadraticCurveTo(x + a - 5, y + 2, x + a + Math.sin(t*9 + i)*1.5, y - 7); c.quadraticCurveTo(x + a + 5, y + 2, x + a + 4, y + 12); c.fill(); });
+  for(let i=0;i<10;i++){ const q = (t*.09 + i/10) % 1, r = rng(i + 60); c.globalAlpha = Math.sin(q*Math.PI); oval(x - 130 + r()*260 + Math.sin(t + i)*12, y - 290 + q*270, 4, 2.6, ['#F29AB8', '#FFFFFF', '#F2A23A'][i % 3], t + i); } c.globalAlpha = 1;
+}
 const EPICS = { id: 'epics', title: 'Epics', sub: 'Follow the road through the great old tales.', WORLD, PLACES: [
   { id: 'mahabharata', x: 2840, y: 980, w: 1000, pin: 690, name: 'The Mahabharata', about: 'Five brothers, a hundred cousins, one throne. Told in 18 books.', film: true, inside: 'mahabharata' },
   { id: 'gita', x: 2080, y: 930, w: 1180, pin: 734, name: 'श्रीमद्भगवद्गीता', lang: 'sa', en: 'The Bhagavad Gita', about: 'Between two armies, Arjuna puts down his bow and asks Krishna why.', film: true },
+  { id: 'swasthani', x: 1740, y: 1210, w: 940, pin: 1000, k: .9, name: 'श्री स्वस्थानी व्रतकथा', lang: 'ne', en: 'The Swasthani', about: 'The winter story of the goddess Swasthani, in the words of an old Nepali book. Told in 31 parts, one for each day of the reading.', film: true },
   { id: 'ramayana', x: 3700, y: 990, w: 1000, pin: 700, k: 1.2, name: 'The Ramayana', about: 'A prince, a stolen queen, and a bridge across the sea.' },
   { id: 'bible', x: 620, y: 790, w: 1150, pin: 370, k: 1.4, name: 'The Bible', about: 'An ark, a flood, and a promise in the sky.' },
 ], draw(t){
   land(t); flock(t, 9, 330, 62, 1, '#5A6A8A', 1900); sea(t); ararat(t); river(t); field(t); city(t); lanka(t);
   GROVE.filter(g => g[1] < 1150 && g[0] > 1250).forEach(g => tree(...g, t)); [[150, 1000, .42], [1010, 1120, .5]].forEach(([x, y, s]) => palm(x, y, s, t + x)); rowboat(t); sand(t); palm(3420, 1300, .8, t); palm(4060, 1340, 1.05, t + 2);
   GROVE.filter(g => g[1] >= 1150 && g[1] < 1360 && g[0] > 1250).forEach(g => tree(...g, t));
+  mandir(1740, 1334, t);
   trail([[-900, 1470], [200, 1440], [800, 1400], [1300, 1404], [1900, 1420], [2500, 1396], [3000, 1410], [3400, 1380], [3800, 1420], [5000, 1470]], 84, '#EBD09A');
   for(let i=0;i<4;i++){ const o = i*3.6; pass(t, 260, 1500, 34, 8 + o, (x, d, ph) => camel(x, 1402 + (i % 2)*10, .86, d, t + i, ph > 0, ['#C0392B', '#2E6DA4', '#3E8E6A', '#8A5AA8'][i])); }
   pass(t, 340, 1580, 34, 24, (x, d, ph) => man(x, 1424, .92, d, { ph, skin: '#9A6440', cloth: '#F4EBD8', shawl: '#C8643C', stick: true }));
