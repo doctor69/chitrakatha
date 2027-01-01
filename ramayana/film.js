@@ -9,6 +9,7 @@ let T = 0;
 const COMMON = ['halls.js', 'stage.js', 'book-3/forest.js', 'war.js'].map(f => '../mahabharata/' + f).concat('helpers.js');
 const BOOKS = [ // Bhanubhakta's seven kandas
   { title: 'Childhood', files: [...COMMON, 'book-1/part-1.js', 'book-1/part-2.js', 'book-1/part-3.js', 'book-1/part-4.js', 'book-1/part-5.js'] },
+  { title: 'The forest', files: [...COMMON, 'book-2/part-1.js', 'book-2/part-2.js', 'book-2/part-3.js', 'book-2/part-4.js', 'book-2/part-5.js'] },
 ];
 let PARTS = []; // the parts of the book that is open
 const PLACES = []; // places that a book adds to the land

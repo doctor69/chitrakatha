@@ -7,7 +7,7 @@
 let T = 0;
 /* the books: more are added as they are made; each one's files load when it is opened */
 const COMMON = ['halls.js', 'stage.js', 'book-3/forest.js', 'war.js'].map(f => '../mahabharata/' + f).concat('helpers.js');
-const MADE = 1; // how many of the 31 chapters are made
+const MADE = 2; // how many of the 31 chapters are made
 const BOOKS = [{ title: 'श्री स्वस्थानी व्रतकथा', more: MADE < 31, files: [...COMMON, ...Array.from({ length: MADE }, (_, i) => `chapter-${i + 1}.js`)] }];
 const num = n => String(n).replace(/\d/g, d => '०१२३४५६७८९'[d]); // Nepali digits
 let PARTS = []; // the parts of the book that is open
