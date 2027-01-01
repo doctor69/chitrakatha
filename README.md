@@ -10,7 +10,7 @@ Whole stories, told as moving pictures. *Chitrakatha* means "picture story".
 
 - **[Epics](https://doctor69.github.io/chitrakatha/#epics)**: a travel map with the Mahabharata and the Bhagavad Gita. The Ramayana and the Bible have their places and are still to be made.
 - **[Books](https://doctor69.github.io/chitrakatha/#books)**: a library in old Babylon, with Muna Madan.
-- **[Movies](https://doctor69.github.io/chitrakatha/#movies)**: an open-air cinema in the 1920s, with A Trip to the Moon, The Great Train Robbery, Nosferatu and Raja Harishchandra.
+- **[Movies](https://doctor69.github.io/chitrakatha/#movies)**: an open-air cinema in the 1920s, with A Trip to the Moon, The Great Train Robbery, Nosferatu, Raja Harishchandra and The Phantom of the Opera.
 - **[Comedy](https://doctor69.github.io/chitrakatha/#comedy)**: a village fair, with The Bahun's Goat.
 - **[Wisdom](https://doctor69.github.io/chitrakatha/#wisdom)**: a banyan tree on a hill, with Dust and Richness.
 - **[Other](https://doctor69.github.io/chitrakatha/#other)**: a harbor market, for stories that fit nowhere else. None are made yet.
@@ -24,6 +24,7 @@ Whole stories, told as moving pictures. *Chitrakatha* means "picture story".
 | [![Muna and Madan stand on a rooftop in Kathmandu at dusk, the Himalaya behind them](readme/munamadan.webp)](https://doctor69.github.io/chitrakatha/munamadan/)<br>**मुनामदन (Muna Madan)**<br>Madan leaves his young wife Muna to trade in Lhasa. Devkota's poem, told in 6 parts, with [his Nepali text](https://doctor69.github.io/chitrakatha/munamadan/kavita.html) beside each scene. | [![Mole and the Water Rat row home in a little blue boat under a willow at dusk](readme/windwillows.webp)](https://doctor69.github.io/chitrakatha/windwillows/)<br>**The Wind in the Willows**<br>Mole leaves his spring-cleaning for the river, and finds Rat, Badger and the boastful Mr. Toad. Grahame's book, told in 25 parts. |
 | [![A silver shell flies toward a smiling Moon with a face](readme/moon.webp)](https://doctor69.github.io/chitrakatha/moon/)<br>**A Trip to the Moon**<br>Six astronomers, one giant gun and a very surprised Moon. All 30 scenes of the 1902 film by Georges Méliès, newly drawn. | [![Bandits ride a steam engine across the plain, with mountains behind](readme/train.webp)](https://doctor69.github.io/chitrakatha/train/)<br>**The Great Train Robbery**<br>Four bandits, one steam train and a very brave little girl. All 14 scenes of the 1903 film by Edwin S. Porter, newly drawn. |
 | [![The Count meets his young guest at the castle gate, between two torches](readme/nosferatu.webp)](https://doctor69.github.io/chitrakatha/nosferatu/)<br>**Nosferatu**<br>A young man visits a Count who only wakes at night. All 50 scenes of the 1922 film by F. W. Murnau, newly drawn. | [![The king and his family in the palace garden, beside a peacock with its tail open](readme/harishchandra.webp)](https://doctor69.github.io/chitrakatha/harishchandra/)<br>**Raja Harishchandra**<br>A king who never breaks his word gives away everything he has. From the 1913 film by Dadasaheb Phalke, India's first feature film, newly drawn in 30 scenes. |
+| [![On the Opera roof at night, Raoul and Christine talk under a golden statue while a red figure listens](readme/phantom.webp)](https://doctor69.github.io/chitrakatha/phantom/)<br>**The Phantom of the Opera**<br>A masked man lives five cellars under the Paris Opera, and he has chosen a singer. All 70 scenes of the silent film of 1925, newly drawn, about 20 minutes. | |
 
 ## The Mahabharata
 
@@ -77,7 +78,7 @@ Plain HTML and JavaScript, drawn on a canvas. There is nothing to install or bui
 | `epic.js` | The Mahabharata's map and its 19 places |
 | `shared/player.js` | Play, Pause and the bar, used by every film |
 | `shared/kit.js` | Characters and drawing helpers for the map |
-| `khasi/`, `dust/`, `gita/`, `richness/`, `mahabharata/`, `munamadan/`, `windwillows/`, `moon/`, `train/`, `nosferatu/`, `harishchandra/` | One folder per film |
+| `khasi/`, `dust/`, `gita/`, `richness/`, `mahabharata/`, `munamadan/`, `windwillows/`, `moon/`, `train/`, `nosferatu/`, `harishchandra/`, `phantom/` | One folder per film |
 | `img/`, `posters/` | Backgrounds and story cards |
 
 To run it on your own computer:
