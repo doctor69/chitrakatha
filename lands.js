@@ -63,7 +63,7 @@ const EPICS = { id: 'epics', title: 'Epics', sub: 'Follow the road through the g
   { id: 'mahabharata', x: 2840, y: 980, w: 1000, pin: 690, name: 'The Mahabharata', about: 'Five brothers, a hundred cousins, one throne. Told in 18 books.', film: true, inside: 'mahabharata' },
   { id: 'gita', x: 2080, y: 930, w: 1180, pin: 734, name: 'श्रीमद्भगवद्गीता', lang: 'sa', en: 'The Bhagavad Gita', about: 'Between two armies, Arjuna puts down his bow and asks Krishna why.', film: true },
   { id: 'swasthani', x: 1740, y: 1210, w: 940, pin: 1000, k: .9, name: 'श्री स्वस्थानी व्रतकथा', lang: 'ne', en: 'The Swasthani', about: 'The winter story of the goddess Swasthani, in the words of an old Nepali book. Told in 31 parts, one for each day of the reading.', film: true },
-  { id: 'ramayana', x: 3700, y: 990, w: 1000, pin: 700, k: 1.2, name: 'The Ramayana', about: 'A prince, a stolen queen, and a bridge across the sea.' },
+  { id: 'ramayana', x: 3700, y: 990, w: 1000, pin: 700, k: 1.2, name: 'The Ramayana', about: 'A prince, a stolen queen, and a bridge across the sea. Told in 7 books, with the verses of the Nepali poet Bhanubhakta beside each scene.', film: true },
   { id: 'bible', x: 620, y: 790, w: 1150, pin: 370, k: 1.4, name: 'The Bible', about: 'An ark, a flood, and a promise in the sky.' },
 ], draw(t){
   land(t); flock(t, 9, 330, 62, 1, '#5A6A8A', 1900); sea(t); ararat(t); river(t); field(t); city(t); lanka(t);
