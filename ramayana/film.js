@@ -78,7 +78,8 @@ function load(i, fresh){
   shrink(); menuLabel(); document.title = `The Ramayana: ${P.title}`;
 }
 const HAVE = {}, script = src => HAVE[src] ||= new Promise((ok, no) => { const e = document.createElement('script'); e.src = src; e.async = false; e.onload = ok; e.onerror = () => no(new Error('Could not load ' + src)); document.head.append(e); });
-async function open(b){ if(!BOOKS[b].parts){ PARTS = []; await Promise.all(BOOKS[b].files.map(script)); /* all at once; they still run in this order */ BOOKS[b].parts = PARTS; } PARTS = BOOKS[b].parts; book = b; buildMenu(); }
+async function fetchBook(b){ if(!BOOKS[b].parts){ const open = PARTS; PARTS = []; try { await Promise.all(BOOKS[b].files.map(script)); /* all at once; they still run in this order */ BOOKS[b].parts = PARTS; } finally { PARTS = open; } } return BOOKS[b].parts; }
+async function open(b){ PARTS = await fetchBook(b); book = b; buildMenu(); }
 let moving = false;
 async function go(i, b = book){ if(moving) return; moving = true; const fresh = i === now && b === book; /* picking the part that is open starts it again */ play(false); veilEl.classList.add('on'); await new Promise(r => setTimeout(r, reduce ? 0 : 420));
   try { await open(b); load(i, fresh); try { history.replaceState(null, '', `${location.pathname}${b ? '?book=' + (b + 1) : ''}#part-${i + 1}`); } catch {} play(true); } catch(e) { console.error(e); } // if the next book cannot load, stay where we are
@@ -112,11 +113,15 @@ function frame(clock){
   flat(); c.fillStyle = lightNow[6]; c.fillRect(0, 0, W, H); placeCards(q, at); if(typeof Poem !== 'undefined') Poem.tick(book, now, i, at); if(PARTS[now]) Sound.tick({ part: PARTS[now].title, book: book + 1, scene: i, k, at, q, t, still: reduce }); cue.style.opacity = !reduce ? 0 : clamp(1 - shown/.4);
 }
 
-/* ---------- the menu of the parts of this book ---------- */
+/* ---------- the menu: a row of the seven books, and the parts of the one that is picked ---------- */
 const btn = document.getElementById('chapters'), dlg = document.getElementById('books'); let was = false;
-const menuLabel = () => { btn.lastElementChild.textContent = `Book ${book + 1}, part ${now + 1}`; dlg.querySelectorAll('[data-part]').forEach(b => b.setAttribute('aria-current', +b.dataset.part === now)); };
-function buildMenu(){ const parts = document.createElement('div'); parts.className = 'parts'; PARTS.forEach((p, j) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = `Part ${j + 1}: ${p.title}`; b.dataset.part = j; b.onclick = () => { dlg.close('go'); go(j); }; parts.append(b); }); const read = document.createElement('a'); read.className = 'read'; read.href = `kavita.html#book-${book + 1}`; read.textContent = 'Read the whole poem in Nepali'; parts.append(read); dlg.querySelector('.parts')?.remove(); dlg.querySelector('h2').textContent = `Book ${book + 1}: ${BOOKS[book].title}`; dlg.append(parts); }
-btn.onclick = () => { was = playBtn().getAttribute('aria-label') === 'Pause'; play(false); dlg.returnValue = ''; dlg.showModal(); };
+let listed = 0; // the book whose parts are in the menu
+const menuLabel = () => { btn.lastElementChild.textContent = `Book ${book + 1}, part ${now + 1}`; dlg.querySelectorAll('[data-part]').forEach(b => b.setAttribute('aria-current', listed === book && +b.dataset.part === now)); };
+const shelf = document.createElement('div'); shelf.className = 'shelf'; shelf.setAttribute('role', 'group'); shelf.setAttribute('aria-label', 'Books'); { const w = document.createElement('span'); w.textContent = 'Book'; shelf.append(w); }
+const spines = BOOKS.map((k, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1; b.title = k.title; b.setAttribute('aria-label', `Book ${i + 1}: ${k.title}`); b.onclick = () => pick(i); shelf.append(b); return b; });
+function buildMenu(of = book){ listed = of; const parts = document.createElement('div'); parts.className = 'parts'; BOOKS[of].parts.forEach((p, j) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = `Part ${j + 1}: ${p.title}`; b.dataset.part = j; b.onclick = () => { dlg.close('go'); go(j, of); }; parts.append(b); }); const read = document.createElement('a'); read.className = 'read'; read.href = `kavita.html#book-${of + 1}`; read.textContent = 'Read the whole poem in Nepali'; parts.append(read); dlg.querySelector('.parts')?.remove(); dlg.querySelector('h2').textContent = `Book ${of + 1}: ${BOOKS[of].title}`; spines.forEach((b, i) => b.setAttribute('aria-pressed', i === of)); dlg.append(shelf, parts); }
+async function pick(b){ if(moving || b === listed) return; moving = true; /* nothing else may open while its files load */ try { await fetchBook(b); buildMenu(b); menuLabel(); dlg.scrollTop = 0; } catch(e) { console.error(e); } moving = false; }
+btn.onclick = () => { was = playBtn().getAttribute('aria-label') === 'Pause'; play(false); if(listed !== book){ buildMenu(); menuLabel(); } dlg.returnValue = ''; dlg.showModal(); };
 dlg.addEventListener('close', () => { if(dlg.returnValue !== 'go' && was) play(true); });
 dlg.addEventListener('click', e => { if(e.target === dlg) dlg.close(); });
 dlg.querySelector('.close').onclick = () => dlg.close();
