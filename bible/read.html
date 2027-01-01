@@ -37,7 +37,7 @@ async function show(top = true){
   $('book').setAttribute('aria-label', w.books); $('chapter').setAttribute('aria-label', w.ch); $('book').replaceChildren(...B.map((b, i) => new Option(b[lang === 'ne' ? 1 : 0], i + 1, false, i + 1 === book)));
   let K = window.SCRIPTURE?.[`${book}.${lang}`]; if(!K){ m.textContent = w.wait; try { await load(book, lang); K = window.SCRIPTURE[`${book}.${lang}`]; } catch { m.textContent = w.fail; return; } } ch = Math.min(ch, K.length);
   $('chapter').replaceChildren(...K.map((_, i) => new Option(`${w.ch} ${dev(i + 1)}`, i + 1, false, i + 1 === ch))); m.replaceChildren();
-  const h = document.createElement('h1'); h.textContent = `${name} ${dev(ch)}`; m.append(h); K[ch - 1].forEach((s, i) => { if(!s || s === '^') return; const p = document.createElement('p'), n = document.createElement('sup'); n.textContent = dev(i + 1); p.id = 'v' + (i + 1); p.append(n, s); m.append(p); });
+  const h = document.createElement('h1'); h.textContent = `${name} ${dev(ch)}`; m.append(h); K[ch - 1].forEach((s, i) => { if(s === '^') return; if(!s) s = lang === 'ne' ? '(यो पद हाम्रो प्रतिमा छैन।)' : '(This verse is not in this edition.)'; const p = document.createElement('p'), n = document.createElement('sup'); n.textContent = dev(i + 1); p.id = 'v' + (i + 1); p.append(n, s); m.append(p); });
   document.title = `${name} ${dev(ch)}`; $('prev').disabled = book === 1 && ch === 1; $('next').disabled = book === 66 && ch === K.length; $('next').dataset.last = ch === K.length ? 1 : ''; try { history.replaceState(null, '', `?book=${book}&chapter=${ch}&lang=${lang}`); } catch {} if(top) scrollTo(0, 0);
 }
 $('book').onchange = e => { book = +e.target.value; ch = 1; show(); }; $('chapter').onchange = e => { ch = +e.target.value; show(); };
