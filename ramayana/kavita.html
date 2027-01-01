@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>भानुभक्तको रामायण · Bhanubhakta’s Ramayana, the poem</title>
+<meta name="description" content="Bhanubhakta Acharya’s Ramayana in his own Nepali verses, with links to each part of the animated film.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Karla:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#4A1D28;--rust:#9A3B22;--gold:#F2C46B;--paper:#FFF8EC}
+body{margin:0;background:var(--paper) linear-gradient(#F6E6C8,var(--paper) 340px) no-repeat;color:var(--ink);font-family:'Tiro Devanagari Sanskrit',Georgia,serif}
+main{max-width:44rem;margin:0 auto;padding:1.2rem 1.2rem 5rem}
+nav{font:500 1rem 'Karla',system-ui,sans-serif}
+nav a,.watch a,.books a{color:var(--rust)}
+h1{font-weight:400;font-size:clamp(2.4rem,8vw,3.8rem);line-height:1.2;margin:1.2rem 0 .2rem}
+.by{font-size:1.2rem;margin:0 0 1.2rem}
+.note{font:500 .95rem/1.55 'Karla',system-ui,sans-serif;color:#6A4A3A;border-left:3px solid var(--gold);padding:.2em 0 .2em .9em;margin:0 0 1.4rem}
+.books{display:flex;flex-wrap:wrap;gap:.3em 1.2em;font-size:1.15rem;margin:0 0 1rem;padding:0;list-style:none}
+.books a{display:inline-block;padding:.35em 0}
+h2{font-weight:400;font-size:2rem;margin:3.4rem 0 .6rem}
+.watch{font:500 .95rem 'Karla',system-ui,sans-serif;margin:2.6rem 0 .8rem}
+.verse{margin:0 0 1.5rem;scroll-margin-top:1rem}
+.verse span{display:block;font-size:1.15rem;line-height:1.65;padding-left:1.4em;text-indent:-1.4em}
+.verse:target{background:#FBEBC8;box-shadow:0 0 0 .6rem #FBEBC8;border-radius:4px}
+</style>
+</head>
+<body>
+<main>
+<nav lang="en"><a href="index.html">Watch the film</a></nav>
+<h1>भानुभक्तको रामायण</h1>
+<p class="by">भानुभक्त आचार्य</p>
+<p class="note" lang="en">The Ramayana in Bhanubhakta’s own words, typed verse by verse from the printed book (Sajha Prakashan, 2039 BS, fifth printing 2064 BS). The spelling and the numbers of the verses are the book’s. The foreword, the life of the poet and the editor’s notes are not his, and are left out.</p>
+<ul class="books"></ul>
+<div id="poem"></div>
+</main>
+<script src="poem/book-1.js"></script>
+<script src="poem/book-2.js"></script>
+<script>
+const host = document.getElementById('poem'), list = document.querySelector('.books'), make = (tag, cls, text, to) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text) e.textContent = text; to.append(e); return e; };
+const num = n => String(n).replace(/\d/g, d => '०१२३४५६७८९'[d]), END = ['।', '॥', '।', '॥'];
+Object.keys(KAVITA).sort((a, b) => a - b).forEach(b => { const B = KAVITA[b], li = make('a', '', B.name, make('li', '', '', list)); li.href = `#book-${b}`;
+  make('h2', '', B.name, host).id = `book-${b}`;
+  B.verses.forEach((v, i) => { const p = B.parts.findIndex(q => q[0] === i + 1);
+    if(p >= 0){ const w = make('p', 'watch', '', host); w.lang = 'en'; make('a', '', `Watch book ${b}, part ${p + 1}: ${B.parts[p][1]}`, w).href = `index.html${b > 1 ? `?book=${b}` : ''}#part-${p + 1}`; }
+    const q = make('p', 'verse', '', host); q.id = `v-${b}-${i + 1}`; v.forEach((s, j) => make('span', '', `${s}\u00a0${END[j]}${j === 3 ? `${num(i + 1)}॥` : ''}`, q)); }); });
+if(location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+</script>
+</body>
+</html>
