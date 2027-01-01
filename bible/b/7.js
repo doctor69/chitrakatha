@@ -36,7 +36,7 @@ part('Gideon\'s three hundred', 'गिदोनका तीन सय', () => 
     ['angel', 'The LORD is with you, mighty warrior!', 'परमप्रभु तिमीसँग हुनुहुन्छ, हे बलवान् योद्धा!'],
     ['gideon', 'If the LORD is with us, why has all this happened? My family is the weakest, and I am the least in it.', 'परमप्रभु हामीसँग हुनुहुन्छ भने यो सबै किन भयो? मेरो परिवार सबैभन्दा कमजोर छ, र त्यसमा म सबैभन्दा सानो हुँ।'],
     ['The angel touched his gift with a staff, and fire leapt from the rock. Gideon was afraid. "Peace," said the LORD. "You will not die."', 'दूतले उनको भेटीलाई लट्ठीले छोए, र चट्टानबाट आगो निस्क्यो। गिदोन डराए। "शान्ति होस्," परमप्रभुले भन्नुभयो। "तँ मर्नेछैनस्।"']]);
-  scene('6:25-40', 'hills', { light: 'night>dawn', props: 'idol@120,s=1,out=.9 stones@120,s=.8,in=.9,out=2 altar@200,s=.8,fire=1,in=.9,out=2 blanket@60,in=1.9,y=712', cast: 'gideon@-30 man5@-100,out=1 folk@230,in=1,out=2,mad' }, [
+  scene('6:25-40', 'hills', { light: 'night>dawn', props: 'idol@120,s=1,out=.9 stones@120,s=.8,in=.9,out=2 altar@200,s=.8,fire=1,in=.9,out=2 blanket@60,in=1.9,y=712,col=#F6F0E2', cast: 'gideon@-30 man5@-100,out=1 folk@230,in=1,out=2,mad' }, [
     ['That night, with ten servants, he pulled down his father\'s altar to Baal.', 'त्यसै रात दश सेवक लिएर उनले आफ्ना बुबाको बालको वेदी भत्काए।'],
     ['In the morning the town wanted him dead. "If Baal is a god," said his father, "let him fight for himself."', 'बिहान सहरका मानिसले उनलाई मार्न चाहे। "बाल देवता हो भने," उनका बुबाले भने, "उसैले आफ्नो निम्ति लडोस्।"'],
     ['gideon', 'God, if you will save Israel by my hand, let this fleece be wet with dew, and all the ground dry.', 'हे परमेश्वर, तपाईं मेरो हातद्वारा इस्राएललाई बचाउनुहुन्छ भने यो ऊन शीतले भिजोस्, र सारा भूमि सुक्खा रहोस्।'],
