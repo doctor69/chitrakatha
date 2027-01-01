@@ -2,9 +2,9 @@
 window.BIBLE = [
   ['Genesis', 'उत्पत्ति', 'A garden, a flood, a promise, and a boy in a coat of many colours.', 'एउटा बगैँचा, एउटा जलप्रलय, एउटा प्रतिज्ञा, र रङ्गीचङ्गी लबेदा लगाएको केटो।', 17],
   ['Exodus', 'प्रस्थान', 'A baby in a basket, ten plagues, and a road through the sea.', 'टोकरीमा एउटा शिशु, दसवटा विपत्ति, र समुद्रको बीचमा बाटो।', 7],
-  ['Leviticus', 'लेवीहरू', 'Offerings, priests and feasts: how a people lives near a holy God.', 'भेटी, पुजारी र चाडहरू: पवित्र परमेश्वरको नजिक कसरी बाँच्ने।', 0],
-  ['Numbers', 'गन्ती', 'Forty years in the desert, and a donkey that talks.', 'मरुभूमिमा चालीस वर्ष, र बोल्ने गधा।', 0],
-  ['Deuteronomy', 'व्यवस्था', 'Moses says it all once more, and looks at the land from a mountain.', 'मोशाले सबै कुरा फेरि भन्छन्, र पहाडबाट देश हेर्छन्।', 0],
+  ['Leviticus', 'लेवीहरू', 'Offerings, priests and feasts: how a people lives near a holy God.', 'भेटी, पुजारी र चाडहरू: पवित्र परमेश्वरको नजिक कसरी बाँच्ने।', 2],
+  ['Numbers', 'गन्ती', 'Forty years in the desert, and a donkey that talks.', 'मरुभूमिमा चालीस वर्ष, र बोल्ने गधा।', 5],
+  ['Deuteronomy', 'व्यवस्था', 'Moses says it all once more, and looks at the land from a mountain.', 'मोशाले सबै कुरा फेरि भन्छन्, र पहाडबाट देश हेर्छन्।', 3],
   ['Joshua', 'यहोशू', 'A river stops, and the walls of Jericho fall.', 'नदी रोकिन्छ, र यरीहोका पर्खाल ढल्छन्।', 0],
   ['Judges', 'न्यायकर्ताहरू', 'Deborah, Gideon and Samson, in days when everyone did as he liked.', 'दबोरा, गिदोन र शिमशोन, जब सबैले आफूखुशी गर्थे।', 0],
   ['Ruth', 'रूथ', 'A young widow will not leave her mother-in-law.', 'एक जवान विधवाले सासूलाई छोड्न मान्दिनन्।', 0],
