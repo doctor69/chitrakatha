@@ -140,5 +140,6 @@ function draw(t, v){
   const b = stroll(t, 760, 3300, 34, 40); if(seen(b.x, 1080, 100)) man(b.x, 1090, .56, b.dir, { skin: '#B07850', cloth: '#F6F0E0', ph: b.go ? t*5 : 0, shawl: '#E8862E', stick: true });
   wood(1400, 1700); flock(t, 6, 610, 84, 1.3, '#FFFFFF', 3000);
 }
-return { id: 'mahabharata', WORLD, PLACES: BOOKS, draw, title: 'The Mahabharata', sub: 'Eighteen books, one road. Follow it from the river to heaven.' };
+const BRUSH = { poly, oval, line, man, lady, smoke, fire, dome, hut, tent, deer, range }; // the map of the Ramayana is drawn with these too
+return { id: 'mahabharata', WORLD, PLACES: BOOKS, draw, BRUSH, title: 'The Mahabharata', sub: 'Eighteen books, one road. Follow it from the river to heaven.' };
 };

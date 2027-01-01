@@ -1,5 +1,6 @@
 /* The home page and the camera. Home is one painted land with a place for every kind of story; each place opens a world of
-   its own (lands.js), and the Mahabharata opens one more, with a place for every book (epic.js). They all use the same
+   its own (lands.js), and the Mahabharata and the Ramayana each open one more, with a place for every book (epic.js,
+   ramayana-map.js). They all use the same
    camera, labels and cards, and nothing loads a new page.
    A place is { id, x, y: where the camera looks, w, h: how much it takes in, pin: where its label stands }.
    `inside` names the land it opens; `film: true` opens <id>/index.html; with neither, its card reads "Not made yet".
@@ -246,9 +247,12 @@ function labels(x, y, s){ document.querySelectorAll('#pins button').forEach((b, 
 
 /* ---------- the two lands ---------- */
 const HOME = { id: '', WORLD, PLACES: STORIES, draw: world, title: $('title').textContent, sub: $('sub').textContent };
-const EPIC = makeEpic({ sprite, tree, stroll, facing, flock, trail, pennant, bird, tufts: TUFTS, himal }); EPIC.pad = 1500; EPIC.PLACES.forEach(p => { p.film = !!p.src; });
-const LANDS = { ...makeLands({ sprite, tree, stroll, facing, flock, trail, pennant, bird, bunting, land, sea, river, field, city, rowboat, palm, sail, goatHill, wagon, temple, beachHouse, sand, kites, picture, GROVE }), mahabharata: EPIC };
-Object.values(LANDS).forEach(l => { l.up = HOME; }); EPIC.up = LANDS.epics; let area = HOME; const books = () => area === EPIC;
+const KIT = { sprite, tree, stroll, facing, flock, trail, pennant, bird, tufts: TUFTS, himal }, EPIC = makeEpic(KIT), RAMAYANA = makeRamayana({ ...KIT, ...EPIC.BRUSH }), BOOKMAPS = [EPIC, RAMAYANA]; // lands whose places are the books of one story
+BOOKMAPS.forEach(l => { l.pad = 1500; l.PLACES.forEach(p => { p.film = !!p.src; }); });
+EPIC.of = 18; EPIC.about = 'An animated land where each of the eighteen books of the Mahabharata has its place along a road, from the river to heaven, with the Harivamsa on a hill beside it';
+RAMAYANA.of = 7; RAMAYANA.follow = true; RAMAYANA.about = 'An animated land where each of the seven books of the Ramayana has its place along a road, from the palace of Ayodhya through the forests to the island of Lanka, and home again';
+const LANDS = { ...makeLands({ sprite, tree, stroll, facing, flock, trail, pennant, bird, bunting, land, sea, river, field, city, rowboat, palm, sail, goatHill, wagon, temple, beachHouse, sand, kites, picture, GROVE }), mahabharata: EPIC, ramayana: RAMAYANA };
+Object.values(LANDS).forEach(l => { l.up = HOME; }); BOOKMAPS.forEach(l => { l.up = LANDS.epics; }); let area = HOME; const books = () => BOOKMAPS.includes(area);
 
 /* the small pictures on the second map's cards are cut from one painting of the whole land */
 let paintings = {}, painting = null;
@@ -279,8 +283,8 @@ $('up').onclick = () => leave();
 const PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2 13 8l-9 5.8z" fill="currentColor"/></svg>';
 function show(i, push = true){
   const near = here; here = i; if(i < 0 && near >= 0 && W < 760) $('reel').children[near].scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'instant' }); document.body.classList.toggle('near', i >= 0);
-  if(i >= 0){ const p = STORIES[i]; $('card').innerHTML = `${p.n ? `<span class="book">${p.bonus ? `Book ${p.n}, a bonus` : `Book ${p.n} of 18`}</span>` : ''}<h2>${nameTag(p)}</h2><p>${p.about}</p>${made(p) ? `<button type="button" id="watch">${PLAY}${p.inside ? 'Start' : 'Watch'}</button>` : '<p class="note">Not made yet.</p>'}`; if(made(p)) $('watch').onclick = () => p.inside ? enter(i) : watch(i); $('prev').hidden = $('nextp').hidden = STORIES.length < 2; }
-  $('map').setAttribute('aria-label', i >= 0 ? `${STORIES[i].name}, its place on the map` : books() ? 'An animated land where each of the eighteen books of the Mahabharata has its place along a road, from the river to heaven, with the Harivamsa on a hill beside it' : 'An animated land with a river, mountains and the sea, where each kind of story has its place'.slice(0, area === HOME ? 999 : 0) || `An animated world: ${area.title}. ${area.sub}`);
+  if(i >= 0){ const p = STORIES[i]; $('card').innerHTML = `${p.n ? `<span class="book">${p.bonus ? `Book ${p.n}, a bonus` : `Book ${p.n} of ${area.of}`}</span>` : ''}<h2>${nameTag(p)}</h2><p>${p.about}</p>${made(p) ? `<button type="button" id="watch">${PLAY}${p.inside ? 'Start' : 'Watch'}</button>` : '<p class="note">Not made yet.</p>'}`; if(made(p)) $('watch').onclick = () => p.inside ? enter(i) : watch(i); $('prev').hidden = $('nextp').hidden = STORIES.length < 2; }
+  $('map').setAttribute('aria-label', i >= 0 ? `${STORIES[i].name}, its place on the map` : books() ? area.about : 'An animated land with a river, mountains and the sea, where each kind of story has its place'.slice(0, area === HOME ? 999 : 0) || `An animated world: ${area.title}. ${area.sub}`);
   look = i < 0 && W < 760 && STORIES.length ? Math.max(0, near) : -1; fly(() => i < 0 && look >= 0 ? peek(look) : aim(i), 1700); if(push) route(books() ? area.id + '/' + (i >= 0 ? STORIES[i].id : 'map') : i >= 0 ? STORIES[i].id : area.id);
 }
 function route(h){ if(location.hash.slice(1) !== h) try { history.pushState(null, '', h ? '#' + h : location.pathname + location.search); } catch { location.hash = h; } }
@@ -290,7 +294,7 @@ function watch(i, push = true){
   open = { i, t: performance.now(), shown: false };
 }
 function reveal(){ const o = open; if(!o) return; setTimeout(() => { if(open !== o) return; $('theatre').classList.add('on'); $('theatre').firstChild.focus(); setTimeout(() => { if(open === o) o.shown = true; }, 900); }, Math.max(0, 1150 - (performance.now() - o.t))); }
-function close(push = true){ if(!open) return; const i = open.i; open = null; last = 0; Object.assign(cam, aim(i, true)); document.body.classList.remove('film'); $('theatre').classList.remove('on'); setTimeout(() => { if(!open) $('theatre').replaceChildren(); }, 800); show(i, push); setTimeout(() => $('watch')?.focus({ preventScroll: true }), 60); }
+function close(push = true){ if(!open) return; let i = open.i; if(area.follow) try { const b = +new URLSearchParams($('theatre').firstChild.contentWindow.location.search).get('book') || 1; if(STORIES[b - 1]) i = b - 1; } catch {} /* the viewer may have gone on to another book */ open = null; last = 0; Object.assign(cam, aim(i, true)); document.body.classList.remove('film'); $('theatre').classList.remove('on'); setTimeout(() => { if(!open) $('theatre').replaceChildren(); }, 800); show(i, push); setTimeout(() => $('watch')?.focus({ preventScroll: true }), 60); }
 addEventListener('message', e => { const f = $('theatre').firstChild; if(!f || e.source !== f.contentWindow) return; if(e.data?.film === 'ready') reveal(); if(e.data?.film === 'close') close(); });
 
 const choose = i => area === HOME ? enter(i) : show(i); // at home a place opens its world at once
@@ -306,8 +310,11 @@ $('pause').onclick = () => motion(still);
 addEventListener('keydown', e => { if(open || area === HOME) return; if(e.key === 'ArrowRight') here < 0 ? STORIES.length && show(0) : turn(1); else if(e.key === 'ArrowLeft') here < 0 ? STORIES.length && show(STORIES.length - 1) : turn(-1); else if(e.key === 'Escape'){ if(here >= 0) show(-1); else if(area !== HOME) leave(); } });
 addEventListener('pointermove', e => { if(e.pointerType === 'mouse') mouse = { x: e.clientX/W*2 - 1, y: e.clientY/H*2 - 1 }; });
 addEventListener('resize', size);
+/* where the viewer last was in a story that is now a map of books: counted from 0, or -1 */
+const lastBook = id => { try { return JSON.parse(localStorage.getItem('chitrakatha-place:' + id)).last[0] ?? -1; } catch { return -1; } };
 function follow(){ // an address names a land, or a story inside one
-  const [a, b] = location.hash.slice(1).split('/'), h = b || a, film = h.endsWith('-film'), id = h.replace('-film', ''), to = b ? LANDS[a] || HOME : Object.values(LANDS).find(l => l !== EPIC && (l.id === id || l.PLACES.some(p => p.id === id))) || HOME;
+  if(location.hash === '#ramayana-film') try { history.replaceState(null, '', `#ramayana/${Math.max(0, lastBook('ramayana')) + 1}-film`); } catch {} // the address from before the Ramayana had a map
+  const [a, b] = location.hash.slice(1).split('/'), h = b || a, film = h.endsWith('-film'), id = h.replace('-film', ''), to = b ? LANDS[a] || HOME : Object.values(LANDS).find(l => !BOOKMAPS.includes(l) && (l.id === id || l.PLACES.some(p => p.id === id))) || HOME;
   const go = () => { const i = to === HOME ? -1 : STORIES.findIndex(p => p.id === id); if(film && i >= 0 && STORIES[i].film && !STORIES[i].inside){ if(!open) watch(i, false); } else if(open) close(false); else if(i !== here) show(i, false); };
   if(area === to) return go(); if(open) close(false); travel(to, null, () => { Object.assign(cam, aim(-1)); go(); }); }
 addEventListener('popstate', follow); addEventListener('hashchange', follow);
