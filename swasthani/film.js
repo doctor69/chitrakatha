@@ -51,10 +51,10 @@ function beats(q){ // give each card time to be read, and note where each beat b
   q.len = u + .1; q.cards = q.cards.filter(d => !d.wait); q.cards.forEach(d => { d.a /= q.len; d.b /= q.len; }); q.cam = q.cam.map(([k, x, y, w]) => { const i = clamp(Math.floor(k), 0, q.marks.length - 2); return [Math.min(1, lerp(q.marks[i], q.marks[i + 1], k - i)/q.len), x, y, w]; });
 }
 const beatAt = (q, k) => { const u = k*q.len, M = q.marks; let i = M.findIndex(m => m > u); if(i < 0) i = M.length - 1; i = Math.max(1, i); return clamp(i - 1 + (u - M[i - 1])/(M[i] - M[i - 1]), 0, M.length - 1); };
-function load(i){
+function load(i, fresh){
   now = i; const P = PARTS[i]; S = P.scenes; KEYS = []; total = 0; host.textContent = '';
   S.forEach(q => { if(q.beats && !q.marks) beats(q); q.a = total; total += q.len; q.b = total; q.cam.forEach(([k, x, y, w]) => KEYS.push([q.a + k*q.len, x, y, w])); });
-  track.style.height = (total*(innerWidth < 700 ? 90 : 100) + 100) + 'vh'; scrollTo(0, 0); shown = 0; first = true;
+  track.style.height = (total*(innerWidth < 700 ? 90 : 100) + 100) + 'vh'; shown = Player.enter(book, i, fresh)*total; first = true; // where the viewer stopped in this part
   const last = S[S.length - 1], next = PARTS[i + 1], end = last.cards.find(d => d.end); if(!end) last.cards.push({ end: true, title: next ? 'भोलि' : BOOKS[book].more ? 'अर्को अध्याय बन्दै छ' : BOOKS[book + 1] ? `Next, book ${book + 2}` : 'श्री स्वस्थानी व्रतकथा', big: next ? next.title : BOOKS[book].more ? 'श्री स्वस्थानी व्रतकथा' : BOOKS[book + 1] ? BOOKS[book + 1].title : 'कथा समाप्त', book: next || BOOKS[book].more || !BOOKS[book + 1] ? book : book + 1, go: next ? i + 1 : 0, label: next ? `अध्याय ${num(i + 2)}` : BOOKS[book].more ? 'फेरि सुरुदेखि' : BOOKS[book + 1] ? `Play book ${book + 2}` : 'फेरि सुरुदेखि', a: 1 - 1.5/last.len, b: 9 });
   if(!S[0].cards.some(d => d.start)) S[0].cards.unshift({ start: true, title: 'श्री स्वस्थानी व्रतकथा', big: P.title, a: 0, b: S[0].marks ? (S[0].marks[1] - .05)/S[0].len : .25 });
   S.forEach(q => q.cards.forEach(d => { const el = document.createElement('div'); el.className = 'card ' + (d.title ? 'title' : d.count ? 'count' : d.voice ? 'voice' : d.at ? 'speech' : 'tell'); const add = (tag, cls, txt) => { const e = document.createElement(tag); e.className = cls; e.textContent = txt; if(d.lang && cls === 'say') e.lang = d.lang; el.appendChild(e); return e; };
@@ -64,8 +64,8 @@ function load(i){
 const HAVE = {}, script = src => HAVE[src] ||= new Promise((ok, no) => { const e = document.createElement('script'); e.src = src; e.async = false; e.onload = ok; e.onerror = () => no(new Error('Could not load ' + src)); document.head.append(e); });
 async function open(b){ if(!BOOKS[b].parts){ PARTS = []; await Promise.all(BOOKS[b].files.map(script)); /* all at once; they still run in this order */ BOOKS[b].parts = PARTS; } PARTS = BOOKS[b].parts; book = b; buildMenu(); }
 let moving = false;
-async function go(i, b = book){ if(moving) return; moving = true; play(false); veilEl.classList.add('on'); await new Promise(r => setTimeout(r, reduce ? 0 : 420));
-  try { await open(b); load(i); try { history.replaceState(null, '', `${location.pathname}${b ? '?book=' + (b + 1) : ''}#part-${i + 1}`); } catch {} play(true); } catch(e) { console.error(e); } // if the next book cannot load, stay where we are
+async function go(i, b = book){ if(moving) return; moving = true; const fresh = i === now && b === book; /* picking the part that is open starts it again */ play(false); veilEl.classList.add('on'); await new Promise(r => setTimeout(r, reduce ? 0 : 420));
+  try { await open(b); load(i, fresh); try { history.replaceState(null, '', `${location.pathname}${b ? '?book=' + (b + 1) : ''}#part-${i + 1}`); } catch {} play(true); } catch(e) { console.error(e); } // if the next book cannot load, stay where we are
   moving = false; requestAnimationFrame(() => veilEl.classList.remove('on')); }
 const playBtn = () => document.querySelector('#player button');
 function play(on){ const b = playBtn(); if(reduce && on) return; if(b && (b.getAttribute('aria-label') === 'Pause') !== on) b.click(); }
@@ -106,6 +106,8 @@ dlg.addEventListener('click', e => { if(e.target === dlg) dlg.close(); });
 dlg.querySelector('.close').onclick = () => dlg.close();
 addEventListener('keydown', e => { if(dlg.open) e.stopImmediatePropagation(); else if(e.key === ' ' && e.target.tagName === 'BUTTON') e.stopImmediatePropagation(); }, true); // the player must not also react
 
-async function start(first = 1){ const n = +new URLSearchParams(location.search).get('book') || first, m = /^#part-(\d+)$/.exec(location.hash); await open(clamp(n, 1, BOOKS.length) - 1); load(m ? clamp(m[1] - 1, 0, PARTS.length - 1) : 0); if(document.readyState !== 'complete') await new Promise(r => addEventListener('load', r)); setTimeout(() => play(true)); (document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]) : Promise.resolve()).then(() => { shrink(); requestAnimationFrame(frame); }); }
+async function start(first = 1){ let { book: b, part: i, asked } = Player.begin(first); b = clamp(b, 0, BOOKS.length - 1); await open(b);
+  if(i >= PARTS.length){ i = BOOKS[b].more ? PARTS.length - 1 : 0; if(!asked && BOOKS[b + 1]) await open(b + 1); } // this book was seen to the end: on to the next
+  load(i); if(document.readyState !== 'complete') await new Promise(r => addEventListener('load', r)); setTimeout(() => play(true)); (document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]) : Promise.resolve()).then(() => { shrink(); requestAnimationFrame(frame); }); }
 return { start, go, beats: () => S.flatMap(q => (q.marks || [0]).slice(0, -1).map((m, i) => (q.a + (q.marks ? lerp(m, q.marks[i + 1], .6) : 0))/total)) }; // beats: where each card sits, for checking the film
 })();
