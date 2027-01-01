@@ -146,3 +146,35 @@ const whisk = (x, y, t, d = 1) => { c.save(); c.translate(x, y); c.rotate(d*(.5 
 const fanner = t => ({ handN: [22, -120 + Math.sin(t*2.4)*5], grip: (x, y) => whisk(x, y, t, 1) });
 const withUmb = { handN: [18, -104], grip: (x, y) => umbrella(x, y + 30, .95) };
 const ROYAL = { crown: 'king', cloth: '#FFD24A', trim: '#C8503E', scarf: '#F08A3A' };
+/* ---- Book 7: the sages' tales, the twins, the way home ---- */
+Object.assign(NAMES, { kubera: 'Kubera', brahma: 'Brahma', bhrigu: 'Bhrigu', agastya: 'Agastya', vali: 'Bali' });
+/* Rama and Sita on two thrones, side by side */
+const PAIR = (x, y, t, o = {}) => { throne(x - 34, y); throne(x + 34, y); act('rama', x - 34, y - 6, { ...ROYAL, s: .94, sit: 1, dir: 1, aura: .8, ...o.rama }); act('sita', x + 34, y - 6, { s: .9, sit: 1, dir: -1, aura: .4, ...o.sita }); };
+const KINGR = (x, o = {}) => RAMA(x, { ...ROYAL, aura: .6, ...o });
+/* Rama alone on his throne, looking right */
+const ONTHRONE = (x, o = {}) => KINGR(x, { dir: 1, sit: 1, y: 666, draw: (X, Y, t, q) => { throne(X, 672); act('rama', X, Y, q); }, ...o });
+const AGAS = (x, o = {}) => ['agastya', x, { dir: -1, ...o }];
+const VALM = (x, o = {}) => ['chyavana', x, { id: 'valmiki', name: 'Valmiki', ...o }];
+const SATYA = { at: 1200, y: HEAVEN, light: ['heaven', 'heaven'], back: (k, t, X, Y) => heavenFloor(t, X, Y) }, BRAH = (x, o = {}) => ['brahma', x, { dir: -1, sit: 1, aura: 1, ...o }];
+const KAILA = { at: 6200, y: HEAVEN, light: ['winter', 'heaven'], sky: 1, back: (k, t, X, Y) => { kailash(t, X, Y); tigerSkin(X + 26, Y); } };
+const PATAL = { at: 66000, floor: () => .4, back: (k, t, X) => pit(X, t) };
+const VISH = (x, o = {}) => ['parashara', x, { id: 'vishravas', name: 'Vishravas', ...o }];
+const KAIKA = (x, o = {}) => ['hidimbi', x, { id: 'kaikasi', name: 'Kaikasi', s: .92, skin: '#9AA0C8', cloth: '#7A3A6A', trim: '#F0B93A', scarf: '#E88AA0', fangs: false, crown: 'flowers', ...o }];
+const SUMAL = (x, o = {}) => ['asura', x, { id: 'sumali', name: 'Sumali', skin: '#7A8A6A', hair: '#D8D0C4', beard: '#D8D0C4', cloth: '#5A3A6A', scarf: '#B8862E', crown: 'horns', ...o }];
+const KUBE = (x, o = {}) => ['kubera', x, { name: 'Kubera', ...o }];
+/* Ravana when he was young: ten heads, no crown of gold yet */
+const YRAV = (x, o = {}) => RVAT(x, { s: .82, ...o });
+const RVAT = (x, o = {}) => ['ravana', x, { tall: 178, draw: (X, Y, t, q) => heads(X, Y, t, q), ...o }];
+const YKUM = (x, o = {}) => ['kumbha', x, { s: 1.16, tall: 150, name: 'Kumbhakarna', ...o }];
+const YVIB = (x, o = {}) => ['vibhi', x, { s: .84, crown: 'none', ...o }];
+/* Kusha and Lava: two little Ramas */
+const TWIN = (x, id, o = {}) => ['rama', x, { id, name: id === 'kusha' ? 'Kusha' : 'Lava', kid: .34, s: .8, tall: 136, stache: false, quiver: false, crown: 'knot', cloth: id === 'kusha' ? '#F0A85A' : '#E8C86A', trim: '#8A5A34', scarf: id === 'kusha' ? '#E2604A' : '#4E9A84', ...o }];
+const LUTE = (t, i = 0) => ({ handF: [-12, -84], handN: [22, -78 + Math.sin(t*7 + i)*4], grip: (x, y) => { c.save(); c.translate(x - 6, y); c.scale(.8, .8); veena(0, 0); c.restore(); } });
+/* a hermitage in the wood */
+const ASHRAM = (o = {}) => ({ at: PINEWOOD, back: (k, t, X) => { hut(X + 290, 690, 1, '#F1DFB8'); hut(X - 300, 692, .9, '#EAD2A4'); if(o.more) o.more(k, t, X); } });
+const trishul = (x, y, s = 1, a = 0) => { c.save(); c.translate(x, y); c.rotate(a); c.scale(s, s); c.strokeStyle = '#C8902E'; c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); c.moveTo(0, 60); c.lineTo(0, -80); c.stroke(); c.strokeStyle = '#E8EEF6'; c.lineWidth = 5; c.beginPath(); c.moveTo(-18, -112); c.quadraticCurveTo(-18, -82, 0, -80); c.quadraticCurveTo(18, -82, 18, -112); c.moveTo(0, -80); c.lineTo(0, -122); c.stroke(); c.restore(); };
+/* the white mountain in the hands of Ravana, with Shiva and Parvati on it */
+const kailTop = (x, y, s, t) => { c.save(); c.translate(x, y + Math.sin(t*9)*2); c.scale(s, s); glow(0, -90, 240, 'rgba(230,240,255,1)', .7); c.fillStyle = '#B8C4DA'; c.beginPath(); c.moveTo(-190, 0); c.quadraticCurveTo(-110, 50, 0, 34); c.quadraticCurveTo(120, 54, 190, 0); c.lineTo(110, -84); c.lineTo(54, -70); c.lineTo(0, -96); c.lineTo(-70, -66); c.lineTo(-120, -92); c.fill(); c.fillStyle = '#FFFFFF'; c.beginPath(); c.moveTo(-150, -36); c.lineTo(-120, -92); c.lineTo(-70, -66); c.lineTo(0, -96); c.lineTo(54, -70); c.lineTo(110, -84); c.lineTo(150, -36); c.lineTo(90, -52); c.lineTo(40, -34); c.lineTo(-10, -56); c.lineTo(-60, -34); c.fill(); act('shiva', 24, -78, { s: .62, sit: 1, dir: -1, noShadow: true, aura: .6 }); act('uma', -24, -78, { s: .58, sit: 1, dir: 1, noShadow: true }); c.restore(); };
+/* Time, who comes as a hermit; and the lotus with Brahma in it */
+const TIME = (x, o = {}) => ['bhrigu', x, { id: 'kaal', name: 'Time', skin: '#5A5E78', hair: '#E8E4F0', beard: '#E8E4F0', cloth: '#3E3A5E', trim: '#8A86B0', scarf: '#6A66A0', ...o }];
+const shesha = (x, y, s, t, fn) => { c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = '#4E8AB8'; c.beginPath(); c.ellipse(0, 14, 250, 26, 0, 0, TAU); c.fill(); for(let i=0;i<4;i++){ c.fillStyle = ['#F2EAD8', '#E2D6BE', '#F6F0E2', '#D8CAB0'][i]; c.beginPath(); c.ellipse(-6, 8 - i*13, 150 - i*16, 13, 0, 0, TAU); c.fill(); } for(let i=0;i<7;i++){ const a = -1.1 + i*.16, hx = 120 + Math.cos(a)*70, hy = -40 + Math.sin(a)*96 + Math.sin(t*2 + i)*3; c.strokeStyle = '#E8DCC4'; c.lineWidth = 11; c.beginPath(); c.moveTo(118, -20); c.quadraticCurveTo(150, -50, hx, hy); c.stroke(); c.fillStyle = '#F6F0E2'; c.beginPath(); c.ellipse(hx - 5, hy, 15, 10, -.3, 0, TAU); c.fill(); c.fillStyle = '#4A2A30'; c.beginPath(); c.arc(hx - 10, hy - 2, 2, 0, TAU); c.fill(); } if(fn) fn(); c.restore(); };
