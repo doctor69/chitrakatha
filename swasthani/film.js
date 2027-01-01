@@ -6,8 +6,8 @@
    floor(k) = 0..1, a polished stone floor in place of the river (stone = its colours), bank(k, t) = who stands on land (mirrored in the river), water(k, t) = who is in or over the water, over(k, t) = the air, cards. */
 let T = 0;
 /* the books: more are added as they are made; each one's files load when it is opened */
-const COMMON = ['halls.js', 'stage.js', 'book-3/forest.js', 'war.js'].map(f => '../mahabharata/' + f).concat('helpers.js');
-const MADE = 6; // how many of the 31 chapters are made
+const COMMON = ['halls.js', 'stage.js', 'book-3/forest.js', 'war.js'].map(f => '../mahabharata/' + f).concat('helpers.js', 'helpers-2.js');
+const MADE = 7; // how many of the 31 chapters are made
 const BOOKS = [{ title: 'श्री स्वस्थानी व्रतकथा', more: MADE < 31, files: [...COMMON, ...Array.from({ length: MADE }, (_, i) => `chapter-${i + 1}.js`)] }];
 const num = n => String(n).replace(/\d/g, d => '०१२३४५६७८९'[d]); // Nepali digits
 let PARTS = []; // the parts of the book that is open
