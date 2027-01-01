@@ -61,8 +61,8 @@ function load(i){
     if(d.title){ add('p', 'sub', d.title); add('h1', '', d.big); if(d.end){ const b = add('button', 'go', d.label); b.type = 'button'; b.onclick = () => go(d.go, d.book); } } else { if(d.who) add('p', 'who', d.who); if(d.voice) add('p', 'shout', d.voice); add('p', 'say', d.text || d.count); } host.appendChild(el); d.el = el; d.on = false; }));
   shrink(); menuLabel(); document.title = `श्री स्वस्थानी व्रतकथा: ${P.title}`;
 }
-const HAVE = {}, script = src => HAVE[src] ||= new Promise((ok, no) => { const e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = () => no(new Error('Could not load ' + src)); document.head.append(e); });
-async function open(b){ if(!BOOKS[b].parts){ PARTS = []; for(const f of BOOKS[b].files) await script(f); BOOKS[b].parts = PARTS; } PARTS = BOOKS[b].parts; book = b; buildMenu(); }
+const HAVE = {}, script = src => HAVE[src] ||= new Promise((ok, no) => { const e = document.createElement('script'); e.src = src; e.async = false; e.onload = ok; e.onerror = () => no(new Error('Could not load ' + src)); document.head.append(e); });
+async function open(b){ if(!BOOKS[b].parts){ PARTS = []; await Promise.all(BOOKS[b].files.map(script)); /* all at once; they still run in this order */ BOOKS[b].parts = PARTS; } PARTS = BOOKS[b].parts; book = b; buildMenu(); }
 let moving = false;
 async function go(i, b = book){ if(moving) return; moving = true; play(false); veilEl.classList.add('on'); await new Promise(r => setTimeout(r, reduce ? 0 : 420));
   try { await open(b); load(i); try { history.replaceState(null, '', `${location.pathname}${b ? '?book=' + (b + 1) : ''}#part-${i + 1}`); } catch {} play(true); } catch(e) { console.error(e); } // if the next book cannot load, stay where we are

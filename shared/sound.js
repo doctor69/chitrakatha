@@ -9,6 +9,7 @@
      music  how loud the flute and drone are (1 if left out)
      at     single sounds, each at one moment of the scene
      band   the old cinema piano instead of flute and drone: waltz, march, stars, lull, mystery, chase, palace, reel, crypt; organ: a church organ
+     part   for a film's own musicians: which part of the film this is. Sound.player(name, make) brings them, and band names them
      beds   river, wind, rain, storm, air, wheels, birds, crickets, hooves, oar, arrows, fire, sea, battle, guitar, crowd, forge, train: 0..1, or a function of k
      now and then: cow, elephant, snake, cat, thunder: how much of it is in the picture; it calls every so often */
 const Sound = (() => {
@@ -176,9 +177,10 @@ function engine(ctx, dest){
     const to = (p, v, slow) => p.setTargetAtTime(v, now, slow), L = s.beds || {}, end = now + dt;
     to(master.gain, s.on ? .9 : 0, s.on ? .5 : .16); to(duck.gain, s.talk ? .42 : 1, s.talk ? .12 : .5);
     Object.keys(level).forEach(n => to(level[n].gain, L[n] || 0, .7));
-    const B = BAND[s.band], pm = B ? s.music ?? 1 : 0; to(keys.gain, 1.05*pm, .25);
-    const m = B ? 0 : s.music ?? 1; to(drone.gain, .5*m, 1); to(flute.gain, m, .6);
+    const mine = PLAYERS[s.band] ? s.band : '', B = BAND[s.band], pm = B ? s.music ?? 1 : 0; if(hired && hired !== mine) own1(hired).stop(now); hired = mine; to(keys.gain, 1.05*pm, .25);
+    const m = B || mine ? 0 : s.music ?? 1; to(drone.gain, .5*m, 1); to(flute.gain, m, .6);
     if(!s.on) return;
+    if(mine) own1(mine).step(now, dt, s);
     if(L.birds > .02) every('birds', now, end, () => rnd(.7, 3.2)/Math.max(.25, L.birds), at => { const i = Math.random() < .1 ? 2 : [0, 1, 3][Math.floor(Math.random()*3)]; BIRDS[i](at, rnd(.03, .08)*(.5 + L.birds*.5), far(rnd(-.9, .9), rnd(.2, .5))); });
     if(L.crickets > .02) every('crickets', now, end, () => rnd(.55, .75), at => { const to = pan(rnd(-.8, .8), dry), f = rnd(4100, 4500); for(let i=0;i<4;i++) tone(at + i*.045, .035, f, f, .03*L.crickets, to); });
     if(L.river > .02) every('bubbles', now, end, () => rnd(.12, .7), at => tone(at, rnd(.04, .09), rnd(320, 800), rnd(700, 1400), rnd(.008, .028)*L.river, pan(rnd(-.7, .7), dry)));
@@ -202,6 +204,9 @@ function engine(ctx, dest){
       if(mood === 'tense') every('drum', now, end, () => [1.2, .4, 1.6][lines++ % 3], at => skin(at, 62, .3*m, .9));
     }
   }
+  /* a film's own musicians (Sound.player): while a scene names them, they play instead of the flute, the drone and the piano */
+  const crew = {}; let hired = '';
+  const own1 = name => crew[name] ||= PLAYERS[name]({ ctx, gain, filt, out: gain(1, duck), hall: send(1) });
   /* a part's own key and tune; no seed: the phrases written out above, in D */
   function part(seed){ key = seed == null ? 0 : [-3, -2, 0, 2, 3][seed % 5]; own = seed == null ? null : theme(seed); chord.forEach(([o, n]) => { o.frequency.value = hz(n); }); }
   return { step, part, hit: (name, at, ...o) => HITS[name](at, ...o) };
@@ -209,7 +214,8 @@ function engine(ctx, dest){
 
 /* ---------- what the film tells us, and the two buttons ---------- */
 const SCORES = {}, score = (part, scenes, own) => { SCORES[part] = scenes; scenes.own = own; }; // own: use the part's own tune
-let auto = null; const setAuto = fn => { auto = fn; };
+let auto = null; const setAuto = fn => { const old = auto; auto = fn; return old; }; // answers with the one before, so that a film can add to it
+const PLAYERS = {}, player = (name, make) => { PLAYERS[name] = make; };
 const seedOf = s => [...s].reduce((a, ch) => Math.imul(a ^ ch.charCodeAt(0), 16777619) >>> 0, 2166136261);
 const seed = p => SCORES[p] && !SCORES[p].own ? null : seedOf(p);
 const known = () => !!f && !!(SCORES[f.part] || auto);
@@ -256,7 +262,7 @@ function plan(){
   if(!ctx) return; const on = music && running() && !document.hidden, now = ctx.currentTime, e = entry(), beds = {};
   BEDS.forEach(n => { const v = e[n]; if(v) beds[n] = Math.max(0, typeof v === 'function' ? v(f.k) : v); });
   if(planned < now) planned = now + .02; const dt = now + .3 - planned; if(dt <= 0) return;
-  eng.step(planned, dt, { on, talk: !!speech, mood: e.mood, band: e.band, music: typeof e.music === 'function' ? e.music(f.k) : e.music, t: f ? f.t + planned - now : 0, beds }); planned += dt;
+  eng.step(planned, dt, { on, talk: !!speech, mood: e.mood, band: e.band, part: e.part, music: typeof e.music === 'function' ? e.music(f.k) : e.music, t: f ? f.t + planned - now : 0, beds }); planned += dt;
 }
 function hits(){ // a single sound plays when the film itself passes its moment, not when a viewer jumps over it
   if(ctx && music && running() && was && was.part === f.part){ const near = was.scene === f.scene ? f.k - was.k : f.scene === was.scene + 1 ? f.k : -1; if(near > 0 && near < .08) (SCORES[f.part]?.[f.scene]?.at || []).forEach(([k, name, ...o]) => { if(f.k >= k && (was.scene !== f.scene || was.k < k)) eng.hit(name, ctx.currentTime + .02, ...o); }); }
@@ -298,5 +304,5 @@ setInterval(() => { if(voice && f?.still) narrate(); }, 200); // with reduced mo
 if(synth) synth.getVoices(); // some browsers only load their voices once asked
 document.addEventListener('visibilitychange', () => { if(document.hidden){ hush(); ctx?.suspend(); } else if(music) ctx?.resume(); });
 addEventListener('pagehide', () => { voice = false; hush(); ctx?.suspend(); });
-return { score, auto: setAuto, hear, tick, film, engine, SCORES, BEDS, state: () => ({ f, heard, entry: entry() }) };
+return { score, player, auto: setAuto, hear, tick, film, engine, SCORES, BEDS, state: () => ({ f, heard, entry: entry() }) };
 })();
