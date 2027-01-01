@@ -90,7 +90,7 @@ part('The thorn bush king, and a terrible promise', 'काँढाघारी
     ['Jephthah led Israel six years. After him came Ibzan, and Elon, and Abdon, whose forty sons and thirty grandsons rode on seventy donkeys.', 'यिप्ताले छ वर्ष इस्राएलको अगुवाइ गरे। उनीपछि इब्सान, एलोन र अब्दोन आए, जसका चालीस छोरा र तीस नाति सत्तरी गधामा चढ्थे।'], .6]);
 });
 
-part('Samson', 'शिमशोन', () => {
+part('Samson, and the days without a king', 'शिमशोन, र राजा नभएका दिन', () => {
   scene('13:1-25', 'field', { light: 'dawn>gold', props: 'altar@0,s=.8,fire=1,in=1.9', cast: 'woman2@-60 angel@100,out=1.9 angel@0,id=a2,in=2,y=560,z=-20 manoah@-130,in=1,bow' }, [
     ['angel', 'You have had no children, but you will have a son. Never cut his hair, for he belongs to God from the womb. He will begin to save Israel from the Philistines.', 'तिम्रो सन्तान भएको छैन, तर तिम्रो छोरो हुनेछ। उसको कपाल कहिल्यै नकाट्नू, किनकि ऊ गर्भदेखि नै परमेश्वरको हो। उसले इस्राएललाई पलिश्तीहरूबाट बचाउन सुरु गर्नेछ।'],
     ['Her husband Manoah asked for his name. "Why do you ask?" said the angel. "It is wonderful."', 'उनका पति मानोहले उनको नाउँ सोधे। "किन सोध्छौ?" दूतले भने। "त्यो अचम्मको छ।"'],
@@ -120,9 +120,6 @@ part('Samson', 'शिमशोन', () => {
     ['samson', 'Lord GOD, remember me! Strengthen me only this once. Let me die with the Philistines!', 'हे परमप्रभु परमेश्वर, मलाई सम्झनुहोस्! यसपालि मात्र मलाई बल दिनुहोस्। म पलिश्तीहरूसँगै मरूँ!']]);
   scene('16:31', 'ruins', { light: 'dusk>dark', props: 'dust@0,s=2,out=.8 stones@-150,s=1.5 stones@160,s=1.6 smoke@250,s=1.1' }, [
     ['He pushed with all his might, and the house fell. He killed more in his death than in his life.', 'उनले सारा बलले धकेले, र भवन ढल्यो। उनले जिउँदो छँदाभन्दा मर्दा धेरैलाई मारे।'], .6]);
-});
-
-part('No king in Israel', 'इस्राएलमा राजा थिएन', () => {
   scene('17:1-13,18:1-31', 'hills', { light: 'gold>dusk', props: 'house@-240,s=1.1 idol@-140,s=.6,out=2 smoke@300,s=1,in=2', cast: 'micah@-60 woman4@10,out=1 thelevite@70,in=.9 israelite@160,in=1.9 israelite@220,id=i2,in=1.9' }, [
     ['A man named Micah stole silver from his mother, and gave it back, and she had it made into an idol.', 'मीका नाउँ गरेका एक जना मानिसले आफ्नी आमाको चाँदी चोरे, र फिर्ता दिए, र उनले त्यसको मूर्ति बनाउन लगाइन्।'],
     ['He hired a wandering Levite as his own priest. "Now God will be good to me," he said. In those days there was no king in Israel, and everyone did what was right in his own eyes.', 'उनले एक जना फिरन्ते लेवीलाई आफ्नो पुजारी राखे। "अब परमेश्वरले मेरो भलाइ गर्नुहुनेछ," उनले भने। ती दिनमा इस्राएलमा राजा थिएन, र हरेकले आफ्नो दृष्टिमा जे ठिक लाग्थ्यो त्यही गर्थ्यो।'],
