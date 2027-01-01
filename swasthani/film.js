@@ -1,4 +1,4 @@
-/* Adapted from ../ramayana/film.js. One part is one chapter of the Swasthani. It uses the people, places and props of ../mahabharata/.
+/* One part is one chapter of the Swasthani. It uses the people, places and props of ../mahabharata/.
    The film: takes the parts, runs the camera, the light, the cards and the menu of parts.
    A scene: len (in screens of scrolling), light [from, to], cam [[k, x, y, width], ...],
    A scene with beats: true is timed by its cards: k is then the card number plus how far through it we are (2.5 = halfway through the third card),
