@@ -12,6 +12,7 @@ const BOOKS = [ // Bhanubhakta's seven kandas
   { title: 'Childhood', parts: 5 },
   { title: 'The forest', parts: 5 },
   { title: 'The stolen queen', parts: 7 },
+  { title: 'The king of the monkeys', parts: 8 },
 ].map((b, i) => ({ title: b.title, files: [...COMMON, `poem/book-${i + 1}.js`, ...Array.from({ length: b.parts }, (_, j) => `book-${i + 1}/part-${j + 1}.js`)] }));
 let PARTS = []; // the parts of the book that is open
 const PLACES = []; // places that a book adds to the land
