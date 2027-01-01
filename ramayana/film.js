@@ -7,10 +7,11 @@
    floor(k) = 0..1, a polished stone floor in place of the river (stone = its colours), bank(k, t) = who stands on land (mirrored in the river), water(k, t) = who is in or over the water, over(k, t) = the air, cards. */
 let T = 0;
 /* the books: more are added as they are made; each one's files load when it is opened */
-const COMMON = ['halls.js', 'stage.js', 'book-3/forest.js', 'war.js'].map(f => '../mahabharata/' + f).concat('helpers.js');
+const COMMON = ['halls.js', 'stage.js', 'book-3/forest.js', 'war.js'].map(f => '../mahabharata/' + f).concat('helpers.js', 'helpers-3.js');
 const BOOKS = [ // Bhanubhakta's seven kandas
   { title: 'Childhood', parts: 5 },
   { title: 'The forest', parts: 5 },
+  { title: 'The stolen queen', parts: 7 },
 ].map((b, i) => ({ title: b.title, files: [...COMMON, `poem/book-${i + 1}.js`, ...Array.from({ length: b.parts }, (_, j) => `book-${i + 1}/part-${j + 1}.js`)] }));
 let PARTS = []; // the parts of the book that is open
 const PLACES = []; // places that a book adds to the land
