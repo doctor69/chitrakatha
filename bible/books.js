@@ -26,7 +26,7 @@ window.BIBLE = [
   ['Jeremiah', 'यर्मिया', 'The prophet nobody wanted to hear.', 'कसैले सुन्न नचाहेका अगमवक्ता।', 3],
   ['Lamentations', 'विलाप', 'Five songs of weeping over a burned city.', 'जलेको सहरका लागि पाँच शोकगीत।', 1],
   ['Ezekiel', 'इजकिएल', 'Wheels full of eyes, and a valley of dry bones.', 'आँखैआँखाले भरिएका पाङ्ग्राहरू, र सुकेका हाडहरूको बेँसी।', 3],
-  ['Daniel', 'दानिएल', 'A fiery furnace, a hand on the wall, and a night with lions.', 'दन्किरहेको भट्टी, भित्तामा एउटा हात, र सिंहहरूसँग एक रात।', 0],
+  ['Daniel', 'दानिएल', 'A fiery furnace, a hand on the wall, and a night with lions.', 'दन्किरहेको भट्टी, भित्तामा एउटा हात, र सिंहहरूसँग एक रात।', 3],
   ['Hosea', 'होशे', 'A husband who will not stop loving.', 'माया गर्न नछोड्ने पति।', 0],
   ['Joel', 'योएल', 'Locusts like an army, and then the rain.', 'सेनाजस्ता सलह, र त्यसपछि वर्षा।', 0],
   ['Amos', 'आमोस', 'A shepherd tells the rich to let justice roll like a river.', 'एक गोठालोले धनीहरूलाई न्याय नदीझैँ बगोस् भन्छन्।', 0],

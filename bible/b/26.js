@@ -65,7 +65,7 @@ part('Can these bones live?', 'के यी हाडहरू जीवित 
   scene('35:1-15,36:1-38', 'field', { light: 'dusk>dawn', props: 'vine@-240,s=.9,in=.95 wheat@220,in=.95', cast: 'ezekiel@0' }, [
     ['Edom had laughed when Jerusalem fell, and Edom would be empty. But to the hills of Israel he said, "You will put out your branches again."', 'यरूशलेम पतन हुँदा एदोम हाँसेको थियो, र एदोम उजाड हुनेथियो। तर इस्राएलका पहाडहरूलाई उनले भने, "तिमीहरूले फेरि हाँगा हाल्नेछौ।"'],
     ['lord', 'I will sprinkle clean water on you. I will give you a new heart, and put a new spirit in you. I will take away your heart of stone, and give you a heart of flesh.', 'म तिमीहरूमाथि सफा पानी छर्कनेछु। म तिमीहरूलाई नयाँ हृदय दिनेछु, र तिमीहरूभित्र नयाँ आत्मा राख्नेछु। म तिमीहरूको ढुङ्गाको हृदय हटाएर मासुको हृदय दिनेछु।']]);
-  scene('37:1-28', 'deep', { light: 'dark>dawn', props: 'bones@-150,s=1.2,out=4.4 bones@150,id=b2,s=1.2,out=4.4 bones@260,id=b3,s=1,out=4.4', cast: 'ezekiel@0 folk@-190,in=4.6 folkw@-130,in=4.6 man1@130,in=4.6 woman1@185,in=4.6 man5@240,in=4.6 boy@-240,in=4.6' }, [
+  scene('37:1-28', 'rocks', { light: 'dark>dawn', props: 'bones@-150,s=1.2,out=4.4 bones@150,id=b2,s=1.2,out=4.4 bones@260,id=b3,s=1,out=4.4', cast: 'ezekiel@0 folk@-190,in=4.6 folkw@-130,in=4.6 man1@130,in=4.6 woman1@185,in=4.6 man5@240,in=4.6 boy@-240,in=4.6' }, [
     ['The Spirit set him down in a valley full of bones, and they were very dry.', 'आत्माले उनलाई हाडैहाडले भरिएको बेँसीमा राख्नुभयो, र ती साह्रै सुकेका थिए।'],
     ['lord', 'Son of man, can these bones live?', 'मानिसको छोरो, के यी हाडहरू जीवित हुन सक्छन्?'],
     ['ezekiel', 'Lord God, you alone know.', 'परमप्रभु परमेश्वर, तपाईं मात्र जान्नुहुन्छ।'],
