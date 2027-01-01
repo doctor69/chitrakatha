@@ -39,7 +39,7 @@ window.BIBLE = [
   ['Haggai', 'हाग्गै', 'Get up and build the house.', 'उठ र भवन बनाओ।', 1],
   ['Zechariah', 'जकरिया', 'Eight visions in one night, and a king on a donkey.', 'एकै रातमा आठ दर्शन, र गधामाथि एक राजा।', 1],
   ['Malachi', 'मलाकी', 'The last questions, and a messenger who is to come.', 'अन्तिम प्रश्नहरू, र आउनेवाला एक दूत।', 1],
-  ['Matthew', 'मत्ती', 'A star, a sermon on a hill, and an empty tomb.', 'एउटा तारा, डाँडामा एउटा उपदेश, र एउटा रित्तो चिहान।', 0],
+  ['Matthew', 'मत्ती', 'A star, a sermon on a hill, and an empty tomb.', 'एउटा तारा, डाँडामा एउटा उपदेश, र एउटा रित्तो चिहान।', 13],
   ['Mark', 'मर्कूस', 'The quickest telling: storms, bread, and a cross.', 'सबैभन्दा छिटो भनिएको कथा: आँधी, रोटी र क्रूस।', 0],
   ['Luke', 'लुका', 'Shepherds at night, a good Samaritan, and a son who comes home.', 'रातमा गोठालाहरू, एक असल सामरी, र घर फर्कने छोरो।', 0],
   ['John', 'यूहन्ना', 'In the beginning was the Word.', 'आदिमा वचन हुनुहुन्थ्यो।', 0],
