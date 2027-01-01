@@ -219,7 +219,7 @@ const cam = { x: 2100, y: 520, s: .4 }; let flight = null, here = -1, look = -1,
 function size(){ W = innerWidth; H = innerHeight; D = Math.min(devicePixelRatio || 1, W < 700 ? 1.75 : 2, Math.sqrt(3.4e6/(W*H)))*quality; cv.width = Math.round(W*D); cv.height = Math.round(H*D); dirty = true; }
 const wide = () => Math.max(W/(WORLD.x1 + (area.pad || 0)), H/(WORLD.y1 - WORLD.y0));
 function aim(i, close){ // where the camera should be: the whole land, or one place beside its card
-  if(i < 0){ const s = wide(); return { x: 2100, y: WORLD.y1 - H/2/s, s }; }
+  if(i < 0){ const s = wide(); return { x: WORLD.x1/2, y: WORLD.y1 - H/2/s, s }; }
   const p = STORIES[i], card = $('card').getBoundingClientRect(), side = W >= 760, fw = side ? W - 400 : W, fh = side ? H : H - (card.height || 250) - 10, s = Math.max(wide()*1.15, Math.min(fw/p.w, fh/(p.h || 560), 2.2/(p.k || 1)))*(close ? 2.4 : 1);
   const y = p.y + (close ? 60*(p.k || 1) : 0); return { x: p.x - (side && !close ? 195/s : 0), y: close ? y : Math.min(y - (side ? 40/s : 0) + (side ? 0 : (H - fh)/2/s), WORLD.y1 + (side ? 240 : books() ? 760 : 620) - H/2/s), s };
 }
@@ -232,6 +232,7 @@ function step(now){
   else if(!still){ const b = here < 0 && look >= 0 ? peek(look) : aim(here), half = W/2/b.s, room = Math.max(0, WORLD.x1/2 - half), sway = here < 0 && look < 0 ? Math.sin((clock - arrived)*.07)*room : 0; cam.x += (b.x + sway - cam.x)*.03; cam.y += (b.y - cam.y)*.05; cam.s += (b.s - cam.s)*.05; }
   else if(here < 0 && look >= 0){ const b = peek(look), dx = (b.x - cam.x)*.08; if(Math.abs(dx) > .05){ cam.x += dx; dirty = true; } }
 }
+const near0 = () => here >= 0 || !!flight; // beside a place at the edge the camera may look a little past it
 const BG = '#6FB2E6';
 let clock = 24, arrived = 24, last = 0, slow = 0, open = null;
 function frame(now){
@@ -239,7 +240,7 @@ function frame(now){
   const dt = Math.min(raw, 100)/1000; if(!still) clock += dt; step(now); if(still && !dirty) return; dirty = false;
   if(raw < 400){ slow = raw > 30 ? slow + 1 : Math.max(0, slow - .5); if(slow > 45 && quality > .65){ quality *= .82; slow = 0; size(); } }
   mx += (mouse.x - mx)*.05; my += (mouse.y - my)*.05;
-  const s = cam.s, par = flight || W < 760 ? 0 : 14; let x = cam.x + mx*par/s, y = cam.y + my*par*.5/s; const hx = W/2/s; x = hx*2 >= WORLD.x1 ? WORLD.x1/2 : Math.min(Math.max(x, hx), WORLD.x1 - hx);
+  const s = cam.s, par = flight || W < 760 ? 0 : 14; let x = cam.x + mx*par/s, y = cam.y + my*par*.5/s; const hx = W/2/s; const M = near0() ? area.margin || 0 : 0; x = hx*2 >= WORLD.x1 + 2*M ? WORLD.x1/2 : Math.min(Math.max(x, hx - M), WORLD.x1 + M - hx);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = BG; ctx.fillRect(0, 0, cv.width, cv.height); ctx.setTransform(D*s, 0, 0, D*s, D*(W/2 - x*s), D*(H/2 - y*s));
   c = ctx; area.draw(clock, { x0: x - hx, x1: x + hx, y0: y - H/2/s, y1: y + H/2/s }); labels(x, y, s);
 }
@@ -247,11 +248,11 @@ function labels(x, y, s){ document.querySelectorAll('#pins button').forEach((b, 
 
 /* ---------- the two lands ---------- */
 const HOME = { id: '', WORLD, PLACES: STORIES, draw: world, title: $('title').textContent, sub: $('sub').textContent };
-const KIT = { sprite, tree, stroll, facing, flock, trail, pennant, bird, tufts: TUFTS, himal }, EPIC = makeEpic(KIT), RAMAYANA = makeRamayana({ ...KIT, ...EPIC.BRUSH }), BOOKMAPS = [EPIC, RAMAYANA]; // lands whose places are the books of one story
+const KIT = { sprite, tree, stroll, facing, flock, trail, pennant, bird, tufts: TUFTS, himal }, EPIC = makeEpic(KIT), RAMAYANA = makeRamayana({ ...KIT, ...EPIC.BRUSH }), BIBLE = makeBible(KIT), BOOKMAPS = [EPIC, RAMAYANA, BIBLE]; // lands whose places are the books of one story
 BOOKMAPS.forEach(l => { l.pad = 1500; l.PLACES.forEach(p => { p.film = !!p.src; }); });
 EPIC.of = 18; EPIC.about = 'An animated land where each of the eighteen books of the Mahabharata has its place along a road, from the river to heaven, with the Harivamsa on a hill beside it';
 RAMAYANA.of = 7; RAMAYANA.follow = true; RAMAYANA.about = 'An animated land where each of the seven books of the Ramayana has its place along a road, from the palace of Ayodhya through the forests to the island of Lanka, and home again';
-const LANDS = { ...makeLands({ sprite, tree, stroll, facing, flock, trail, pennant, bird, bunting, land, sea, river, field, city, rowboat, palm, sail, goatHill, wagon, temple, beachHouse, sand, kites, picture, GROVE }), mahabharata: EPIC, ramayana: RAMAYANA };
+const LANDS = { ...makeLands({ sprite, tree, stroll, facing, flock, trail, pennant, bird, bunting, land, sea, river, field, city, rowboat, palm, sail, goatHill, wagon, temple, beachHouse, sand, kites, picture, GROVE }), mahabharata: EPIC, ramayana: RAMAYANA, bible: BIBLE };
 Object.values(LANDS).forEach(l => { l.up = HOME; }); BOOKMAPS.forEach(l => { l.up = LANDS.epics; }); let area = HOME; const books = () => BOOKMAPS.includes(area);
 
 /* the small pictures on the second map's cards are cut from one painting of the whole land */
@@ -261,17 +262,21 @@ function stills(){ const tiles = document.querySelectorAll('canvas.soon'); if(!t
   tiles.forEach(q => { const p = STORIES[+q.closest('[data-i]').dataset.i], g = q.getContext('2d'), v = 430*(p.k || 1); g.drawImage(painting, (p.x - v/2)*k, (p.y - v*.56 - WORLD.y0)*k, v*k, v*k, 0, 0, q.width, q.height); }); }
 
 /* ---------- the floating cards ---------- */
+/* the words on the cards; a land can bring its own (the Bible, in two languages) */
+const WORDS = { book: n => `Book ${n}`, of: p => p.bonus ? `Book ${p.n}, a bonus` : `Book ${p.n} of ${area.of}`, later: 'Not made yet', watch: 'Watch' }, words = () => area.words || WORDS;
 const nameTag = p => `<span class="name"${p.lang ? ` lang="${p.lang}"` : ''}>${p.name}</span>${p.en ? `<span class="en">${p.en}</span>` : ''}`;
 const art = p => p.film && !p.inside && !p.n ? `<img src="posters/${p.id}.webp" alt="" width="600" height="900">` : '<canvas class="soon" width="144" height="144" aria-hidden="true"></canvas>';
 const tally = p => { const n = LANDS[p.inside].PLACES.filter(made).length; return n ? `${n} ${n > 1 ? 'stories' : 'story'}` : 'No stories yet'; };
 const made = p => p.film || p.inside;
 function furnish(){ // labels and cards for the land we are in
-  const bk = books(), b = document.body.classList; b.toggle('epic', bk); b.toggle('home', area === HOME); b.toggle('inside', area !== HOME); $('title').textContent = area.title; $('sub').textContent = area.sub; $('up').hidden = area === HOME; $('up').lastChild.textContent = !area.up || area.up === HOME ? 'All stories' : area.up.title; $('reel').setAttribute('aria-label', area.title); $('reel').scrollLeft = 0;
-  $('pins').innerHTML = STORIES.map((p, i) => bk ? `<button type="button" data-i="${i}" class="${p.film ? 'made' : ''}" aria-label="Book ${p.n}, ${p.name}${p.film ? '' : ', not made yet'}"><b>${p.n}</b><span>${p.name}</span></button>` : `<button type="button" data-i="${i}" class="${made(p) ? '' : 'later'}">${p.en || p.name}${made(p) ? '' : '<small>Not made yet</small>'}</button>`).join('');
-  $('reel').innerHTML = STORIES.map((p, i) => `<button type="button" class="tile" data-i="${i}">${art(p)}<span class="words">${p.n ? `<span class="book">Book ${p.n}</span>` : ''}${p.n ? `<span class="name">${p.name}</span>` : nameTag(p)}${area === HOME ? `<span class="en">${tally(p)}</span>` : made(p) ? '' : '<span class="next">Not made yet</span>'}</span></button>`).join('');
-  stills();
+  const bk = books(), b = document.body.classList; b.toggle('epic', bk); b.toggle('many', !!area.many); b.toggle('home', area === HOME); b.toggle('inside', area !== HOME); $('title').textContent = area.title; $('sub').textContent = area.sub; $('up').hidden = area === HOME; $('up').lastChild.textContent = !area.up || area.up === HOME ? 'All stories' : area.up.title; $('reel').setAttribute('aria-label', area.title); $('reel').scrollLeft = 0;
+  $('pins').innerHTML = STORIES.map((p, i) => bk ? `<button type="button" data-i="${i}" class="${p.film ? 'made' : ''}" aria-label="${words().book(p.n)}, ${p.name}${p.film ? '' : ', ' + words().later}"><b>${p.n}</b><span${p.lang ? ` lang="${p.lang}"` : ''}>${p.name}</span></button>` : `<button type="button" data-i="${i}" class="${made(p) ? '' : 'later'}">${p.en || p.name}${made(p) ? '' : '<small>Not made yet</small>'}</button>`).join('');
+  $('reel').innerHTML = STORIES.map((p, i) => `<button type="button" class="tile" data-i="${i}">${art(p)}<span class="words">${p.n ? `<span class="book">${words().book(p.n)}</span>` : ''}${p.n ? `<span class="name"${p.lang ? ` lang="${p.lang}"` : ''}>${p.name}</span>` : nameTag(p)}${area === HOME ? `<span class="en">${tally(p)}</span>` : made(p) ? '' : `<span class="next">${words().later}</span>`}</span></button>`).join('');
+  $('tongue').hidden = !area.turn; if(area.turn){ $('tongue').textContent = area.words.other; $('tongue').lang = area.words.olang; } stills();
 }
-function settle(to){ area = to; WORLD = to.WORLD; STORIES = to.PLACES; here = look = -1; flight = null; arrived = clock; document.body.classList.remove('near'); furnish(); if(W < 760 && STORIES.length) look = 0; }
+$('tongue').onclick = () => { const at = here; area.turn(); furnish(); if(at >= 0) show(at, false); dirty = true; };
+BIBLE.ready = () => { delete paintings.bible; if(area === BIBLE) stills(); dirty = true; };
+function settle(to){ area = to; if(to.speak) to.speak(tongue()); WORLD = to.WORLD; STORIES = to.PLACES; here = look = -1; flight = null; arrived = clock; document.body.classList.remove('near'); furnish(); if(W < 760 && STORIES.length) look = 0; }
 let moving = 0;
 function travel(to, from, then){ // fly into the clouds, change the land, fly out over the new one
   if(area === to) return then(); const id = ++moving; document.body.classList.add('travel'); if(from) fly(from, 1100);
@@ -283,7 +288,7 @@ $('up').onclick = () => leave();
 const PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2 13 8l-9 5.8z" fill="currentColor"/></svg>';
 function show(i, push = true){
   const near = here; here = i; if(i < 0 && near >= 0 && W < 760) $('reel').children[near].scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'instant' }); document.body.classList.toggle('near', i >= 0);
-  if(i >= 0){ const p = STORIES[i]; $('card').innerHTML = `${p.n ? `<span class="book">${p.bonus ? `Book ${p.n}, a bonus` : `Book ${p.n} of ${area.of}`}</span>` : ''}<h2>${nameTag(p)}</h2><p>${p.about}</p>${made(p) ? `<button type="button" id="watch">${PLAY}${p.inside ? 'Start' : 'Watch'}</button>` : '<p class="note">Not made yet.</p>'}`; if(made(p)) $('watch').onclick = () => p.inside ? enter(i) : watch(i); $('prev').hidden = $('nextp').hidden = STORIES.length < 2; }
+  if(i >= 0){ const p = STORIES[i]; $('card').innerHTML = `${p.n ? `<span class="book">${words().of(p, p.n)}</span>` : ''}<h2>${nameTag(p)}</h2><p>${p.about}</p>${made(p) ? `<button type="button" id="watch">${PLAY}${p.inside ? 'Start' : words().watch}</button>` : `<p class="note">${words().later}</p>`}`; if(made(p)) $('watch').onclick = () => p.inside ? enter(i) : watch(i); $('prev').hidden = $('nextp').hidden = STORIES.length < 2; }
   $('map').setAttribute('aria-label', i >= 0 ? `${STORIES[i].name}, its place on the map` : books() ? area.about : 'An animated land with a river, mountains and the sea, where each kind of story has its place'.slice(0, area === HOME ? 999 : 0) || `An animated world: ${area.title}. ${area.sub}`);
   look = i < 0 && W < 760 && STORIES.length ? Math.max(0, near) : -1; fly(() => i < 0 && look >= 0 ? peek(look) : aim(i), 1700); if(push) route(books() ? area.id + '/' + (i >= 0 ? STORIES[i].id : 'map') : i >= 0 ? STORIES[i].id : area.id);
 }
@@ -294,7 +299,8 @@ function watch(i, push = true){
   open = { i, t: performance.now(), shown: false };
 }
 function reveal(){ const o = open; if(!o) return; setTimeout(() => { if(open !== o) return; $('theatre').classList.add('on'); $('theatre').firstChild.focus(); setTimeout(() => { if(open === o) o.shown = true; }, 900); }, Math.max(0, 1150 - (performance.now() - o.t))); }
-function close(push = true){ if(!open) return; let i = open.i; if(area.follow) try { const at = $('theatre').firstChild.contentWindow.location, b = +new URLSearchParams(at.search).get('book') || 1; if(!at.pathname.endsWith('kavita.html') && STORIES[b - 1]) i = b - 1; } catch {} /* the viewer may have gone on to another book */ open = null; last = 0; Object.assign(cam, aim(i, true)); document.body.classList.remove('film'); $('theatre').classList.remove('on'); setTimeout(() => { if(!open) $('theatre').replaceChildren(); }, 800); show(i, push); setTimeout(() => $('watch')?.focus({ preventScroll: true }), 60); }
+const tongue = () => { try { return localStorage.getItem('bible-lang') || 'en'; } catch { return 'en'; } };
+function close(push = true){ if(!open) return; let i = open.i; if(area.speak && area.lang !== tongue()){ area.speak(tongue()); furnish(); } if(area.follow) try { const at = $('theatre').firstChild.contentWindow.location, b = +new URLSearchParams(at.search).get('book') || 1; if(!at.pathname.endsWith('kavita.html') && STORIES[b - 1]) i = b - 1; } catch {} /* the viewer may have gone on to another book */ open = null; last = 0; Object.assign(cam, aim(i, true)); document.body.classList.remove('film'); $('theatre').classList.remove('on'); setTimeout(() => { if(!open) $('theatre').replaceChildren(); }, 800); show(i, push); setTimeout(() => $('watch')?.focus({ preventScroll: true }), 60); }
 addEventListener('message', e => { const f = $('theatre').firstChild; if(!f || e.source !== f.contentWindow) return; if(e.data?.film === 'ready') reveal(); if(e.data?.film === 'close') close(); });
 
 const choose = i => area === HOME ? enter(i) : show(i); // at home a place opens its world at once

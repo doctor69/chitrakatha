@@ -64,7 +64,7 @@ const EPICS = { id: 'epics', title: 'Epics', sub: 'Follow the road through the g
   { id: 'gita', x: 2080, y: 930, w: 1180, pin: 734, name: 'श्रीमद्भगवद्गीता', lang: 'sa', en: 'The Bhagavad Gita', about: 'Between two armies, Arjuna puts down his bow and asks Krishna why.', film: true },
   { id: 'swasthani', x: 1740, y: 1210, w: 940, pin: 1000, k: .9, name: 'श्री स्वस्थानी व्रतकथा', lang: 'ne', en: 'The Swasthani', about: 'The winter story of the goddess Swasthani, in the words of an old Nepali book. Told in 31 parts, one for each day of the reading.', film: true },
   { id: 'ramayana', x: 3700, y: 990, w: 1000, pin: 700, k: 1.2, name: 'The Ramayana', about: 'A prince, a stolen queen, and a bridge across the sea. Told in 7 books, with the verses of the Nepali poet Bhanubhakta beside each scene.', film: true, inside: 'ramayana' },
-  { id: 'bible', x: 620, y: 790, w: 1150, pin: 370, k: 1.4, name: 'The Bible', about: 'An ark, a flood, and a promise in the sky.' },
+  { id: 'bible', x: 620, y: 790, w: 1150, pin: 370, k: 1.4, name: 'The Bible', about: 'From the first light to the city of gold, the Old Testament and the New. Told in 66 books, in English and Nepali.', film: true, inside: 'bible' },
 ], draw(t){
   land(t); flock(t, 9, 330, 62, 1, '#5A6A8A', 1900); sea(t); ararat(t); river(t); field(t); city(t); lanka(t);
   GROVE.filter(g => g[1] < 1150 && g[0] > 1250).forEach(g => tree(...g, t)); [[150, 1000, .42], [1010, 1120, .5]].forEach(([x, y, s]) => palm(x, y, s, t + x)); rowboat(t); sand(t); palm(3420, 1300, .8, t); palm(4060, 1340, 1.05, t + 2);

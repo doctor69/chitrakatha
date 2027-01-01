@@ -71,6 +71,7 @@ nav .step{width:48px;padding:0;justify-content:center}
 #theatre.on{opacity:1;pointer-events:auto}
 #theatre iframe{width:100%;height:100%;border:0;display:block;background:#F8EEDD}
 /* the second map: numbered books along one road */
+#tongue{position:fixed;z-index:3;right:clamp(12px,2.4vw,30px);top:calc(clamp(12px,3vh,28px) + 54px)}#tongue[hidden]{display:none}#tongue[lang=ne],#pins [lang]{font-family:'Tiro Devanagari Sanskrit',serif}.film #tongue{opacity:0;pointer-events:none}
 #up{position:fixed;z-index:3;left:clamp(12px,2.4vw,30px);top:clamp(12px,3vh,28px)}#up[hidden]{display:none}
 .film #up{opacity:0;pointer-events:none}
 .inside header{top:calc(clamp(12px,3vh,28px) + 66px);left:clamp(18px,2.6vw,36px)}@media (min-width:760px){.inside:not(.epic) header{max-width:none}.inside:not(.epic) header p{max-width:none;width:fit-content;margin:.6em 0 0 -6px;padding:.4em .9em;border-radius:99px;background:var(--card)}}.inside h1{font-size:clamp(2.2rem,4.6vw,3.8rem)}
@@ -86,6 +87,7 @@ body:not(.epic) #pins button{min-height:44px;padding:.35em 1.1em .4em;font-size:
 .home #pins button{font:italic 500 1.55rem/1.2 'Newsreader',Georgia,serif}
 #pins .later{color:var(--soft)}#pins small{display:block;color:var(--rhodo);font-size:.85rem;line-height:1.1}
 @media (max-width:1180px){.epic #pins span{display:none}.epic #pins button{padding:3px}}
+@media (max-width:1799px){.many #pins span{display:none}.many #pins button{padding:2px}.many #pins button:hover,.many #pins button:focus-visible{padding:2px 12px 2px 2px}.many #pins button:hover span,.many #pins button:focus-visible span{display:inline}}.many #pins button{font-size:.84rem}
 #veil{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(circle at 50% 45%,#fff,#EAF4FB)}
 .travel #veil{opacity:1;transition:opacity .45s .45s}
 @media (max-width:759px){
@@ -110,6 +112,7 @@ body:not(.epic) #pins button{min-height:44px;padding:.35em 1.1em .4em;font-size:
   <p id="sub">Old stories, told as moving pictures. Pick a place to begin.</p>
 </header>
 <button type="button" id="pause" class="pill"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor"/></svg><span></span></button>
+<button type="button" id="tongue" class="pill" hidden></button>
 <button type="button" id="up" class="pill" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2.5 4.5 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>All stories</button>
 <div id="pins"></div>
 <main id="reel" aria-label="Stories"></main>
@@ -126,7 +129,9 @@ body:not(.epic) #pins button{min-height:44px;padding:.35em 1.1em .4em;font-size:
 <script src="shared/kit.js"></script>
 <script src="epic.js?v=2"></script>
 <script src="ramayana-map.js?v=2"></script>
-<script src="lands.js?v=2"></script>
-<script src="world.js?v=2"></script>
+<script src="bible/books.js?v=1"></script>
+<script src="bible-map.js?v=1"></script>
+<script src="lands.js?v=3"></script>
+<script src="world.js?v=3"></script>
 </body>
 </html>
