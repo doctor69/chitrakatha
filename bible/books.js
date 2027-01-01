@@ -17,7 +17,7 @@ window.BIBLE = [
   ['Ezra', 'एज्रा', 'The long way home, and a temple built again.', 'घर फर्कने लामो बाटो, र फेरि बनेको मन्दिर।', 1],
   ['Nehemiah', 'नहेम्याह', 'A wall in fifty-two days, with a sword in one hand.', 'बाउन्न दिनमा पर्खाल, एउटा हातमा तरवार लिएर।', 1],
   ['Esther', 'एस्तर', 'A queen with a secret saves her people.', 'गोप्य कुरा लुकाएकी रानीले आफ्नो जातिलाई बचाउँछिन्।', 2],
-  ['Job', 'अय्यूब', 'A good man loses everything, and asks God why.', 'एक असल मानिसले सबै गुमाउँछन्, र परमेश्वरलाई किन भनी सोध्छन्।', 0],
+  ['Job', 'अय्यूब', 'A good man loses everything, and asks God why.', 'एक असल मानिसले सबै गुमाउँछन्, र परमेश्वरलाई किन भनी सोध्छन्।', 2],
   ['Psalms', 'भजनसंग्रह', 'A hundred and fifty songs, for the best days and the worst.', 'सबैभन्दा राम्रा र सबैभन्दा नराम्रा दिनका लागि एक सय पचास भजन।', 0],
   ['Proverbs', 'हितोपदेश', 'Wisdom calls out in the street.', 'बुद्धिले सडकमा बोलाउँछिन्।', 0],
   ['Ecclesiastes', 'उपदेशक', 'A king who had everything asks what it was all for.', 'सबै कुरा भएका राजाले सोध्छन्, यो सब केका लागि थियो।', 0],
