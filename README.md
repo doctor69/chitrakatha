@@ -64,6 +64,7 @@ It is retold in our own words from K. M. Ganguli's English translation (1883–1
 
 - Films play by themselves. You can also scroll, or drag the bar to any moment.
 - Space or the Pause button stops everything, down to the birds and the water.
+- A story opens where you stopped last time, in the same browser. **Start over**, beside the bar, goes back to the beginning.
 - Escape goes back to the map. Inside a world, the arrow keys move between stories.
 - If your device is set to reduce motion, everything starts paused.
 
