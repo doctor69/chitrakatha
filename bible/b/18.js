@@ -247,8 +247,10 @@ part('Out of the whirlwind', 'आँधीबाट', () => {
     ['lord', 'Who shut in the sea with doors, when it burst out of the womb? I wrapped it in cloud, and said, "This far, and no farther. Here your proud waves stop."', 'गर्भबाट फुटेर निस्कँदा समुद्रलाई कसले ढोका लगाएर थुन्यो? मैले त्यसलाई बादलले बेरेँ, र भनेँ, "यहाँसम्म, यसभन्दा पर होइन। तेरा घमण्डी छाल यहीँ रोकिन्छन्।"'],
     ['lord', 'Have you ever told the morning to come, and shown the dawn its place?', 'के तैँले कहिल्यै बिहानलाई आउने आज्ञा दिएको छस्, र उज्यालोलाई त्यसको ठाउँ देखाएको छस्?']]);
 
-  scene('38:16-38', 'under', { light: 'night>night', props: 'fish@200,n=4,out=.95 snow@0,in=.95,out=1.95', cast: 'joba@0,kneel', rain: k => seg(k, 1.9, 2.3) - seg(k, 2.7, 3), back: (k, t) => { starry(t, 160, seg(k, 2.6, 3.4)); } }, [
-    ['lord', 'Have you walked at the bottom of the sea? Have the gates of death been shown to you?', 'के तँ समुद्रको पिँधमा हिँडेको छस्? के मृत्युका ढोकाहरू तँलाई देखाइएका छन्?'],
+  scene('38:16-21', 'under', { light: 'night>night', props: 'fish@200,n=4', cast: 'joba@0,kneel' }, [
+    ['lord', 'Have you walked at the bottom of the sea? Have the gates of death been shown to you?', 'के तँ समुद्रको पिँधमा हिँडेको छस्? के मृत्युका ढोकाहरू तँलाई देखाइएका छन्?']]);
+
+  scene('38:22-38', 'mountain', { light: 'storm>night', props: 'snow@0,out=.95 lightning@230,in=1.95', cast: 'joba@0,kneel', rain: k => seg(k, .9, 1.3) - seg(k, 1.7, 2), back: (k, t) => { starry(t, 160, seg(k, 1.7, 2.4)); } }, [
     ['lord', 'Have you seen the storehouses of the snow, and the hail?', 'के तैँले हिउँका भण्डार र असिनाका भण्डार देखेको छस्?'],
     ['lord', 'Who cuts a channel for the rain, to water a land where no one lives, and make the grass grow there?', 'कोही नबस्ने भूमिलाई भिजाउन र त्यहाँ घाँस उमार्न, वर्षाका निम्ति कसले नहर काट्छ?'],
     ['lord', 'Can you tie the cords of the Pleiades, or loosen Orion\'s belt? Can you call to the lightning, and it says to you, "Here we are"?', 'के तैँले किरकिटीलाई बाँध्न, वा मृगशिराको पेटी फुकाल्न सक्छस्? के तैँले बिजुलीलाई बोलाउन सक्छस्, र त्यसले तँलाई "हामी यहाँ छौँ" भन्छ?']]);
