@@ -235,7 +235,7 @@ function step(now){
 }
 /* ---------- moving the map by hand ----------
    One finger, the mouse button, or two fingers on a trackpad move the land; a pinch, or ctrl and the wheel, bring it closer
-   or further. While `roam` is set the camera belongs to the viewer and stays where it was left, until they pick a place, a
+   or further, and nothing else changes the scale. While `roam` is set the camera belongs to the viewer and stays where it was left, until they pick a place, a
    tile or "Whole map" (all of which call fly).
    roam: g, the spot of the land that is held; p, where on the screen it is held; s, the scale the camera is going to;
    v, how fast the hand let go (pixels per ms); w, wheel movement still to come; over, how far outside the land we started */
@@ -251,8 +251,6 @@ function take(x, y){ // the map is now in the viewer's hands, exactly as it stan
   if(roam) return; if(here >= 0) show(-1); turned = false; flight = null; cam.x = drawn.x; cam.y = drawn.y;
   const e = edges(cam.s); roam = { s: cam.s, s0: cam.s, v: { x: 0, y: 0 }, w: { x: 0, y: 0 }, over: { x: cam.x - within(cam.x, e.x0, e.x1), y: cam.y - within(cam.y, e.y0, e.y1) }, t: 0 }; grip(x, y); dirty = true; }
 function letGo(){ roam = null; document.body.classList.remove('roam'); }
-function room(dx, dy){ // when the land barely reaches past the screen in the direction asked for, come closer, so there is somewhere to go
-  const side = Math.abs(dx) > Math.abs(dy), view = side ? W : H, land = side ? WORLD.x1 : WORLD.y1 - WORLD.y0; if(land*roam.s < view*1.35) roam.s = Math.min(closest(), Math.max(roam.s, view*1.6/land)); }
 function roaming(now){
   const r = roam, dt = r.t ? Math.min(now - r.t, 60) : 16, was = [cam.x, cam.y, cam.s]; r.t = now; r.s = within(r.s, wide(), closest());
   cam.s = reduce || Math.abs(r.s/cam.s - 1) < .002 ? r.s : cam.s*Math.pow(r.s/cam.s, 1 - Math.exp(-dt/110));
@@ -273,7 +271,7 @@ addEventListener('pointerdown', e => {
 addEventListener('pointermove', e => {
   const h = hands.get(e.pointerId); if(!h) return; if(e.pointerType === 'mouse' && !e.buttons) return lift(e); // the button came up outside the window
   const dx = e.clientX - h.x0, dy = e.clientY - h.y0, px = e.clientX - h.x, py = e.clientY - h.y, ms = Math.max(1, e.timeStamp - h.t);
-  if(!moved){ if(Math.hypot(dx, dy) < (e.pointerType === 'mouse' ? 4 : 8)) return; moved = true; h.x = e.clientX; h.y = e.clientY; h.t = e.timeStamp; take(h.x, h.y); regrip(); room(dx, dy); document.body.classList.add('drag'); if(e.pointerType === 'mouse') try { cv.setPointerCapture(e.pointerId); } catch {} return; }
+  if(!moved){ if(Math.hypot(dx, dy) < (e.pointerType === 'mouse' ? 4 : 8)) return; moved = true; h.x = e.clientX; h.y = e.clientY; h.t = e.timeStamp; take(h.x, h.y); regrip(); document.body.classList.add('drag'); if(e.pointerType === 'mouse') try { cv.setPointerCapture(e.pointerId); } catch {} return; }
   h.x = e.clientX; h.y = e.clientY; h.t = e.timeStamp; if(!roam) return; // a place was picked meanwhile
   const m = middle(); roam.p = { x: m.x, y: m.y }; if(pinch && m.d) roam.s = cam.s = within(pinch.s*m.d/pinch.d, wide(), closest());
   const k = Math.min(1, ms/40); roam.v.x = lerp(roam.v.x, px/ms, k); roam.v.y = lerp(roam.v.y, py/ms, k); dirty = true; });
@@ -284,7 +282,7 @@ for(const q of [cv, $('pins')]) q.addEventListener('touchmove', e => { if(e.canc
 addEventListener('wheel', e => {
   if(!onMap(e)) return; e.preventDefault(); if(hands.size) return; const unit = e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? H*.8 : 1; let dx = e.deltaX*unit, dy = e.deltaY*unit; if(e.shiftKey && !dx){ dx = dy; dy = 0; }
   take(e.clientX, e.clientY); grip(e.clientX, e.clientY); roam.v = { x: 0, y: 0 };
-  if(e.ctrlKey || e.metaKey) roam.s = within(roam.s*Math.exp(-within(dy, -60, 60)*.01), wide(), closest()); else { room(dx, dy); roam.w.x += dx; roam.w.y += dy; } dirty = true; }, { passive: false });
+  if(e.ctrlKey || e.metaKey) roam.s = within(roam.s*Math.exp(-within(dy, -60, 60)*.01), wide(), closest()); else { roam.w.x += dx; roam.w.y += dy; } dirty = true; }, { passive: false });
 let spread = 1; // a trackpad pinch in Safari comes as its own kind of event
 addEventListener('gesturestart', e => { if(!onMap(e)) return; e.preventDefault(); if(hands.size) return; take(e.clientX, e.clientY); grip(e.clientX, e.clientY); spread = roam.s; }, { passive: false });
 addEventListener('gesturechange', e => { if(!onMap(e)) return; e.preventDefault(); if(hands.size || !roam) return; roam.s = within(spread*e.scale, wide(), closest()); dirty = true; }, { passive: false });
