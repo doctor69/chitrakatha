@@ -224,14 +224,71 @@ function aim(i, close){ // where the camera should be: the whole land, or one pl
   const y = p.y + (close ? 60*(p.k || 1) : 0); return { x: p.x - (side && !close ? 195/s : 0), y: close ? y : Math.min(y - (side ? 40/s : 0) + (side ? 0 : (H - fh)/2/s), WORLD.y1 + (side ? 240 : books() ? 760 : 620) - H/2/s), s };
 }
 function peek(i){ const a = aim(-1), half = W/2/a.s, p = STORIES[i]; return { x: Math.min(Math.max(p.x, half), WORLD.x1 - half), y: a.y, s: a.s }; }
-function fly(to, ms){ if(reduce) ms = 1; flight = { from: { ...cam }, to, t0: performance.now(), ms }; dirty = true; }
+function fly(to, ms){ if(roam) letGo(); if(reduce) ms = 1; flight = { from: { ...cam }, to, t0: performance.now(), ms }; dirty = true; }
 function step(now){
-  if(flight){ const q = clamp((now - flight.t0)/flight.ms), e = q < .5 ? 4*q*q*q : 1 - Math.pow(-2*q + 2, 3)/2, a = flight.from, b = flight.to(), far = Math.abs(b.x - a.x);
+  if(roam) roaming(now);
+  else if(flight){ const q = clamp((now - flight.t0)/flight.ms), e = q < .5 ? 4*q*q*q : 1 - Math.pow(-2*q + 2, 3)/2, a = flight.from, b = flight.to(), far = Math.abs(b.x - a.x);
     const lift = Math.sin(q*Math.PI)*Math.min(.45, far/4200)*(flight.flat ? 0 : 1); // pull back a little on long flights
     cam.s = Math.exp(lerp(Math.log(a.s), Math.log(b.s), e) - lift); cam.s = Math.max(cam.s, wide()); cam.x = lerp(a.x, b.x, e); cam.y = lerp(a.y, b.y, e); if(q >= 1) flight = null; dirty = true; }
   else if(!still){ const b = here < 0 && look >= 0 ? peek(look) : aim(here), half = W/2/b.s, room = Math.max(0, WORLD.x1/2 - half), sway = here < 0 && look < 0 ? Math.sin((clock - arrived)*.07)*room : 0; cam.x += (b.x + sway - cam.x)*.03; cam.y += (b.y - cam.y)*.05; cam.s += (b.s - cam.s)*.05; }
   else if(here < 0 && look >= 0){ const b = peek(look), dx = (b.x - cam.x)*.08; if(Math.abs(dx) > .05){ cam.x += dx; dirty = true; } }
 }
+/* ---------- moving the map by hand ----------
+   One finger, the mouse button, or two fingers on a trackpad move the land; a pinch, or ctrl and the wheel, bring it closer
+   or further. While `roam` is set the camera belongs to the viewer and stays where it was left, until they pick a place, a
+   tile or "Whole map" (all of which call fly).
+   roam: g, the spot of the land that is held; p, where on the screen it is held; s, the scale the camera is going to;
+   v, how fast the hand let go (pixels per ms); w, wheel movement still to come; over, how far outside the land we started */
+let roam = null, moved = false, caught = false, drawn = { x: 0, y: 0 }; const hands = new Map();
+const within = (v, a, b) => Math.min(Math.max(v, a), b);
+function edges(s){ // how far the camera may go, so that the screen never leaves the painted land; the last strip can come up from behind the row of tiles
+  const hx = W/2/s, hy = H/2/s, reel = $('reel').offsetHeight || 0, foot = Math.min(area.foot || 400, reel/s), X = WORLD.x1/2, top = WORLD.y0 + hy, low = WORLD.y1 + foot - hy;
+  return { x0: Math.min(hx, X), x1: Math.max(WORLD.x1 - hx, X), y0: Math.min(top, low), y1: low }; }
+const held = (x, y) => ({ x: cam.x + (x - W/2)/cam.s, y: cam.y + (y - H/2)/cam.s });
+function grip(x, y){ roam.p = { x, y }; roam.g = held(x, y); }
+const closest = () => Math.max(1.6, wide()*2.5, roam ? roam.s0 : 0); // a place may be looked at from nearer still
+function take(x, y){ // the map is now in the viewer's hands, exactly as it stands on the screen
+  if(roam) return; if(here >= 0) show(-1); turned = false; flight = null; cam.x = drawn.x; cam.y = drawn.y;
+  const e = edges(cam.s); roam = { s: cam.s, s0: cam.s, v: { x: 0, y: 0 }, w: { x: 0, y: 0 }, over: { x: cam.x - within(cam.x, e.x0, e.x1), y: cam.y - within(cam.y, e.y0, e.y1) }, t: 0 }; grip(x, y); dirty = true; }
+function letGo(){ roam = null; document.body.classList.remove('roam'); }
+function room(dx, dy){ // when the land barely reaches past the screen in the direction asked for, come closer, so there is somewhere to go
+  const side = Math.abs(dx) > Math.abs(dy), view = side ? W : H, land = side ? WORLD.x1 : WORLD.y1 - WORLD.y0; if(land*roam.s < view*1.35) roam.s = Math.min(closest(), Math.max(roam.s, view*1.6/land)); }
+function roaming(now){
+  const r = roam, dt = r.t ? Math.min(now - r.t, 60) : 16, was = [cam.x, cam.y, cam.s]; r.t = now; r.s = within(r.s, wide(), closest());
+  cam.s = reduce || Math.abs(r.s/cam.s - 1) < .002 ? r.s : cam.s*Math.pow(r.s/cam.s, 1 - Math.exp(-dt/110));
+  if(!hands.size || !moved){ const k = reduce ? 1 : 1 - Math.exp(-dt/45); for(const a of ['x', 'y']){ const d = r.w[a]*k; r.w[a] = Math.abs(r.w[a]) < .3 ? 0 : r.w[a] - d; r.p[a] += r.v[a]*dt - d; r.v[a] *= Math.exp(-dt/330); if(Math.abs(r.v[a]) < .01) r.v[a] = 0; } }
+  cam.x = r.g.x - (r.p.x - W/2)/cam.s; cam.y = r.g.y - (r.p.y - H/2)/cam.s;
+  const e = edges(cam.s), fade = hands.size ? 1 : reduce ? 0 : Math.exp(-dt/90);
+  for(const a of ['x', 'y']){ const o = r.over[a]*fade, q = within(cam[a], e[a + '0'] + Math.min(0, o), e[a + '1'] + Math.max(0, o)), out = q - within(q, e[a + '0'], e[a + '1']); if(q !== cam[a]) r.v[a] = r.w[a] = 0; cam[a] = q; r.over[a] = Math.abs(out) < .5 ? 0 : out; }
+  grip(r.p.x, r.p.y); document.body.classList.toggle('roam', r.s > wide()*1.12); if(cam.x !== was[0] || cam.y !== was[1] || cam.s !== was[2]) dirty = true;
+}
+const onMap = e => !open && !document.body.classList.contains('travel') && (e.target === cv || !!e.target.closest?.('#pins'));
+const middle = () => { const q = [...hands.values()], n = q.length; return { x: q.reduce((a, h) => a + h.x, 0)/n, y: q.reduce((a, h) => a + h.y, 0)/n, d: n > 1 ? Math.hypot(q[0].x - q[1].x, q[0].y - q[1].y) : 0 }; };
+let pinch = null; // the scale and the distance between the fingers when the second one came down
+function regrip(){ if(!roam || !hands.size) return; const m = middle(); roam.v = { x: 0, y: 0 }; roam.w = { x: 0, y: 0 }; grip(m.x, m.y); pinch = m.d ? { s: cam.s, d: Math.max(24, m.d) } : null; if(pinch) roam.s = cam.s; }
+addEventListener('pointerdown', e => {
+  if(!onMap(e) || e.button > 0 || hands.size > 1) return; if(!hands.size){ moved = false; caught = !!roam && Math.hypot(roam.v.x, roam.v.y) > .15; if(roam) roam.v = { x: 0, y: 0 }; }
+  hands.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: e.timeStamp });
+  if(hands.size > 1){ const m = middle(); take(m.x, m.y); moved = true; } if(moved) regrip(); });
+addEventListener('pointermove', e => {
+  const h = hands.get(e.pointerId); if(!h) return; if(e.pointerType === 'mouse' && !e.buttons) return lift(e); // the button came up outside the window
+  const dx = e.clientX - h.x0, dy = e.clientY - h.y0, px = e.clientX - h.x, py = e.clientY - h.y, ms = Math.max(1, e.timeStamp - h.t);
+  if(!moved){ if(Math.hypot(dx, dy) < (e.pointerType === 'mouse' ? 4 : 8)) return; moved = true; h.x = e.clientX; h.y = e.clientY; h.t = e.timeStamp; take(h.x, h.y); regrip(); room(dx, dy); document.body.classList.add('drag'); if(e.pointerType === 'mouse') try { cv.setPointerCapture(e.pointerId); } catch {} return; }
+  h.x = e.clientX; h.y = e.clientY; h.t = e.timeStamp; if(!roam) return; // a place was picked meanwhile
+  const m = middle(); roam.p = { x: m.x, y: m.y }; if(pinch && m.d) roam.s = cam.s = within(pinch.s*m.d/pinch.d, wide(), closest());
+  const k = Math.min(1, ms/40); roam.v.x = lerp(roam.v.x, px/ms, k); roam.v.y = lerp(roam.v.y, py/ms, k); dirty = true; });
+function lift(e){ const h = hands.get(e.pointerId); if(!h) return; hands.delete(e.pointerId); if(hands.size) return regrip(); pinch = null; document.body.classList.remove('drag'); if(roam && moved && (reduce || e.type !== 'pointerup' || e.timeStamp - h.t > 70)) roam.v = { x: 0, y: 0 }; }
+addEventListener('pointerup', lift); addEventListener('pointercancel', lift); addEventListener('blur', () => { hands.clear(); pinch = null; document.body.classList.remove('drag'); });
+addEventListener('click', e => { if((moved || caught) && e.detail && onMap(e)){ e.preventDefault(); e.stopPropagation(); } }, true); // the end of a drag, or a finger that stops a gliding map, is not a tap on the label under it
+for(const q of [cv, $('pins')]) q.addEventListener('touchmove', e => { if(e.cancelable) e.preventDefault(); }, { passive: false }); // the page itself stays put
+addEventListener('wheel', e => {
+  if(!onMap(e)) return; e.preventDefault(); if(hands.size) return; const unit = e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? H*.8 : 1; let dx = e.deltaX*unit, dy = e.deltaY*unit; if(e.shiftKey && !dx){ dx = dy; dy = 0; }
+  take(e.clientX, e.clientY); grip(e.clientX, e.clientY); roam.v = { x: 0, y: 0 };
+  if(e.ctrlKey || e.metaKey) roam.s = within(roam.s*Math.exp(-within(dy, -60, 60)*.01), wide(), closest()); else { room(dx, dy); roam.w.x += dx; roam.w.y += dy; } dirty = true; }, { passive: false });
+let spread = 1; // a trackpad pinch in Safari comes as its own kind of event
+addEventListener('gesturestart', e => { if(!onMap(e)) return; e.preventDefault(); if(hands.size) return; take(e.clientX, e.clientY); grip(e.clientX, e.clientY); spread = roam.s; }, { passive: false });
+addEventListener('gesturechange', e => { if(!onMap(e)) return; e.preventDefault(); if(hands.size || !roam) return; roam.s = within(spread*e.scale, wide(), closest()); dirty = true; }, { passive: false });
+
 const near0 = () => here >= 0 || !!flight; // beside a place at the edge the camera may look a little past it
 const BG = '#6FB2E6';
 let clock = 24, arrived = 24, last = 0, slow = 0, open = null;
@@ -240,8 +297,8 @@ function frame(now){
   const dt = Math.min(raw, 100)/1000; if(!still) clock += dt; step(now); if(still && !dirty) return; dirty = false;
   if(raw < 400){ slow = raw > 30 ? slow + 1 : Math.max(0, slow - .5); if(slow > 45 && quality > .65){ quality *= .82; slow = 0; size(); } }
   mx += (mouse.x - mx)*.05; my += (mouse.y - my)*.05;
-  const s = cam.s, par = flight || W < 760 ? 0 : 14; let x = cam.x + mx*par/s, y = cam.y + my*par*.5/s; const hx = W/2/s; const M = near0() ? area.margin || 0 : 0; x = hx*2 >= WORLD.x1 + 2*M ? WORLD.x1/2 : Math.min(Math.max(x, hx - M), WORLD.x1 + M - hx);
-  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = BG; ctx.fillRect(0, 0, cv.width, cv.height); ctx.setTransform(D*s, 0, 0, D*s, D*(W/2 - x*s), D*(H/2 - y*s));
+  const s = cam.s, par = flight || roam || W < 760 ? 0 : 14; let x = cam.x + mx*par/s, y = cam.y + my*par*.5/s; const hx = W/2/s; const M = near0() ? area.margin || 0 : 0; if(!roam) x = hx*2 >= WORLD.x1 + 2*M ? WORLD.x1/2 : Math.min(Math.max(x, hx - M), WORLD.x1 + M - hx);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = BG; ctx.fillRect(0, 0, cv.width, cv.height); ctx.setTransform(D*s, 0, 0, D*s, D*(W/2 - x*s), D*(H/2 - y*s)); drawn.x = x; drawn.y = y;
   c = ctx; area.draw(clock, { x0: x - hx, x1: x + hx, y0: y - H/2/s, y1: y + H/2/s }); labels(x, y, s);
 }
 function labels(x, y, s){ document.querySelectorAll('#pins button').forEach((b, i) => { const p = STORIES[i], half = b.offsetWidth/2, at = ((p.pinx || p.x) - x)*s + W/2, px = books() ? at : Math.min(Math.max(at, Math.min(half + 10, at + half)), Math.max(W - half - 10, at - half)), py = (p.pin - y)*s + H/2; b.style.transform = `translate(${px.toFixed(1)}px,${py.toFixed(1)}px) translate(-50%,-100%)`; }); }
@@ -253,7 +310,7 @@ BOOKMAPS.forEach(l => { l.pad = 1500; l.PLACES.forEach(p => { p.film = !!p.src; 
 EPIC.of = 18; EPIC.about = 'An animated land where each of the eighteen books of the Mahabharata has its place along a road, from the river to heaven, with the Harivamsa on a hill beside it';
 RAMAYANA.of = 7; RAMAYANA.follow = true; RAMAYANA.about = 'An animated land where each of the seven books of the Ramayana has its place along a road, from the palace of Ayodhya through the forests to the island of Lanka, and home again';
 const LANDS = { ...makeLands({ sprite, tree, stroll, facing, flock, trail, pennant, bird, bunting, land, sea, river, field, city, rowboat, palm, sail, goatHill, wagon, temple, beachHouse, sand, kites, picture, GROVE }), mahabharata: EPIC, ramayana: RAMAYANA, bible: BIBLE };
-Object.values(LANDS).forEach(l => { l.up = HOME; }); BOOKMAPS.forEach(l => { l.up = LANDS.epics; }); let area = HOME; const books = () => BOOKMAPS.includes(area);
+Object.values(LANDS).forEach(l => { l.up = HOME; }); BOOKMAPS.forEach(l => { l.up = LANDS.epics; }); BIBLE.foot = 150; /* its ground ends sooner */ let area = HOME; const books = () => BOOKMAPS.includes(area);
 
 /* the small pictures on the second map's cards are cut from one painting of the whole land */
 let paintings = {}, painting = null;
@@ -276,7 +333,7 @@ function furnish(){ // labels and cards for the land we are in
 }
 $('tongue').onclick = () => { const at = here; area.turn(); furnish(); if(at >= 0) show(at, false); dirty = true; };
 BIBLE.ready = () => { delete paintings.bible; if(area === BIBLE) stills(); dirty = true; };
-function settle(to){ area = to; if(to.speak) to.speak(tongue()); WORLD = to.WORLD; STORIES = to.PLACES; here = look = -1; flight = null; arrived = clock; document.body.classList.remove('near'); furnish(); if(W < 760 && STORIES.length) look = 0; }
+function settle(to){ area = to; if(to.speak) to.speak(tongue()); WORLD = to.WORLD; STORIES = to.PLACES; here = look = -1; flight = null; letGo(); arrived = clock; document.body.classList.remove('near'); furnish(); if(W < 760 && STORIES.length) look = 0; }
 let moving = 0;
 function travel(to, from, then){ // fly into the clouds, change the land, fly out over the new one
   if(area === to) return then(); const id = ++moving; document.body.classList.add('travel'); if(from) fly(from, 1100);
@@ -306,16 +363,17 @@ addEventListener('message', e => { const f = $('theatre').firstChild; if(!f || e
 const choose = i => area === HOME ? enter(i) : show(i); // at home a place opens its world at once
 const pick = e => e.target.closest('[data-i]');
 $('reel').onclick = $('pins').onclick = e => { const b = pick(e); if(b) choose(+b.dataset.i); };
-$('reel').onpointerover = e => { const b = pick(e); if(b && e.pointerType === 'mouse') look = +b.dataset.i; }; $('reel').onpointerleave = () => { look = -1; };
-$('reel').addEventListener('focusin', e => { const b = pick(e); if(b && b.matches(':focus-visible')) look = +b.dataset.i; });
-let swipe = 0; $('reel').addEventListener('scroll', () => { clearTimeout(swipe); swipe = setTimeout(() => { const r = $('reel').getBoundingClientRect(), mid = r.left + r.width/2; let best = 0, d = 1e9; [...$('reel').children].forEach((b, i) => { const q = b.getBoundingClientRect(), e = Math.abs(q.left + q.width/2 - mid); if(e < d){ d = e; best = i; } }); look = STORIES.length ? best : -1; }, 90); }, { passive: true });
+$('reel').onpointerover = e => { const b = pick(e); if(b && e.pointerType === 'mouse' && !roam) look = +b.dataset.i; }; $('reel').onpointerleave = () => { look = -1; };
+$('reel').addEventListener('focusin', e => { const b = pick(e); if(b && b.matches(':focus-visible')){ look = +b.dataset.i; lead(); } });
+let swipe = 0, turned = false; const lead = () => { if(roam) fly(() => here < 0 && look >= 0 ? peek(look) : aim(here), 1000); }; ['pointerdown', 'wheel'].forEach(k => $('reel').addEventListener(k, () => { turned = true; }, { passive: true })); // the row leads the map again once it is moved by hand
+ $('reel').addEventListener('scroll', () => { clearTimeout(swipe); swipe = setTimeout(() => { const r = $('reel').getBoundingClientRect(), mid = r.left + r.width/2; let best = 0, d = 1e9; [...$('reel').children].forEach((b, i) => { const q = b.getBoundingClientRect(), e = Math.abs(q.left + q.width/2 - mid); if(e < d){ d = e; best = i; } }); look = STORIES.length ? best : -1; if(turned) lead(); turned = false; }, 90); }, { passive: true });
 const turn = d => STORIES.length && area !== HOME && show((here + d + STORIES.length) % STORIES.length);
-$('prev').onclick = () => turn(-1); $('nextp').onclick = () => turn(1); $('back').onclick = () => show(-1);
+$('prev').onclick = () => turn(-1); $('nextp').onclick = () => turn(1); $('back').onclick = () => show(-1); $('whole').onclick = () => fly(() => look >= 0 ? peek(look) : aim(-1), 1200);
 function motion(on){ still = !on; dirty = true; $('pause').querySelector('path').setAttribute('d', on ? 'M4 2.5h3v11H4zM9 2.5h3v11H9z' : 'M4 2.2 13 8l-9 5.8z'); $('pause').querySelector('span').textContent = on ? 'Pause' : 'Play'; }
 $('pause').onclick = () => motion(still);
 addEventListener('keydown', e => { if(open || area === HOME) return; if(e.key === 'ArrowRight') here < 0 ? STORIES.length && show(0) : turn(1); else if(e.key === 'ArrowLeft') here < 0 ? STORIES.length && show(STORIES.length - 1) : turn(-1); else if(e.key === 'Escape'){ if(here >= 0) show(-1); else if(area !== HOME) leave(); } });
 addEventListener('pointermove', e => { if(e.pointerType === 'mouse') mouse = { x: e.clientX/W*2 - 1, y: e.clientY/H*2 - 1 }; });
-addEventListener('resize', size);
+addEventListener('resize', () => { size(); if(roam && !hands.size){ roam.s = Math.max(cam.s, wide()); grip(W/2, H/2); } });
 /* where the viewer last was in a story that is now a map of books: counted from 0, or -1 */
 const lastBook = id => { try { return JSON.parse(localStorage.getItem('chitrakatha-place:' + id)).last[0] ?? -1; } catch { return -1; } };
 function follow(){ // an address names a land, or a story inside one
@@ -326,5 +384,5 @@ function follow(){ // an address names a land, or a story inside one
 addEventListener('popstate', follow); addEventListener('hashchange', follow);
 
 furnish(); size(); Object.assign(cam, aim(-1)); motion(!reduce); if(W < 760) look = 0; if(location.hash) follow(); requestAnimationFrame(frame);
-window.mapState = () => ({ area: area.id, here, look, still, open: !!open, cam: { ...cam }, clock });
+window.mapState = () => ({ area: area.id, here, look, still, roam: !!roam, wide: wide(), edges: edges(cam.s), open: !!open, cam: { ...cam }, clock });
 }
