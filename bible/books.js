@@ -43,7 +43,7 @@ window.BIBLE = [
   ['Mark', 'मर्कूस', 'The quickest telling: storms, bread, and a cross.', 'सबैभन्दा छिटो भनिएको कथा: आँधी, रोटी र क्रूस।', 6],
   ['Luke', 'लुका', 'Shepherds at night, a good Samaritan, and a son who comes home.', 'रातमा गोठालाहरू, एक असल सामरी, र घर फर्कने छोरो।', 10],
   ['John', 'यूहन्ना', 'In the beginning was the Word.', 'आदिमा वचन हुनुहुन्थ्यो।', 8],
-  ['Acts', 'प्रेरित', 'Wind and fire, and the long roads of Paul.', 'बतास र आगो, र पावलका लामा बाटाहरू।', 0],
+  ['Acts', 'प्रेरित', 'Wind and fire, and the long roads of Paul.', 'बतास र आगो, र पावलका लामा बाटाहरू।', 10],
   ['Romans', 'रोमी', 'A letter to Rome: nothing can part us from the love of God.', 'रोमलाई चिठी: परमेश्वरको प्रेमबाट हामीलाई केहीले अलग गर्न सक्दैन।', 0],
   ['1 Corinthians', '१ कोरिन्थी', 'A letter to a quarrelling church: love is the greatest.', 'झगडा गर्ने मण्डलीलाई चिठी: प्रेम सबैभन्दा ठूलो हो।', 0],
   ['2 Corinthians', '२ कोरिन्थी', 'Treasure in jars of clay.', 'माटाका भाँडामा धन।', 0],
