@@ -157,8 +157,8 @@ part('David and the giant', 'दाऊद र दैत्य', () => {
     ['He came out for forty days, and no one dared. Then Jesse sent David with bread and cheese for his brothers.', 'ऊ चालीस दिनसम्म निस्क्यो, र कसैले आँट गरेन। त्यसपछि यिशैले दाऊदलाई दाजुहरूको निम्ति रोटी र पनिर लिएर पठाए।'],
     ['davids', 'Who is this man, that he should insult the armies of the living God?', 'जीवित परमेश्वरको सेनाको अपमान गर्ने यो मानिस को हो?'],
     ['davids', 'What will be done for the man who takes away this shame from Israel?', 'इस्राएलबाट यो लाज हटाउने मानिसलाई के गरिनेछ?'],
-    ['"Who is looking after your few sheep?" said Eliab angrily. But the king had heard, and sent for him.', '"तेरा ती थोरै भेडा कसले हेर्दै छ?" एलीआबले रिसाएर भने। तर राजाले सुनिसकेका थिए, र उनलाई बोलाउन पठाए।'],
-    ['"The man who kills him," they told him, "will marry the king\'s daughter, and be rich."', '"उसलाई मार्नेले राजाकी छोरीसँग विवाह गर्नेछ, र धनी हुनेछ," तिनीहरूले उनलाई भने।']]);
+    ['"The man who kills him," they told him, "will marry the king\'s daughter, and be rich."', '"उसलाई मार्नेले राजाकी छोरीसँग विवाह गर्नेछ, र धनी हुनेछ," तिनीहरूले उनलाई भने।'],
+    ['"Who is looking after your few sheep?" said Eliab angrily. But the king had heard, and sent for him.', '"तेरा ती थोरै भेडा कसले हेर्दै छ?" एलीआबले रिसाएर भने। तर राजाले सुनिसकेका थिए, र उनलाई बोलाउन पठाए।']]);
   scene('17:31-40', 'tentin', { light: 'noon>noon', props: 'chest@-180', cast: 'davids@-50 saul@70' }, [
     ['saul', 'You cannot fight him. You are only a boy, and he has been a soldier all his life.', 'तिमी उसँग लड्न सक्दैनौ। तिमी त केटो मात्र हौ, र ऊ जीवनभर सिपाही भएको छ।'],
     ['davids', 'Let no one lose heart because of him. I will go and fight him.', 'त्यसका कारण कसैले हिम्मत नहारोस्। म गएर त्यससँग लड्नेछु।'],
