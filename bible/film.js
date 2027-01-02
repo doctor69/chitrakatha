@@ -4,8 +4,8 @@ const B66 = window.BIBLE, OLD = window.BIBLE_OLD;
 /* ---------- the two languages ---------- */
 let LANG = 'en'; try { LANG = localStorage.getItem('bible-lang') === 'ne' ? 'ne' : 'en'; } catch {} { const q = new URLSearchParams(location.search).get('lang'); if(q === 'ne' || q === 'en') LANG = q; }
 const digits = n => String(n).replace(/\d/g, d => '०१२३४५६७८९'[d]), N = n => LANG === 'ne' ? digits(n) : String(n);
-const TXT = { en: { bible: 'The Bible', book: 'Book', part: 'Part', parts: 'parts', next: 'Next', go: 'Play it', again: 'Again', end: 'The end of the book', soon: 'More books are being made', old: 'Old Testament', new: 'New Testament', close: 'Close', other: 'नेपाली', otherL: 'ne', text: 'Text', notyet: 'not made yet', read: 'Read the whole book', stories: 'Stories' },
-  ne: { bible: 'बाइबल', book: 'पुस्तक', part: 'भाग', parts: 'भाग', next: 'अब', go: 'हेर्नुहोस्', again: 'फेरि', end: 'पुस्तक समाप्त', soon: 'अरू पुस्तकहरू बन्दै छन्', old: 'पुरानो नियम', new: 'नयाँ नियम', close: 'बन्द', other: 'English', otherL: 'en', text: 'पाठ', notyet: 'अझै बनेको छैन', read: 'पूरै पुस्तक पढ्नुहोस्', stories: 'कथाहरू' } };
+const TXT = { en: { bible: 'The Bible', book: 'Book', part: 'Part', parts: 'parts', next: 'Next', go: 'Play it', again: 'Again', end: 'The end of the book', soon: 'More books are being made', fin: 'The end', old: 'Old Testament', new: 'New Testament', close: 'Close', other: 'नेपाली', otherL: 'ne', text: 'Text', notyet: 'not made yet', read: 'Read the whole book', stories: 'Stories' },
+  ne: { bible: 'बाइबल', book: 'पुस्तक', part: 'भाग', parts: 'भाग', next: 'अब', go: 'हेर्नुहोस्', again: 'फेरि', end: 'पुस्तक समाप्त', soon: 'अरू पुस्तकहरू बन्दै छन्', fin: 'समाप्त', old: 'पुरानो नियम', new: 'नयाँ नियम', close: 'बन्द', other: 'English', otherL: 'en', text: 'पाठ', notyet: 'अझै बनेको छैन', read: 'पूरै पुस्तक पढ्नुहोस्', stories: 'कथाहरू' } };
 const tx = k => TXT[LANG][k], bname = b => B66[b][LANG === 'ne' ? 1 : 0];
 
 const Film = (() => {
@@ -24,7 +24,7 @@ const beatAt = (q, k) => { const u = k*q.len, M = q.marks; let i = M.findIndex(m
 const after = (b, i) => i + 1 < PARTS.length ? [b, i + 1] : B66[b + 1]?.[4] ? [b + 1, 0] : null;
 function write(d){ // the words of a card in the language that is on
   const e = d.el, ne = LANG === 'ne'; e.textContent = ''; const add = (tag, cls, txt) => { const q = document.createElement(tag); q.className = cls; q.textContent = txt; e.append(q); return q; }; e.lang = LANG; d.lang = ne ? 'ne' : 'en';
-  if(d.start){ d.title = `${bname(book)} · ${tx('part')} ${N(now + 1)}`; d.big = ne ? PARTS[now].ne : PARTS[now].title; } if(d.end){ const nx = after(book, now), same = nx && nx[0] === book; d.title = nx ? same ? `${tx('next')}, ${tx('part')} ${N(nx[1] + 1)}` : `${tx('next')}: ${tx('book')} ${N(nx[0] + 1)}` : bname(book); d.big = nx ? same ? (ne ? PARTS[nx[1]].ne : PARTS[nx[1]].title) : bname(nx[0]) : tx('soon'); }
+  if(d.start){ d.title = `${bname(book)} · ${tx('part')} ${N(now + 1)}`; d.big = ne ? PARTS[now].ne : PARTS[now].title; } if(d.end){ const nx = after(book, now), same = nx && nx[0] === book; d.title = nx ? same ? `${tx('next')}, ${tx('part')} ${N(nx[1] + 1)}` : `${tx('next')}: ${tx('book')} ${N(nx[0] + 1)}` : bname(book); d.big = nx ? same ? (ne ? PARTS[nx[1]].ne : PARTS[nx[1]].title) : bname(nx[0]) : book === 65 ? tx('fin') : tx('soon'); }
   if(d.title){ add('p', 'sub', d.title); add('h1', '', d.big); if(d.end){ const nx = after(book, now), b = add('button', 'go', nx ? tx('go') : tx('again')); b.type = 'button'; b.onclick = () => nx ? go(nx[1], nx[0]) : go(now); } return; }
   d.text = ne ? d.ne : d.en; d.who = d.who2 ? d.who2[ne ? 1 : 0] : undefined; if(d.who) add('p', 'who', d.who); add('p', 'say', d.text); }
 function load(i, fresh){ now = i; const P = PARTS[i]; S = P.scenes; host.textContent = ''; S.forEach(q => { if(!q.marks){ beats(q); q.len0 = q.len; q.marks0 = q.marks.slice(); } });

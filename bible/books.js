@@ -65,6 +65,6 @@ window.BIBLE = [
   ['2 John', '२ यूहन्ना', 'Thirteen verses to a dear lady.', 'एक प्रिय महिलालाई तेह्र पद।', 1],
   ['3 John', '३ यूहन्ना', 'A note to a good friend who opens his door.', 'ढोका खोल्ने असल साथीलाई एउटा पत्र।', 1],
   ['Jude', 'यहूदा', 'Hold on to the faith.', 'विश्वासलाई समातिराख।', 1],
-  ['Revelation', 'प्रकाश', 'Seven seals, a dragon, and a city where nobody weeps.', 'सातवटा छाप, एउटा अजिङ्गर, र कोही नरुने सहर।', 0],
+  ['Revelation', 'प्रकाश', 'Seven seals, a dragon, and a city where nobody weeps.', 'सातवटा छाप, एउटा अजिङ्गर, र कोही नरुने सहर।', 6],
 ];
 window.BIBLE_OLD = 39;
