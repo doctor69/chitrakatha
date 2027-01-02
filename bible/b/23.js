@@ -170,7 +170,7 @@ part('In quietness is your strength', 'शान्त रहनुमा ति
     ['lord', 'I will put my hook in his nose, and turn him back by the way he came.', 'म उसको नाकमा मेरो बल्छी हाल्नेछु, र ऊ आएकै बाटो उसलाई फर्काउनेछु।'],
     ['In one night the army was struck down.', 'एकै रातमा सेना नाश भयो।']]);
 
-  scene('38:1-22,39:1-8', 'hall', { light: 'dark>dusk', props: 'bed@-60,y=716,s=1,out=2.95 fig@-220,s=.8,in=0.95,out=2.95 gold@80,y=716,s=.9,in=2.95', cast: 'hezekiah@-60,lie,y=676,out=1.95 hezekiah@-60,id=hz,in=1.95 isaiah@60,in=0.95 babylonian@150,in=2.95' }, [
+  scene('38:1-22,39:1-8', 'hall', { light: 'dark>dusk', props: 'bed@-60,y=716,s=1,out=2.95 fig@-220,s=.8,in=0.95,out=2.95 gold@80,y=716,s=.9,in=2.95', cast: 'hezekiah@-60,lie,y=676,out=1.95 hezekiah@-60,id=hz,in=1.95 isaiah@60 babylonian@150,in=2.95' }, [
     ['The king fell ill. "Set your house in order," said Isaiah, "for you will die." Hezekiah turned his face to the wall, and wept.', 'राजा बिरामी परे। "आफ्नो घरको बन्दोबस्त मिलाउनुहोस्," यशैयाले भने, "किनभने तपाईं मर्नुहुनेछ।" हिजकियाले आफ्नो मुख भित्तातिर फर्काए, र रोए।'],
     ['And fifteen years were given to him. The shadow on the steps went back ten steps, as a sign, and Isaiah put figs on the sore.', 'अनि उनलाई पन्ध्र वर्ष दिइयो। चिन्हका निम्ति खुट्किलाको छाया दस खुट्किला पछि हट्यो, र यशैयाले घाउमा अञ्जीर लगाइदिए।'],
     ['hezekiah', 'My life was rolled up like a shepherd\'s tent. I moaned like a dove. But you have thrown all my sins behind your back. The living, the living, they will thank you.', 'मेरो जीवन गोठालोको पालझैँ बेरियो। म ढुकुरझैँ सुस्केरा हालेँ। तर तपाईंले मेरा सबै पाप आफ्नो पछाडि फाल्नुभएको छ। जीवितहरूले, जीवितहरूले नै तपाईंलाई धन्यवाद दिनेछन्।'],

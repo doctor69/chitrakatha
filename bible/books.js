@@ -23,7 +23,7 @@ window.BIBLE = [
   ['Ecclesiastes', 'उपदेशक', 'A king who had everything asks what it was all for.', 'सबै कुरा भएका राजाले सोध्छन्, यो सब केका लागि थियो।', 2],
   ['Song of Solomon', 'श्रेष्ठगीत', 'Two people in love, in a garden in spring.', 'वसन्तको बगैँचामा प्रेममा परेका दुई जना।', 2],
   ['Isaiah', 'यशैया', 'A prophet sees a throne, a child, and a servant who suffers.', 'अगमवक्ताले सिंहासन, बालक र कष्ट भोग्ने सेवक देख्छन्।', 7],
-  ['Jeremiah', 'यर्मिया', 'The prophet nobody wanted to hear.', 'कसैले सुन्न नचाहेका अगमवक्ता।', 3],
+  ['Jeremiah', 'यर्मिया', 'The prophet nobody wanted to hear.', 'कसैले सुन्न नचाहेका अगमवक्ता।', 5],
   ['Lamentations', 'विलाप', 'Five songs of weeping over a burned city.', 'जलेको सहरका लागि पाँच शोकगीत।', 1],
   ['Ezekiel', 'इजकिएल', 'Wheels full of eyes, and a valley of dry bones.', 'आँखैआँखाले भरिएका पाङ्ग्राहरू, र सुकेका हाडहरूको बेँसी।', 3],
   ['Daniel', 'दानिएल', 'A fiery furnace, a hand on the wall, and a night with lions.', 'दन्किरहेको भट्टी, भित्तामा एउटा हात, र सिंहहरूसँग एक रात।', 3],
