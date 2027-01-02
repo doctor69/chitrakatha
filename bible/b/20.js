@@ -2,7 +2,7 @@
 people({ father: { like: 'solomon', name: ['The king', 'राजा'], sit: 0 }, son: { like: 'man3', name: ['The son', 'छोरो'], beard: null }, wisdom: { like: 'queen', name: ['Wisdom', 'बुद्धि'], mantle: '#E8C860', cloth: '#FFF8E4' }, folly: { like: 'woman3', name: ['Folly', 'मूर्खता'], mantle: '#8A2E4E' }, agur: { like: 'old', name: ['Agur', 'आगूर'] }, lemuel: { like: 'queen', name: ['The queen mother', 'राजमाता'] }, wifeg: { like: 'woman4', name: ['The good wife', 'गुणवती पत्नी'] } });
 
 part('Listen, my son', 'सुन, मेरो छोरा', () => {
-  scene('1:1-33', 'street', { light: 'dawn>day', cast: 'father@-60,out=3.95 son@20 man5@120,in=2.95,out=3.95 man5@175,id=m2,in=2.95,out=3.95 wisdom@-80,in=3.95,up merchant@150,in=3.95 folk@210,in=3.95' }, [
+  scene('1:1-33', 'street', { light: 'dawn>day', cast: 'father@-60,out=2.95 son@20 man5@120,in=1.95,out=2.95 man5@175,id=m2,in=1.95,out=2.95 wisdom@-80,in=2.95,up merchant@150,in=2.95 folk@210,in=2.95' }, [
     ['The proverbs of Solomon, son of David, king of Israel, to give good sense to the simple, and knowledge to the young.', 'इस्राएलका राजा, दाऊदका छोरा सोलोमनका हितोपदेश, साधारण मानिसलाई समझ र जवानलाई ज्ञान दिनका निम्ति।'],
     ['father', 'The fear of the LORD is the beginning of knowledge. Listen, my son, to your father, and do not turn from what your mother teaches.', 'परमप्रभुको भय ज्ञानको सुरु हो। मेरो छोरा, आफ्ना बुबाको कुरा सुन, र आमाको शिक्षाबाट नतर्क।'],
     ['father', 'If bad men say, "Come with us, we will fill our houses with stolen things," do not go with them. They are setting a trap for themselves.', 'खराब मानिसहरूले "हामीसँग आऊ, हामी चोरीका मालले आफ्ना घर भर्नेछौँ" भने भने, तिनीहरूसँग नजाऊ। तिनीहरू आफ्नै निम्ति पासो थाप्दैछन्।'],
@@ -15,7 +15,7 @@ part('Listen, my son', 'सुन, मेरो छोरा', () => {
     ['father', 'For the LORD gives wisdom. It will come into your heart, and be sweet to you.', 'किनभने बुद्धि परमप्रभुले दिनुहुन्छ। त्यो तिम्रो हृदयमा आउनेछ, र तिमीलाई मीठो लाग्नेछ।'],
     ['father', 'It will save you from the man whose words are crooked, and from the woman who left the husband of her youth.', 'त्यसले तिमीलाई बाङ्गो कुरा गर्ने मानिसबाट, र आफ्नो जवानीको पतिलाई छोड्ने स्त्रीबाट बचाउनेछ।']]);
 
-  scene('3:1-35', 'road', { light: 'day>gold', props: 'tree@240,s=1.1,in=2.95', cast: 'father@-50 son@40' }, [
+  scene('3:1-35', 'road', { light: 'day>gold', props: 'tree@240,s=1.1,in=1.95', cast: 'father@-50 son@40' }, [
     ['father', 'Tie love and truth round your neck. Write them on your heart.', 'प्रेम र सत्यतालाई आफ्नो घाँटीमा बाँध। तिनलाई आफ्नो हृदयमा लेख।'],
     ['father', 'Trust in the LORD with all your heart, and do not lean on your own understanding. In all your ways know him, and he will make your paths straight.', 'आफ्नो सारा हृदयले परमप्रभुमा भरोसा गर, र आफ्नै समझमा भर नपर। आफ्ना सबै चालमा उहाँलाई चिन, र उहाँले तिम्रा बाटा सोझो बनाउनुहुनेछ।'],
     ['father', 'Wisdom is a tree of life to those who take hold of her. Her ways are pleasant, and all her paths are peace.', 'बुद्धि उनलाई समात्नेहरूका निम्ति जीवनको रूख हुन्। उनका मार्ग रमाइला छन्, र उनका सबै बाटा शान्ति हुन्।'],
@@ -31,13 +31,13 @@ part('Listen, my son', 'सुन, मेरो छोरा', () => {
     ['father', 'Drink water from your own well. Be glad in the wife of your youth, and always be lost in her love.', 'आफ्नै इनारको पानी पिऊ। आफ्नो जवानीकी पत्नीमा रमाऊ, र सधैँ उनको प्रेममा मग्न होऊ।'],
     ['father', 'A man\'s ways are in front of the LORD\'s eyes. His own sins are the cords that hold him.', 'मानिसका चाल परमप्रभुका आँखाअगि हुन्छन्। उसका आफ्नै पापले उसलाई डोरीझैँ बाँध्छन्।']]);
 
-  scene('6:1-35', 'field', { light: 'dawn>dusk', props: 'sheaf@180,n=2 fire@240,s=.6,in=3.95', cast: 'father@-120 son@-40 man5@90,lie,y=712,out=2.95' }, [
+  scene('6:1-35', 'field', { light: 'dawn>dusk', props: 'sheaf@180,n=2 fire@240,s=.6,in=2.95', cast: 'father@-120 son@-40 man5@90,lie,y=712,out=1.95' }, [
     ['father', 'Have you promised to pay another man\'s debt? You are caught by your own words. Go, hurry, and do not sleep until you are free.', 'के तिमीले अर्काको ऋण तिर्ने वाचा गरेका छौ? तिमी आफ्नै कुराले फसेका छौ। जाऊ, हतार गर, र नउम्कुन्जेल नसुत।'],
     ['father', 'Go to the ant, you lazy one! She has no chief and no ruler, yet she gathers her food in summer.', 'ए अल्छी, कमिलाकहाँ जा! उसको न नाइके छ न शासक, तैपनि ऊ गर्मीमै आफ्नो आहार बटुल्छे।'],
     ['Seven things the LORD hates: proud eyes, a lying tongue, hands that kill the innocent, a heart that plans evil, feet that run to it, a false witness, and one who sets brothers against each other.', 'सात कुरा परमप्रभुलाई घृणा लाग्छ: घमण्डी आँखा, झूट बोल्ने जिब्रो, निर्दोषलाई मार्ने हात, खराब योजना बनाउने हृदय, त्यतातिर दगुर्ने पाउ, झूटो साक्षी, र दाजुभाइमा फुट ल्याउने मानिस।'],
     ['father', 'Can a man carry fire in his lap, and his clothes not burn? So is he who goes to his neighbour\'s wife.', 'के मानिसले काखमा आगो बोकेर आफ्ना लुगा नजलाई रहन सक्छ? छिमेकीकी पत्नीकहाँ जाने पनि त्यस्तै हो।']]);
 
-  scene('7:1-27', 'street', { light: 'dusk>night', props: 'lamp@220,y=560', cast: 'father@-200 son@-40,in=.95 folly@80,in=1.95' }, [
+  scene('7:1-27', 'street', { light: 'dusk>night', props: 'lamp@220,y=560', cast: 'father@-200 son@-40 folly@80,in=0.95' }, [
     ['father', 'I looked out of my window, and I saw a young man with no sense, walking past her corner, in the evening, as it grew dark.', 'मैले आफ्नो झ्यालबाट हेरेँ, र एक समझहीन जवानलाई देखेँ, साँझ अँध्यारो हुँदै गर्दा उनको कुनानेर हिँड्दै गरेको।'],
     ['father', 'She came to meet him, loud and bold. "My husband has gone on a long journey," she said. "Come."', 'उनी उसलाई भेट्न आइन्, चर्को र निर्लज्ज। "मेरो पति लामो यात्रामा जानुभएको छ," उनले भनिन्। "आऊ।"'],
     ['father', 'And he went after her at once, like an ox to the butcher, like a bird into the net. He did not know it would cost him his life.', 'अनि ऊ तुरुन्तै उनको पछि लाग्यो, बधशालामा जाने गोरुझैँ, जालमा पस्ने चराझैँ। यसले उसको ज्यानै लिनेछ भनी उसलाई थाहा थिएन।']]);
@@ -48,7 +48,7 @@ part('Listen, my son', 'सुन, मेरो छोरा', () => {
     ['wisdom', 'When he drew a circle on the face of the deep I was beside him, like a master worker, playing in his world, and delighting in human beings.', 'उहाँले गहिराइको सतहमा घेरा कोर्नुहुँदा म उहाँको छेउमा थिएँ, कुशल कालिगढझैँ, उहाँको संसारमा खेल्दै, र मानिसहरूमा रमाउँदै।'],
     ['wisdom', 'Happy is the one who waits every day at my door. Whoever finds me finds life.', 'हरेक दिन मेरो ढोकामा पर्खने धन्यको हो। मलाई भेट्टाउनेले जीवन भेट्टाउँछ।']]);
 
-  scene('9:1-18', 'town', { light: 'gold>dusk', props: 'table@120,w=170,out=2.95 pillar@230,s=.9 pillar@290,s=.9', cast: 'wisdom@0,up,out=2.95 son@-120 folly@120,in=2.95,sit,y=690' }, [
+  scene('9:1-18', 'town', { light: 'gold>dusk', props: 'table@120,w=170,out=1.95 pillar@230,s=.9 pillar@290,s=.9', cast: 'wisdom@0,up,out=1.95 son@-120 folly@120,in=1.95,sit,y=690' }, [
     ['Wisdom has built her house, with seven pillars, and set her table, and sent out her girls to call from the highest places.', 'बुद्धिले सात खम्बा भएको आफ्नो घर बनाएकी छिन्, आफ्नो टेबल लगाएकी छिन्, र सबभन्दा अग्ला ठाउँबाट बोलाउन आफ्ना केटीहरू पठाएकी छिन्।'],
     ['wisdom', 'Come, eat of my bread, and drink my wine! Leave your foolish ways, and live.', 'आओ, मेरो रोटी खाओ, र मेरो दाखमद्य पिओ! आफ्ना मूर्ख चाल छोड, र बाँच।'],
     ['Folly sits at her door too, and calls. "Stolen water is sweet!"', 'मूर्खता पनि आफ्नो ढोकामा बस्छिन्, र बोलाउँछिन्। "चोरीको पानी मीठो हुन्छ!"'],
@@ -78,7 +78,7 @@ part('Apples of gold', 'सुनका स्याउ', () => {
     ['Hope put off makes the heart sick. A longing that comes true is a tree of life.', 'पूरा नभएको आशाले हृदयलाई बिरामी पार्छ। पूरा भएको चाहना जीवनको रूख हो।'],
     ['Walk with the wise, and you will be wise. A friend of fools will come to harm.', 'बुद्धिमान्‌हरूसँग हिँड, र तिमी बुद्धिमान् हुनेछौ। मूर्खहरूको साथीले हानि भोग्छ।']]);
 
-  scene('14:1-35', 'room', { light: 'day>dusk', cast: 'woman2@60 man4@-60 oldwoman@150 merchant@230,in=3.95' }, [
+  scene('14:1-35', 'room', { light: 'day>dusk', cast: 'woman2@60 man4@-60 oldwoman@150 merchant@230,in=2.95' }, [
     ['A wise woman builds her house, and a foolish one pulls it down with her own hands.', 'बुद्धिमान् स्त्रीले आफ्नो घर बनाउँछे, र मूर्ख स्त्रीले आफ्नै हातले त्यो भत्काउँछे।'],
     ['The heart knows its own bitterness, and no stranger shares its joy. Even in laughter the heart may ache.', 'हृदयले आफ्नो तीतोपन आफै जान्दछ, र उसको आनन्दमा अर्को सहभागी हुँदैन। हाँसोमा पनि हृदय दुख्न सक्छ।'],
     ['There is a way that seems right to a man, and its end is death.', 'मानिसलाई ठीक लाग्ने एउटा बाटो हुन्छ, र त्यसको अन्त्य मृत्यु हो।'],
@@ -122,7 +122,7 @@ part('What the gate has seen', 'सहरको ढोकाले देखे�
     ['Two kinds of weights, and two measures: the LORD hates them both.', 'दुई थरीका ढक, र दुई थरीका नाप: परमप्रभु दुवैलाई घृणा गर्नुहुन्छ।'],
     ['The glory of the young is their strength, and the beauty of the old is their grey hair.', 'जवानको महिमा तिनको बल हो, र वृद्धको सुन्दरता तिनको फुलेको कपाल हो।']]);
 
-  scene('21:1-31', 'river', { light: 'day>gold', props: 'horse@250,s=1,in=3.95', cast: 'king@-60 oldwoman@90,sad boy@140,sad' }, [
+  scene('21:1-31', 'river', { light: 'day>gold', props: 'horse@250,s=1,in=2.95', cast: 'king@-60 oldwoman@90,sad boy@140,sad' }, [
     ['The king\'s heart is like a stream in the LORD\'s hand. He turns it wherever he will.', 'राजाको हृदय परमप्रभुको हातमा खोलाझैँ छ। उहाँ जता चाहनुहुन्छ, त्यतै मोड्नुहुन्छ।'],
     ['To do what is right and fair pleases the LORD more than sacrifice.', 'ठीक र न्यायपूर्ण काम गर्नु परमप्रभुलाई बलिदानभन्दा बढी मन पर्छ।'],
     ['If you shut your ears to the cry of the poor, you too will cry and not be heard.', 'तिमीले गरिबको पुकारमा कान थुन्यौ भने, तिमी पनि पुकार्नेछौ र सुनिनेछैनौ।'],
@@ -134,13 +134,13 @@ part('What the gate has seen', 'सहरको ढोकाले देखे�
     ['The lazy man says, "There is a lion outside! I will be killed in the street!"', 'अल्छी मानिस भन्छ, "बाहिर सिंह छ! म सडकमै मारिनेछु!"'],
     ['Do not rob the poor because he is poor. The LORD will take up his case. Do not move the old boundary stone that your fathers set.', 'गरिब भएकैले गरिबलाई नलुट। परमप्रभुले उसको मुद्दा लिनुहुनेछ। तिम्रा पुर्खाले राखेको पुरानो सिमानाको ढुङ्गा नसार।']]);
 
-  scene('23:1-35', 'hall', { light: 'gold>dusk', props: 'table@80,w=170 cup@90,y=632,s=1.1,in=2.95 eagle@-180,h=250,in=.95,out=1.95', cast: 'father@-120 son@-50 man5@160,in=2.95,sad' }, [
+  scene('23:1-35', 'hall', { light: 'gold>dusk', props: 'table@80,w=170 cup@90,y=632,s=1.1,in=1.95 eagle@-180,h=250,in=.95,out=1.95', cast: 'father@-120 son@-50 man5@160,in=1.95,sad' }, [
     ['father', 'When you sit to eat with a ruler, hold back, even if you are hungry. His fine food may deceive you.', 'शासकसँग खान बस्दा, भोक लागे पनि आफूलाई रोक। उसको मीठो खानाले तिमीलाई छल्न सक्छ।'],
     ['father', 'Do not wear yourself out to be rich. Riches grow wings, and fly away like an eagle.', 'धनी हुन आफूलाई नथकाऊ। धनका पखेटा उम्रन्छन्, र त्यो गरुडझैँ उडेर जान्छ।'],
     ['father', 'Who has sorrow, and wounds for no reason, and red eyes? Those who linger over wine. In the end it bites like a snake.', 'शोक कसलाई छ, कारणविनाका घाउ र राता आँखा कसका छन्? दाखमद्यमा ढिलोसम्म बस्नेहरूका। अन्त्यमा त्यसले सर्पझैँ डस्छ।'],
     ['father', 'You will be like a man asleep on top of a mast. My son, give me your heart. Do not despise your mother when she is old.', 'तिमी जहाजको मस्तुलको टुप्पोमा सुत्ने मानिसझैँ हुनेछौ। मेरो छोरा, तिम्रो हृदय मलाई देऊ। आफ्नी आमा वृद्ध हुँदा तिनलाई हेला नगर।']]);
 
-  scene('24:1-34', 'vineyard', { light: 'day>dusk', props: 'thorns@250,s=1,in=2.95', cast: 'father@-60 son@20 man5@200,lie,y=712,in=2.95' }, [
+  scene('24:1-34', 'vineyard', { light: 'day>dusk', props: 'thorns@250,s=1,in=1.95', cast: 'father@-60 son@20 man5@200,lie,y=712,in=1.95' }, [
     ['father', 'By wisdom a house is built. If you lose heart on the day of trouble, your strength is small.', 'बुद्धिले घर बनिन्छ। सङ्कटको दिनमा तिमी हरेस खायौ भने, तिम्रो बल सानो छ।'],
     ['father', 'Save those who are being led away to death. If you say, "We did not know," does not he who weighs hearts see it?', 'मृत्युतिर लगिँदै गरेकाहरूलाई बचाऊ। "हामीलाई थाहा थिएन" भन्यौ भने, हृदय तौलनुहुनेले के त्यो देख्नुहुन्न र?'],
     ['father', 'I passed the field of a lazy man, and it was covered with thorns.', 'म अल्छी मानिसको खेतको छेउबाट गएँ, र त्यो काँढाले ढाकिएको थियो।'],
@@ -148,13 +148,13 @@ part('What the gate has seen', 'सहरको ढोकाले देखे�
 });
 
 part('The men of King Hezekiah', 'राजा हिजकियाका मानिसहरू', () => {
-  scene('25:1-28', 'room', { light: 'dawn>gold', props: 'scroll@-130,y=620,out=1.95 basket@60,y=712,in=.95 jar@100,y=712,in=2.95', cast: 'scribe@-180,out=1.95 scribe@-80,id=s2,out=1.95 man1@-40,in=1.95 woman4@130,in=1.95' }, [
+  scene('25:1-28', 'room', { light: 'dawn>gold', props: 'scroll@-130,y=620,out=0.95 basket@60,y=712,in=.95 jar@100,y=712,in=2.95', cast: 'scribe@-180,out=0.95 scribe@-80,id=s2,out=0.95 man1@-40,in=0.95 woman4@130,in=0.95' }, [
     ['These too are Solomon\'s, copied out long after by the men of King Hezekiah.', 'यी पनि सोलोमनकै हुन्, धेरैपछि राजा हिजकियाका मानिसहरूले सारेका।'],
     ['A word spoken at the right time is like apples of gold in a silver bowl. Cold water to a thirsty soul: that is good news from a far country.', 'ठीक समयमा बोलिएको वचन चाँदीको कचौरामा सुनका स्याउजस्तै हो। तिर्खाएको प्राणलाई चिसो पानी: टाढा देशबाट आएको शुभ खबर त्यस्तै हो।'],
     ['Have you found honey? Eat only what you need. And do not set foot too often in your neighbour\'s house.', 'तिमीले मह भेट्टायौ? चाहिने जति मात्र खाऊ। अनि छिमेकीको घरमा धेरै पल्ट नजाऊ।'],
     ['If your enemy is hungry, give him bread. If he is thirsty, give him water. And the LORD will reward you.', 'तिम्रो शत्रु भोकाएको छ भने, उसलाई रोटी देऊ। तिर्खाएको छ भने, पानी देऊ। अनि परमप्रभुले तिमीलाई इनाम दिनुहुनेछ।']]);
 
-  scene('26:1-28', 'street', { light: 'day>dusk', props: 'dog@220,s=.9,out=1.95 fire@180,s=.6,in=2.95 pit@120,y=716,s=.8,in=3.95', cast: 'man5@80 man1@-60 man2@-130' }, [
+  scene('26:1-28', 'street', { light: 'day>dusk', props: 'dog@220,s=.9,out=0.95 fire@180,s=.6,in=1.95 pit@120,y=716,s=.8,in=2.95', cast: 'man5@80 man1@-60 man2@-130' }, [
     ['Like a dog that goes back to its vomit, a fool does his foolishness again.', 'आफ्नो वान्तामा फर्कने कुकुरझैँ, मूर्खले आफ्नो मूर्खता दोहोर्याउँछ।'],
     ['As a door turns on its hinges, so the lazy man turns on his bed.', 'ढोका कब्जामा घुमेझैँ, अल्छी मानिस ओछ्यानमा घुम्छ।'],
     ['Without wood the fire goes out, and without gossip the quarrel dies.', 'दाउरा नभए आगो निभ्छ, र कुरौटे नभए झगडा मर्छ।'],
@@ -176,7 +176,7 @@ part('The men of King Hezekiah', 'राजा हिजकियाका म�
     ['When good people rule, everyone is glad. When the wicked rule, they groan.', 'असल मानिसहरूले शासन गर्दा सबै खुसी हुन्छन्। दुष्टहरूले शासन गर्दा तिनीहरू सुस्केरा हाल्छन्।'],
     ['A king who judges the poor fairly will keep his throne. The fear of man is a trap, but whoever trusts in the LORD is safe.', 'गरिबहरूको ठीक न्याय गर्ने राजाको सिंहासन स्थिर रहनेछ। मानिसको डर पासो हो, तर परमप्रभुमा भरोसा गर्ने सुरक्षित हुन्छ।']]);
 
-  scene('30:1-33', 'rocks', { light: 'dusk>dawn', props: 'eagle@80,h=280,in=3.95,out=4.95 snake@160,in=3.95,y=712,out=4.95 lion@-240,in=5.95,s=.8', cast: 'agur@0', back: (k, t) => starry(t, 90, 1 - seg(k, 3, 4)) }, [
+  scene('30:1-33', 'rocks', { light: 'dusk>dawn', props: 'eagle@80,h=280,in=2.95,out=3.95 snake@160,in=2.95,y=712,out=3.95 lion@-240,in=4.95,s=.8', cast: 'agur@0', back: (k, t) => starry(t, 90, 1 - seg(k, 3, 4)) }, [
     ['These are the words of Agur, the son of Jakeh.', 'यी याकेका छोरा आगूरका वचन हुन्।'],
     ['agur', 'I am the most ignorant of men. Who has gone up to heaven, and come down? Who has gathered the wind in his fists? What is his name, and what is his son\'s name?', 'म मानिसहरूमा सबभन्दा अज्ञानी हुँ। को स्वर्गमा उक्लेको छ, र तल ओर्लेको छ? कसले बतासलाई आफ्नो मुट्ठीमा बटुलेको छ? उहाँको नाउँ के हो, र उहाँका पुत्रको नाउँ के हो?'],
     ['agur', 'Give me neither poverty nor riches, only the bread I need. Or I may be full, and say, "Who is the LORD?" Or I may be poor, and steal.', 'मलाई न गरिबी न धन दिनुहोस्, चाहिने रोटी मात्र। नत्र म अघाएर "परमप्रभु को हो?" भनुँला। वा गरिब भएर चोरुँला।'],
@@ -184,12 +184,12 @@ part('The men of King Hezekiah', 'राजा हिजकियाका म�
     ['agur', 'Four small things are very wise: the ants, the rock badgers, the locusts that march with no king, and the lizard, that you can hold in your hand, and it lives in the palaces of kings.', 'चार साना कुरा साह्रै बुद्धिमान् छन्: कमिला, चट्टानमा बस्ने शापान, राजाविना लस्कर लाग्ने सलह, र माउसुली, जसलाई तिमी हातमा लिन सक्छौ, र त्यो राजाहरूका दरबारमा बस्छ।'],
     ['agur', 'And three walk proudly: the lion, who turns back for no one, the rooster, and a king with his army.', 'अनि तीनले शानले हिँड्छन्: कसैका अगि नफर्कने सिंह, भाले, र आफ्नो सेनासँगको राजा।']]);
 
-  scene('31:1-9', 'hall', { light: 'dawn>day', props: 'throne@120 cup@60,y=650,out=2.95', cast: 'king@120,sit,y=676 lemuel@-40 oldwoman@-170,in=2.95 boy@-215,in=2.95' }, [
+  scene('31:1-9', 'hall', { light: 'dawn>day', props: 'throne@120 cup@60,y=650,out=1.95', cast: 'king@120,sit,y=676 lemuel@-40 oldwoman@-170,in=1.95 boy@-215,in=1.95' }, [
     ['These are the words that King Lemuel learned from his mother.', 'यी राजा लमूएलले आफ्नी आमाबाट सिकेका वचन हुन्।'],
     ['lemuel', 'It is not for kings to drink wine, my son. They may forget the law, and take away the rights of the poor.', 'मेरो छोरा, दाखमद्य पिउनु राजाहरूका निम्ति होइन। तिनीहरूले व्यवस्था बिर्सलान्, र गरिबहरूको हक खोस्लान्।'],
     ['lemuel', 'Speak up for those who cannot speak for themselves. Defend the poor.', 'आफ्ना निम्ति बोल्न नसक्नेहरूका निम्ति बोल। गरिबहरूको पक्ष लेऊ।']]);
 
-  scene('31:10-31', 'room', { light: 'dark>gold', props: 'loom@160,s=1.1 lamp@-200,y=560 bread@80,y=714,in=1.95', cast: 'wifeg@70 girl@10,in=1.95 oldwoman@250,in=3.95 boy@-40,in=5.95,up man1@-100,in=5.95' }, [
+  scene('31:10-31', 'room', { light: 'dark>gold', props: 'loom@160,s=1.1 lamp@-200,y=560 bread@80,y=714,in=1.95', cast: 'wifeg@70 girl@10,in=1.95 oldwoman@250,in=2.95 boy@-40,in=4.95,up man1@-100,in=4.95' }, [
     ['The book ends with a poem, one line for each letter of the Hebrew alphabet.', 'पुस्तक एउटा कवितासँग सकिन्छ, हिब्रू वर्णमालाको हरेक अक्षरका निम्ति एक हरफ।'],
     ['Who can find a good wife? She is worth far more than rubies. Her husband trusts her with all his heart.', 'असल पत्नी कसले भेट्टाउन सक्छ? उनी मानिकभन्दा धेरै मोलदार हुन्छिन्। उनका पतिले उनीमाथि सारा हृदयले भरोसा गर्छन्।'],
     ['She gets up while it is still dark, and gives food to her house. She looks at a field, and buys it, and plants a vineyard with what she has earned.', 'अँध्यारै छँदा उनी उठ्छिन्, र आफ्नो घरलाई आहार दिन्छिन्। उनी एउटा खेत हेर्छिन्, किन्छिन्, र आफ्नो कमाइले दाखबारी लगाउँछिन्।'],

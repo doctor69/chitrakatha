@@ -2,7 +2,7 @@
 people({ bride: { like: 'woman2', name: ['The bride', 'दुलही'], skin: '#9A6440' }, groom: { like: 'man3', name: ['The beloved', 'प्रिय'] } });
 
 part('The winter is past', 'हिउँद बितिसक्यो', () => {
-  scene('1:1-17', 'vineyard', { light: 'dawn>day', props: 'sheep@280,n=6,in=3.95', cast: 'bride@-50 groom@90,in=4.95 girl@-170,out=3.95 woman1@-220,out=3.95' }, [
+  scene('1:1-17', 'vineyard', { light: 'dawn>day', props: 'sheep@280,n=6,in=2.95', cast: 'bride@-50 groom@90,in=3.95 girl@-170,out=2.95 woman1@-220,out=2.95' }, [
     ['The Song of Songs, which is Solomon\'s: two people who love each other, singing by turns.', 'सोलोमनको श्रेष्ठ गीत: एकअर्कालाई प्रेम गर्ने दुई जना, पालैपालो गाउँदै।'],
     ['bride', 'Let him kiss me! Your love is better than wine, and your name is like perfume poured out.', 'उहाँले मलाई चुम्बन गर्नुभए हुन्थ्यो! तपाईंको प्रेम दाखमद्यभन्दा मीठो छ, र तपाईंको नाउँ खन्याएको अत्तरझैँ छ।'],
     ['bride', 'I am dark and lovely, like the tents of Kedar. Do not stare at me. The sun has looked on me, for my brothers made me keep the vineyards.', 'म काली र सुन्दरी छु, केदारका पालहरूझैँ। मलाई एकटक नहेर। घामले मलाई डढाएको हो, किनभने मेरा दाजुहरूले मलाई दाखबारी रुँग्न लगाए।'],
@@ -10,7 +10,7 @@ part('The winter is past', 'हिउँद बितिसक्यो', () => 
     ['groom', 'Follow the tracks of the sheep. How beautiful you are, my love! Your eyes are like doves.', 'भेडाका पाइला पछ्याऊ। मेरी प्रिय, तिमी कति सुन्दरी छ्यौ! तिम्रा आँखा ढुकुरजस्ता छन्।'],
     ['bride', 'How beautiful you are, my beloved! Our bed is green, and the beams of our house are cedars.', 'मेरा प्रिय, तपाईं कति सुन्दर हुनुहुन्छ! हाम्रो ओछ्यान हरियो छ, र हाम्रो घरका दलिन देवदारु हुन्।']]);
 
-  scene('2:1-17', 'garden', { light: 'rain>spring', props: 'flowers@150 dove@60,h=190,fly=1,in=4.95 deer@260,in=2.95', cast: 'bride@-50 groom@90,in=3.95' }, [
+  scene('2:1-17', 'garden', { light: 'rain>spring', props: 'flowers@150 dove@60,h=190,fly=1,in=3.95 deer@260,in=1.95', cast: 'bride@-50 groom@90,in=2.95' }, [
     ['bride', 'I am a rose of Sharon, a lily of the valleys. He is like an apple tree among the trees of the wood. I sat down in his shade with delight.', 'म शारोनको फूल, बेँसीको लिली हुँ। उहाँ वनका रूखहरूको माझमा स्याउको रूखझैँ हुनुहुन्छ। म आनन्दसाथ उहाँको छायामा बसेँ।'],
     ['bride', 'He brought me to the banquet hall, and his banner over me is love. Girls of Jerusalem, do not wake love up until it pleases.', 'उहाँले मलाई भोजको कोठामा ल्याउनुभयो, र ममाथि उहाँको झन्डा प्रेम हो। ए यरूशलेमका छोरीहरू, प्रेमलाई आफै नचाहुन्जेल नब्यूँझाओ।'],
     ['bride', 'Listen! My beloved! Here he comes, leaping over the hills like a young deer. He is standing behind our wall, looking in at the window.', 'सुन! मेरा प्रिय! हेर, उहाँ आउँदै हुनुहुन्छ, हरिणको पाठोझैँ पहाडहरूमाथि उफ्रँदै। उहाँ हाम्रो पर्खालपछाडि उभिएर झ्यालबाट हेर्दै हुनुहुन्छ।'],
@@ -36,7 +36,7 @@ part('The winter is past', 'हिउँद बितिसक्यो', () => 
 });
 
 part('Many waters cannot put out love', 'धेरै पानीले प्रेमलाई निभाउन सक्दैन', () => {
-  scene('5:2-16', 'street', { light: 'night>dawn', props: 'lamp@220,y=560', cast: 'bride@0 soldier@-130,in=2.95,out=3.95 woman1@100,in=3.95 woman3@150,in=3.95 girl@200,in=3.95' }, [
+  scene('5:2-16', 'street', { light: 'night>dawn', props: 'lamp@220,y=560', cast: 'bride@0 soldier@-130,in=1.95,out=2.95 woman1@100,in=2.95 woman3@150,in=2.95 girl@200,in=2.95' }, [
     ['bride', 'I slept, but my heart was awake. My beloved was knocking: "Open to me, my love. My head is wet with dew."', 'म सुतेँ, तर मेरो हृदय जागै थियो। मेरा प्रिय ढकढक्याउँदै हुनुहुन्थ्यो: "मेरी प्रिय, मेरा निम्ति खोल। मेरो टाउको शीतले भिजेको छ।"'],
     ['bride', 'I had taken off my robe. I was slow to rise. When I opened, he was gone. I called him, and he did not answer.', 'मैले आफ्नो लुगा फुकालिसकेकी थिएँ। म उठ्न ढिलो गरेँ। खोल्दा उहाँ गइसक्नुभएको थियो। मैले बोलाएँ, र उहाँले जवाफ दिनुभएन।'],
     ['bride', 'The watchmen of the city found me, and struck me, and took my cloak.', 'सहरका पहरेदारहरूले मलाई भेट्टाए, हिर्काए, र मेरो पछ्यौरा खोसे।'],
@@ -55,7 +55,7 @@ part('Many waters cannot put out love', 'धेरै पानीले प्�
     ['bride', 'I am my beloved\'s, and his desire is for me.', 'म आफ्ना प्रियकी हुँ, र उहाँको चाहना मेरै निम्ति छ।'],
     ['bride', 'Come, my beloved, let us go out to the fields. Let us get up early, and see whether the vines have budded. There I will give you my love.', 'मेरा प्रिय, आउनुहोस्, हामी खेतहरूमा जाऔँ। बिहानै उठेर दाखमा कोपिला लाग्यो कि हेरौँ। त्यहाँ म तपाईंलाई आफ्नो प्रेम दिनेछु।']]);
 
-  scene('8:1-14', 'vineyard', { light: 'gold>dusk', props: 'fire@240,s=.6,in=.95,out=2.95 deer@260,in=5.95', cast: 'bride@-20 groom@50 man4@-180,in=3.95,out=4.95 man1@-230,in=3.95,out=4.95' }, [
+  scene('8:1-14', 'vineyard', { light: 'gold>dusk', props: 'fire@240,s=.6,in=.95,out=2.95 deer@260,in=4.95', cast: 'bride@-20 groom@50 man4@-180,in=2.95,out=3.95 man1@-230,in=2.95,out=3.95' }, [
     ['bride', 'If only you were like my brother! I could kiss you in the street, and no one would despise me.', 'तपाईं मेरो भाइजस्तै भए हुन्थ्यो! म तपाईंलाई सडकमै चुम्बन गर्न सक्थेँ, र कसैले मलाई हेला गर्नेथिएन।'],
     ['bride', 'Set me like a seal on your heart, for love is as strong as death. Its flashes are flashes of fire.', 'मलाई आफ्नो हृदयमा छापझैँ राख्नुहोस्, किनभने प्रेम मृत्युजत्तिकै बलियो छ। त्यसका ज्वाला आगोका ज्वाला हुन्।'],
     ['bride', 'Many waters cannot put out love, and floods cannot drown it. If a man offered all he owned for it, he would only be laughed at.', 'धेरै पानीले प्रेमलाई निभाउन सक्दैन, र बाढीले त्यसलाई डुबाउन सक्दैन। कसैले त्यसका निम्ति आफ्नो सबै थोक दियो भने पनि, ऊ हाँसोको पात्र मात्र हुनेछ।'],
