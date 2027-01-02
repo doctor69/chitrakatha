@@ -8,7 +8,7 @@ Whole stories, told as moving pictures. *Chitrakatha* means "picture story".
 
 ## The worlds
 
-- **[Epics](https://doctor69.github.io/chitrakatha/#epics)**: a travel map with the Mahabharata, the Bhagavad Gita, the Swasthani and the Ramayana. The Bible has its place and is still to be made.
+- **[Epics](https://doctor69.github.io/chitrakatha/#epics)**: a travel map with the Mahabharata, the Bhagavad Gita, the Swasthani, the Ramayana and the Bible.
 - **[Books](https://doctor69.github.io/chitrakatha/#books)**: a library in old Babylon, with Muna Madan.
 - **[Movies](https://doctor69.github.io/chitrakatha/#movies)**: an open-air cinema in the 1920s, with A Trip to the Moon, The Great Train Robbery, Nosferatu, Raja Harishchandra, The Phantom of the Opera and The General.
 - **[Comedy](https://doctor69.github.io/chitrakatha/#comedy)**: a village fair, with The Bahun's Goat.
@@ -61,6 +61,15 @@ The other books are on the map and still to be made.
 
 It is retold in our own words from K. M. Ganguli's English translation (1883–1896), which is in the public domain.
 
+## The Bible
+
+**From the first light to the city of gold.** All 66 books, each with its own place on a map: the Old Testament on one side of the Jordan, the New Testament on the other. The films are in English, with a button for Nepali, and the **Text** button opens the whole text of each scene.
+
+Start with **[Genesis](https://doctor69.github.io/chitrakatha/#bible/1)** or **[Matthew](https://doctor69.github.io/chitrakatha/#bible/40)**.
+
+- The English text is the World English Bible, which is in the public domain.
+- The Nepali text is from पवित्र बाइबल, Unlocked Literal Bible © 2019 Door43 World Missions Community, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The verses are unchanged. The Nepali words in the films are shortened and simplified from it, and are under the same license.
+
 ## Watching
 
 - Films play by themselves. You can also scroll, or drag the bar to any moment.
@@ -78,6 +87,7 @@ Plain HTML and JavaScript, drawn on a canvas. There is nothing to install or bui
 | `index.html`, `world.js` | The home map, the cards and the camera |
 | `lands.js` | The six worlds and the stories in each |
 | `epic.js` | The Mahabharata's map and its 19 places |
+| `bible-map.js`, `bible/` | The Bible's map and its 66 places, the films (`bible/b/`) and both texts (`bible/text/`) |
 | `shared/player.js` | Play, Pause and the bar, used by every film |
 | `shared/kit.js` | Characters and drawing helpers for the map |
 | `khasi/`, `dust/`, `gita/`, `richness/`, `mahabharata/`, `munamadan/`, `windwillows/`, `moon/`, `train/`, `nosferatu/`, `harishchandra/`, `phantom/`, `general/` | One folder per film |
