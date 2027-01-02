@@ -63,6 +63,8 @@ It is retold in our own words from K. M. Ganguli's English translation (1883–1
 
 ## The Bible
 
+[![A map in two halves with a river between them: 39 numbered places of the Old Testament on one side, 27 of the New on the other](readme/bible.webp)](https://doctor69.github.io/chitrakatha/#bible/map)
+
 **From the first light to the city of gold.** All 66 books, each with its own place on a map: the Old Testament on one side of the Jordan, the New Testament on the other. The films are in English, with a button for Nepali, and the **Text** button opens the whole text of each scene.
 
 Start with **[Genesis](https://doctor69.github.io/chitrakatha/#bible/1)** or **[Matthew](https://doctor69.github.io/chitrakatha/#bible/40)**.
