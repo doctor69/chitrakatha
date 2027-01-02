@@ -13,7 +13,7 @@ window.BIBLE = [
   ['1 Kings', '१ राजाहरू', 'Solomon builds a house of gold, and ravens feed Elijah.', 'सोलोमनले सुनको भवन बनाउँछन्, र कागहरूले एलियालाई खुवाउँछन्।', 6],
   ['2 Kings', '२ राजाहरू', 'A chariot of fire, a jar of oil that never ends, and a city that burns.', 'आगोको रथ, कहिल्यै नसकिने तेलको भाँडो, र जल्ने सहर।', 7],
   ['1 Chronicles', '१ इतिहास', 'All the families since Adam, and David and his singers.', 'आदमदेखिका सबै परिवार, र दाऊद र उनका गायकहरू।', 6],
-  ['2 Chronicles', '२ इतिहास', 'The house of God, and the kings who kept it or forgot it.', 'परमेश्वरको भवन, र त्यसलाई जोगाउने वा बिर्सने राजाहरू।', 2],
+  ['2 Chronicles', '२ इतिहास', 'The house of God, and the kings who kept it or forgot it.', 'परमेश्वरको भवन, र त्यसलाई जोगाउने वा बिर्सने राजाहरू।', 7],
   ['Ezra', 'एज्रा', 'The long way home, and a temple built again.', 'घर फर्कने लामो बाटो, र फेरि बनेको मन्दिर।', 1],
   ['Nehemiah', 'नहेम्याह', 'A wall in fifty-two days, with a sword in one hand.', 'बाउन्न दिनमा पर्खाल, एउटा हातमा तरवार लिएर।', 1],
   ['Esther', 'एस्तर', 'A queen with a secret saves her people.', 'गोप्य कुरा लुकाएकी रानीले आफ्नो जातिलाई बचाउँछिन्।', 2],
