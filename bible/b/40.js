@@ -84,7 +84,10 @@ part('The words on the mountain', 'डाँडामाथिका वचन',
     ['jesus', 'You have heard, "An eye for an eye." I say: if someone strikes you on the right cheek, turn the other to him too.', '"आँखाको सट्टा आँखा" भनेको तिमीहरूले सुनेका छौ। म भन्छु: कसैले तिम्रो दाहिने गालामा हिर्कायो भने, अर्को पनि थाप।'],
     ['jesus', 'If someone forces you to go one mile, go two with him. Give to the one who asks.', 'कसैले तिमीलाई एक कोस जान कर लगायो भने, ऊसँग दुई कोस जाऊ। माग्नेलाई देऊ।'],
     ['jesus', 'Love your enemies, and pray for those who hurt you. Then you are children of your Father.', 'आफ्ना शत्रुलाई प्रेम गर, र तिमीहरूलाई सताउनेका निम्ति प्रार्थना गर। तब तिमीहरू आफ्ना पिताका सन्तान हुनेछौ।'],
-    ['jesus', 'He makes his sun rise on the evil and on the good, and sends rain on the just and on the unjust. If you love only those who love you, what is so great in that?', 'उहाँले दुष्ट र असल दुवैमाथि आफ्नो घाम उदाउनुहुन्छ, र धर्मी र अधर्मी दुवैमाथि झरी पठाउनुहुन्छ। तिमीहरूलाई प्रेम गर्नेलाई मात्र प्रेम गर्यौ भने, त्यसमा के ठूलो कुरा भयो?']]);
+    ['jesus', 'He makes his sun rise on the evil and on the good, and sends rain on the just and on the unjust. If you love only those who love you, what is so great in that?', 'उहाँले दुष्ट र असल दुवैमाथि आफ्नो घाम उदाउनुहुन्छ, र धर्मी र अधर्मी दुवैमाथि झरी पठाउनुहुन्छ। तिमीहरूलाई प्रेम गर्नेलाई मात्र प्रेम गर्यौ भने, त्यसमा के ठूलो कुरा भयो?'], .6]);
+});
+
+part('Our Father', 'हे हाम्रा पिता', () => {
   scene('6:1-8,6:16-18', 'synagogue', { light: 'day>dusk', props: 'trumpet@150,y=640,s=.6,out=1.5 gold@100,y=716,s=.3', cast: 'jesus@-100 pharisee@130,up,out=2.9 oldwoman@40,bow pharisee@130,id=p2,in=2.95,sad' }, [
     ['jesus', 'When you give to the poor, do not blow a trumpet. Do not let your left hand know what your right hand is doing.', 'गरिबलाई दान दिँदा तुरही नफुक। तिम्रो दाहिने हातले के गर्छ, देब्रे हातलाई थाहा नदेओ।'],
     ['jesus', 'When you pray, do not stand at the street corners to be seen. Go into your room and shut the door. Your Father sees in secret.', 'प्रार्थना गर्दा देखिनलाई सडकको कुनामा नउभ। आफ्नो कोठामा गएर ढोका बन्द गर। तिम्रा पिताले गुप्तमा देख्नुहुन्छ।'],
