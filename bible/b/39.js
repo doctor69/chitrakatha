@@ -2,14 +2,18 @@
 people({ malachi: { like: 'prophet', name: ['Malachi', 'मलाकी'], mantle: '#4A6A6A' } });
 
 part('The messenger', 'समाचारवाहक', () => {
-  scene('1:1-14,2:1-17', 'temple', { light: 'day>dusk', props: 'altar@240,s=.8 lamb@150,y=712,s=.9', cast: 'malachi@0 priest@110 priest@185 woman1@-170,sad,in=2.9' }, [
+  scene('1:1-14,2:1-17', 'temple', { light: 'day>dusk', props: 'altar@240,s=.8 lamb@150,y=712,s=.9', cast: 'malachi@0 priest@110 priest@185 woman1@-170,sad,in=3.9' }, [
     ['The temple was built, but the years were dull, and hearts had grown cold. The book goes like a quarrel between God and his people.', 'मन्दिर बनिसकेको थियो, तर वर्षहरू निरस थिए, र हृदयहरू चिसा भएका थिए। यो पुस्तक परमेश्वर र उहाँका मानिसको बीचको झगडाझैँ चल्छ।'],
     ['"I have loved you," says the LORD. "How have you loved us?" they ask.', '"मैले तिमीहरूलाई प्रेम गरेको छु," परमप्रभु भन्नुहुन्छ। "तपाईंले हामीलाई कसरी प्रेम गर्नुभएको छ?" तिनीहरू सोध्छन्।'],
+    ['lord', 'A son honours his father. If I am a father, where is my honour?', 'छोराले आफ्नो बुबाको आदर गर्छ। म बुबा हुँ भने, मेरो आदर कहाँ छ?'],
     ['malachi', 'You bring him blind and lame animals. Try giving that to your governor! Would he be pleased?', 'तिमीहरू उहाँकहाँ अन्धा र लङ्गडा पशु ल्याउँछौ। त्यो आफ्ना राज्यपाललाई दिएर हेर! के उनी खुसी हुनेथिए?'],
-    ['malachi', 'Have we not all one father? Why do we break faith with each other? Do not betray the wife of your youth.', 'के हामी सबैका एउटै पिता हुनुहुन्न? हामी किन एकअर्कालाई धोका दिन्छौँ? आफ्नो जवानीकी पत्नीलाई धोका नदेओ।']]);
-  scene('3:1-18,4:1-6', 'hills', { light: 'dusk>dawn', props: 'fire@170,s=.7,in=.95,out=1.95 wheat@230,in=1.95 scroll@90,y=640,in=2.9,out=3.9 sun@250,in=4,s=1.2 calf@-240,s=.8,in=4', cast: 'malachi@0 folk@-130,in=1.95 folkw@-185,in=1.95 old@150,in=4.95 boy@105,in=4.95' }, [
+    ['malachi', 'Have we not all one father? Why do we break faith with each other? Do not betray the wife of your youth.', 'के हामी सबैका एउटै पिता हुनुहुन्न? हामी किन एकअर्कालाई धोका दिन्छौँ? आफ्नो जवानीकी पत्नीलाई धोका नदेओ।'],
+    ['"You cover the altar with tears," he said, "and wonder why he does not look at your gift."', '"तिमीहरू वेदीलाई आँसुले ढाक्छौ," उनले भने, "र उहाँले तिमीहरूको भेटीलाई किन हेर्नुहुन्न भनी छक्क पर्छौ।"'],
+    ['malachi', 'You have made the LORD tired. "Where is the God of justice?" you say.', 'तिमीहरूले परमप्रभुलाई थकाएका छौ। "न्यायका परमेश्वर कहाँ हुनुहुन्छ?" तिमीहरू भन्छौ।']]);
+  scene('3:1-18,4:1-6', 'hills', { light: 'dusk>dawn', props: 'fire@170,s=.7,in=0.95,out=2.95 wheat@230,in=2.95 scroll@90,y=640,in=3.9,out=4.9 sun@250,in=5,s=1.2 calf@-240,s=.8,in=5', cast: 'malachi@0 folk@-130,in=2.95 folkw@-185,in=2.95 old@150,in=5.95 boy@105,in=5.95' }, [
     ['lord', 'See, I am sending my messenger, and he will prepare the way before me. The Lord you are looking for will suddenly come to his temple.', 'हेर, म आफ्नो समाचारवाहक पठाउँदै छु, र उसले मेरो अगि बाटो तयार पार्नेछ। तिमीहरूले खोजेका प्रभु अचानक आफ्नो मन्दिरमा आउनुहुनेछ।'],
     ['malachi', 'But who can stand when he comes? He is like the fire of one who purifies silver.', 'तर उहाँ आउनुहुँदा को खडा हुन सक्छ? उहाँ चाँदी शुद्ध पार्नेको आगोजस्तो हुनुहुन्छ।'],
+    ['lord', 'I will be quick to speak against those who cheat the worker of his pay, and crush the widow, the orphan and the stranger.', 'कामदारको ज्याला ठग्ने, र विधवा, अनाथ र परदेशीलाई थिचोमिचो गर्नेहरूको विरुद्ध म छिटो बोल्नेछु।'],
     ['lord', 'I do not change. Return to me, and I will return to you. Bring the whole tenth into the storehouse, and see if I do not open the windows of heaven for you.', 'म बदलिँदिनँ। मकहाँ फर्क, र म तिमीहरूकहाँ फर्कनेछु। पूरा दशांश भण्डारमा ल्याओ, र हेर, म तिमीहरूको निम्ति स्वर्गका झ्याल खोल्छु कि खोल्दिनँ।'],
     ['Some said that serving God was of no use. But those who loved him talked together, and he listened, and their names were written in a book.', 'कतिले परमेश्वरको सेवा गर्नु व्यर्थ छ भने। तर उहाँलाई प्रेम गर्नेहरू आपसमा बोले, र उहाँले सुन्नुभयो, र तिनीहरूका नाउँ एउटा पुस्तकमा लेखिए।'],
     ['lord', 'For you who honour my name, the sun of righteousness will rise with healing in its wings, and you will leap like calves let out of the stall.', 'मेरो नाउँको आदर गर्ने तिमीहरूको निम्ति, आफ्ना पखेटामा निको पार्ने शक्ति लिएर धार्मिकताको सूर्य उदाउनेछ, र तिमीहरू गोठबाट छोडिएका बाछाझैँ उफ्रनेछौ।'],
