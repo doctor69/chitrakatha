@@ -11,7 +11,7 @@ window.BIBLE = [
   ['1 Samuel', '१ शमूएल', 'A boy who hears his name at night, and a shepherd with five stones.', 'राति आफ्नो नाम सुन्ने केटो, र पाँचवटा ढुङ्गा बोकेको गोठालो।', 8],
   ['2 Samuel', '२ शमूएल', 'David is king. He sings, he falls, and he weeps for his son.', 'दाऊद राजा हुन्छन्। उनी गाउँछन्, चुक्छन्, र छोराका लागि रुन्छन्।', 6],
   ['1 Kings', '१ राजाहरू', 'Solomon builds a house of gold, and ravens feed Elijah.', 'सोलोमनले सुनको भवन बनाउँछन्, र कागहरूले एलियालाई खुवाउँछन्।', 6],
-  ['2 Kings', '२ राजाहरू', 'A chariot of fire, a jar of oil that never ends, and a city that burns.', 'आगोको रथ, कहिल्यै नसकिने तेलको भाँडो, र जल्ने सहर।', 3],
+  ['2 Kings', '२ राजाहरू', 'A chariot of fire, a jar of oil that never ends, and a city that burns.', 'आगोको रथ, कहिल्यै नसकिने तेलको भाँडो, र जल्ने सहर।', 7],
   ['1 Chronicles', '१ इतिहास', 'All the families since Adam, and David and his singers.', 'आदमदेखिका सबै परिवार, र दाऊद र उनका गायकहरू।', 1],
   ['2 Chronicles', '२ इतिहास', 'The house of God, and the kings who kept it or forgot it.', 'परमेश्वरको भवन, र त्यसलाई जोगाउने वा बिर्सने राजाहरू।', 2],
   ['Ezra', 'एज्रा', 'The long way home, and a temple built again.', 'घर फर्कने लामो बाटो, र फेरि बनेको मन्दिर।', 1],
