@@ -71,15 +71,17 @@ part('All of one mind', 'सबै एउटै मनका', () => {
     ['The Philistines hung his armour in the house of their gods.', 'पलिश्तीहरूले उनको हतियार आफ्ना देवताहरूको मन्दिरमा झुन्ड्याए।'],
     ['The men of Jabesh brought the bodies home, and buried them under an oak.', 'याबेशका मानिसहरूले लाशहरू घर ल्याए, र फलाँटको रूखमुनि गाडे।']]);
 
-  scene('11:1-47', 'jerusalem', { light: 'dawn>gold', props: 'crowd@-340,kind=israel,n=14 lion@170,in=1.95,out=2.95,s=.9', cast: 'david@0 joab@-90,in=.95 benaiah@90,in=1.95,out=2.95 israelite@90,id=i1,in=2.95 israelite@140,id=i2,in=2.95 israelite@190,id=i3,in=2.95' }, [
+  scene('11:1-47', 'jerusalem', { light: 'dawn>gold', props: 'crowd@-340,kind=israel,n=14 lion@170,in=2.95,out=3.95,s=.9', cast: 'david@0 joab@-90,in=0.95 benaiah@90,in=2.95,out=3.95 israelite@90,id=i1,in=3.95 israelite@140,id=i2,in=3.95 israelite@190,id=i3,in=3.95' }, [
     ['All Israel came to David at Hebron and made him king.', 'सारा इस्राएल हेब्रोनमा दाऊदकहाँ आयो, र उनलाई राजा बनायो।'],
     ['"Whoever strikes the Jebusites first will be commander," said David. Joab went up first, and Jerusalem was theirs.', '"यबूसीहरूलाई पहिले प्रहार गर्ने सेनापति हुनेछ," दाऊदले भने। योआब पहिले उक्ले, र यरूशलेम तिनीहरूको भयो।'],
+    ['David lived in the stronghold, and built up the city all around it. And he grew greater and greater, for the LORD of Armies was with him.', 'दाऊद किल्लामा बसे, र त्यसको चारैतिर सहर बनाए। र उनी झन् झन् महान् हुँदै गए, किनभने सेनाहरूका परमप्रभु उनीसँग हुनुहुन्थ्यो।'],
     ['Here are his mighty men. Jashobeam stood alone against three hundred. Benaiah went down into a pit on a snowy day, and killed a lion.', 'उनका वीर मानिसहरू यिनै हुन्। याशोबाम एक्लै तीन सयको विरुद्ध उभिए। बनायाह हिउँ परेको दिन खाडलमा ओर्लेर सिंह मारे।'],
     ['david', 'Oh, for a drink of water from the well at Bethlehem gate!', 'बेथलेहेमको ढोकाको इनारको पानी पिउन पाए!'],
     ['Three of them broke through the enemy and brought it. He would not drink it. He poured it out to the LORD.', 'तिनीहरूमध्ये तीन जनाले शत्रुलाई छिचोलेर त्यो ल्याए। उनले पिएनन्। उनले त्यो परमप्रभुलाई खन्याए।']]);
 
-  scene('12:1-40', 'wild', { light: 'day>gold', props: 'crowd@330,kind=israel,n=18,in=2.95 table@-180,w=150,in=3.95', cast: 'david@0 israelite@80,in=.95,out=2.95 amasai@130,in=1.95 man2@-110,in=3.95' }, [
+  scene('12:1-40', 'wild', { light: 'day>gold', props: 'crowd@330,kind=israel,n=18,in=3.95 table@-180,w=150,in=4.95', cast: 'david@0 israelite@80,in=1.95,out=3.95 amasai@130,in=2.95 man2@-110,in=4.95' }, [
     ['They had begun to come long before, while he was still hiding from Saul. Men of Saul\'s own tribe came, who could sling stones and shoot with either hand.', 'उनी शाऊलबाट लुक्दै गर्दा नै तिनीहरू आउन थालेका थिए। शाऊलकै कुलका मानिसहरू आए, जो दुवै हातले ढुङ्गा हान्न र काँड चलाउन सक्थे।'],
+    ['david', 'If you come in peace to help me, my heart will be one with yours.', 'तिमीहरू शान्तिमा मलाई सहायता गर्न आएका हौ भने, मेरो मन तिमीहरूसँग एक हुनेछ।'],
     ['Men of Gad came, with faces like lions, and swift as gazelles. They crossed the Jordan in flood.', 'गादका मानिसहरू आए, सिंहजस्ता अनुहार भएका, र हरिणजस्ता छिटा। तिनीहरूले बाढी आएको यर्दन पार गरे।'],
     ['amasai', 'We are yours, David! Peace to you, and peace to those who help you, for your God helps you.', 'हामी तपाईंकै हौँ, दाऊद! तपाईंलाई शान्ति, र तपाईंलाई सहायता गर्नेहरूलाई शान्ति, किनभने तपाईंका परमेश्वरले तपाईंलाई सहायता गर्नुहुन्छ।'],
     ['From every tribe they came, and from Issachar men who understood the times, and knew what Israel should do.', 'हरेक कुलबाट तिनीहरू आए, र इस्साखारबाट समय बुझ्ने र इस्राएलले के गर्नुपर्छ जान्ने मानिसहरू।'],
@@ -87,16 +89,18 @@ part('All of one mind', 'सबै एउटै मनका', () => {
 });
 
 part('The ark comes home', 'सन्दुक घर आउँछ', () => {
-  scene('13:1-14', 'hills', { light: 'dawn>dusk', props: 'cart@-60,mv=.95>2:20,out=2.95 covenant@-60,y=668,s=.6,mv=.95>2:20,out=2.95 ox@60,mv=.95>2:140,out=2.95 house@200,s=1,in=2.95', cast: 'david@-170 folk@-250,up,out=2.95 man5@120,in=2.95' }, [
+  scene('13:1-14', 'hills', { light: 'dawn>dusk', props: 'cart@-60,mv=0.95>2:20,out=3.95 covenant@-60,y=668,s=.6,mv=0.95>2:20,out=3.95 ox@60,mv=0.95>2:140,out=3.95 house@200,s=1,in=3.95', cast: 'david@-170 folk@-250,up,out=3.95 man5@120,in=3.95' }, [
     ['"Let us bring the ark of our God back to us," said David. "We did not seek it in the days of Saul." And it seemed right to all the people.', '"हामी आफ्ना परमेश्वरको सन्दुक फर्काएर ल्याऔँ," दाऊदले भने। "शाऊलको समयमा हामीले त्यो खोजेनौँ।" अनि सबै मानिसलाई त्यो ठीक लाग्यो।'],
     ['They put it on a new cart, and played before God with all their might, with harps and cymbals and trumpets.', 'तिनीहरूले त्यो नयाँ गाडामा राखे, र वीणा, झ्याली र तुरहीसँग परमेश्वरको सामु सारा बलले बजाए।'],
     ['The oxen stumbled. Uzza put out his hand to hold the ark, and died there before God.', 'गोरु लडखडाए। उज्जाहले सन्दुक समाउन हात बढाए, र परमेश्वरको सामु त्यहीँ मरे।'],
+    ['david', 'How can I bring the ark of God home to me?', 'म परमेश्वरको सन्दुक आफ्नो घरमा कसरी ल्याऊँ?'],
     ['David was afraid that day. He left the ark at the house of Obed-Edom, and for three months that house was blessed.', 'त्यस दिन दाऊद डराए। उनले सन्दुक ओबेद-एदोमको घरमा छोडे, र तीन महिनासम्म त्यो घर आशिषित भयो।']]);
 
   scene('14:1-17', 'jerusalem', { light: 'day>dusk', props: 'cedar@250,s=1', cast: 'david@0 man5@100,out=1.95 israelite@-100,in=1.95 israelite@-160,id=i2,in=1.95' }, [
     ['Hiram of Tyre sent cedar trees, and stone cutters, to build David a house.', 'टुरोसका हीरामले दाऊदको घर बनाउन देवदारुका रूख र ढुङ्गा काट्नेहरू पठाए।'],
     ['He knew then that God had made him king, for the sake of his people Israel.', 'तब परमेश्वरले आफ्ना मानिस इस्राएलका खातिर उनलाई राजा बनाउनुभएको उनले थाहा पाए।'],
     ['Twice the Philistines came up the valley. Each time David asked God what to do.', 'दुई पल्ट पलिश्तीहरू बेसीमा उक्ले। हरेक पल्ट दाऊदले के गर्ने भनी परमेश्वरलाई सोधे।'],
+    ['The Philistines left their gods behind them when they ran, and David had them burned.', 'भाग्दा पलिश्तीहरूले आफ्ना देवताहरू त्यहीँ छोडे, र दाऊदले ती जलाउन लगाए।'],
     ['lord', 'Do not go straight at them. Circle behind. When you hear marching in the tops of the trees, go out, for I have gone ahead of you.', 'सिधै तिनीहरूतिर नजा। पछाडिबाट घुम्। रूखका टुप्पामा हिँडेको आवाज सुन्दा निस्की, किनभने म तँभन्दा अगि गइसकेको हुन्छु।']]);
 
   scene('15:1-29', 'jerusalem', { light: 'dawn>gold', props: 'covenant@-60,s=.9,mv=.95>3:40 harp@200,s=.9,in=1.95 trumpet@-230,y=560,s=1.2,in=1.95', cast: 'priest@-140,y=692,mv=.95>3:-40 priest@20,y=692,mv=.95>3:120 david@150,up asaph@250,in=1.95 michal@90,in=3.95,y=500,s=.62,mad' }, [
@@ -111,15 +115,17 @@ part('The ark comes home', 'सन्दुक घर आउँछ', () => {
     ['And he gave Asaph a song to sing.', 'अनि उनले आसापलाई गाउन एउटा गीत दिए।'],
     ['asaph', 'Give thanks to the LORD, call on his name! Tell of all his wonders. Remember his covenant for ever, the word he gave to a thousand generations.', 'परमप्रभुलाई धन्यवाद देओ, उहाँको नाउँ पुकार! उहाँका सबै आश्चर्यकर्मका कुरा भन। उहाँको करार, हजार पुस्तालाई दिनुभएको वचन, सदा सम्झ।'],
     ['asaph', 'When they were few, and strangers in the land, he let no one harm them. "Do not touch my anointed ones!"', 'तिनीहरू थोरै र त्यस देशमा बिराना हुँदा, उहाँले कसैलाई तिनको हानि गर्न दिनुभएन। "मेरा अभिषिक्तहरूलाई नछोओ!"'],
+    ['asaph', 'The gods of the peoples are idols, but the LORD made the heavens. Bring an offering, and come before him!', 'जातिहरूका देवता मूर्ति मात्र हुन्, तर परमप्रभुले आकाश बनाउनुभयो। भेटी ल्याओ, र उहाँको सामु आओ!'],
     ['asaph', 'Let the heavens be glad, let the sea roar, let the trees of the forest sing, for he is coming to judge the earth!', 'आकाश आनन्दित होस्, समुद्र गर्जोस्, वनका रूखहरूले गाऊन्, किनभने उहाँ पृथ्वीको न्याय गर्न आउँदै हुनुहुन्छ!'],
     ['And all the people said, "Amen!" Morning and evening from that day, there was music before the ark.', 'अनि सबै मानिसले भने, "आमेन!" त्यस दिनदेखि बिहान र साँझ सन्दुकको सामु सङ्गीत बज्थ्यो।'], .6]);
 });
 
 part('A house he would not build', 'उनले नबनाउने भवन', () => {
-  scene('17:1-27', 'hall', { light: 'night>gold', props: 'throne@170 light@0,in=.95,out=2.95,s=1.3', cast: 'david@80 nathan@-50' }, [
+  scene('17:1-27', 'hall', { light: 'night>gold', props: 'throne@170 light@0,in=0.95,out=3.95,s=1.3', cast: 'david@80 nathan@-50' }, [
     ['david', 'I live in a house of cedar, and the ark of the covenant is under a curtain.', 'म देवदारुको घरमा बस्छु, र करारको सन्दुक पर्दामुनि छ।'],
     ['lord', 'Tell my servant: you will not build me a house. I will build one for you. Your son will build mine, and I will set him over my kingdom for ever.', 'मेरो दासलाई भन्: तैँले मेरो निम्ति भवन बनाउनेछैनस्। म तेरो निम्ति एउटा बनाउनेछु। तेरो छोराले मेरो भवन बनाउनेछ, र म उसलाई मेरो राज्यमाथि सदा राख्नेछु।'],
     ['Nathan told him every word. And the king went in, and sat down before the LORD.', 'नातानले उनलाई हरेक वचन भने। अनि राजा भित्र गए, र परमप्रभुको सामु बसे।'],
+    ['david', 'You have made Israel your own people for ever, and you, LORD, have become their God.', 'तपाईंले इस्राएललाई सधैँका निम्ति आफ्नै जाति बनाउनुभयो, र हे परमप्रभु, तपाईं तिनीहरूका परमेश्वर हुनुभयो।'],
     ['david', 'Who am I, LORD God, and what is my family, that you have brought me this far?', 'हे परमप्रभु परमेश्वर, म को हुँ, र मेरो परिवार के हो, कि तपाईंले मलाई यहाँसम्म ल्याउनुभयो?'],
     ['david', 'LORD, there is no one like you. You have blessed this house, and it is blessed for ever.', 'हे परमप्रभु, तपाईंजस्तो कोही छैन। तपाईंले यस घरानालाई आशिष दिनुभएको छ, र यो सदा आशिषित छ।']]);
 
@@ -133,6 +139,7 @@ part('A house he would not build', 'उनले नबनाउने भवन
     ['When the king of Ammon died, David sent men to comfort his son Hanun. "Do you think he honours your father?" said the princes. "They have come to spy."', 'अम्मोनका राजा मर्दा, दाऊदले उनका छोरा हानूनलाई सान्त्वना दिन मानिस पठाए। "के उनले तपाईंका बुबालाई आदर गर्छन् भन्ठान्नुहुन्छ?" शासकहरूले भने। "तिनीहरू जासुसी गर्न आएका हुन्।"'],
     ['Hanun shaved them, and cut their clothes in half, and sent them away ashamed.', 'हानूनले तिनीहरूलाई खौरिदिए, तिनका लुगा आधा काटिदिए, र लाजमा पारेर पठाए।'],
     ['joab', 'If Aram is too strong for me, you help me. If Ammon is too strong for you, I will help you.', 'अराम मेरा निम्ति बलियो भए, तिमीले मलाई सघाऊ। अम्मोन तिम्रा निम्ति बलियो भए, म तिमीलाई सघाउनेछु।'],
+    ['joab', 'Be brave, for our people and the cities of our God. And may the LORD do what seems good to him.', 'हाम्रा मानिस र हाम्रा परमेश्वरका सहरहरूका निम्ति साहसी होऊ। र परमप्रभुले उहाँलाई जे असल लाग्छ त्यही गर्नुहोस्।'],
     ['Both of them fled. Then David crossed the Jordan himself, and seven thousand charioteers fell.', 'दुवै भागे। त्यसपछि दाऊद आफै यर्दन तरे, र सात हजार सारथी ढले।']]);
 
   scene('20:1-8', 'hills', { light: 'gold>dusk', props: 'crowd@-330,kind=israel,n=12', cast: 'david@-40,hat=crown goliath@170,in=1.95,out=2.95 israelite@60,in=1.95' }, [
@@ -142,11 +149,13 @@ part('A house he would not build', 'उनले नबनाउने भवन
 });
 
 part('The last gift of David', 'दाऊदको अन्तिम उपहार', () => {
-  scene('21:1-30', 'threshing', { light: 'dark>gold', props: 'altar@90,s=.9,fire=1,in=4.95', cast: 'davido@-30 joab@70,out=1.95 gad@70,in=1.95,out=2.95 angel@170,y=560,z=-20,holds=sword:1,in=2.95,out=4.95 ornan@180,in=3.95' }, [
+  scene('21:1-30', 'threshing', { light: 'dark>gold', props: 'altar@90,s=.9,fire=1,in=6.95', cast: 'davido@-30 joab@70,out=1.95 gad@70,in=1.95,out=3.95 angel@170,y=560,z=-20,holds=sword:1,in=3.95,out=6.95 ornan@180,in=5.95' }, [
     ['Satan stood up against Israel, and moved David to count the people. The older book says it was the LORD\'s anger that moved him. The two do not explain each other.', 'शैतान इस्राएलको विरुद्ध खडा भयो, र दाऊदलाई मानिसहरूको गन्ती गर्न उक्सायो। पुरानो पुस्तकले परमप्रभुको रिसले उनलाई उक्सायो भन्छ। दुई पुस्तकले एक-अर्कालाई बुझाउँदैनन्।'],
     ['joab', 'May the LORD make his people a hundred times as many! But why does my lord want this?', 'परमप्रभुले आफ्ना मानिसलाई सय गुणा बनाऊन्! तर मेरा मालिक यो किन चाहनुहुन्छ?'],
     ['"Choose," said the prophet Gad: "three years of hunger, three months of defeat, or three days of the sword of the LORD."', '"रोज्नुहोस्," अगमवक्ता गादले भने: "तीन वर्षको अनिकाल, तीन महिनाको हार, वा परमप्रभुको तरवारका तीन दिन।"'],
+    ['davido', 'I am in great trouble. Let me fall into the hand of the LORD, for his mercy is very great.', 'म ठूलो सङ्कटमा छु। म परमप्रभुकै हातमा परूँ, किनभने उहाँको कृपा धेरै ठूलो छ।'],
     ['Seventy thousand fell. David looked up and saw the angel between earth and heaven, with his sword drawn over Jerusalem.', 'सत्तरी हजार ढले। दाऊदले माथि हेरे, र पृथ्वी र आकाशको बीचमा स्वर्गदूतलाई देखे, यरूशलेममाथि तरवार निकालेका।'],
+    ['davido', 'It was I who gave the order. What have these sheep done?', 'आज्ञा दिने म नै हुँ। यी भेडाहरूले के गरेका छन्?'],
     ['ornan', 'Take it all! I give the oxen, the wood and the wheat.', 'सबै लिनुहोस्! म गोरु, दाउरा र गहुँ दिन्छु।'],
     ['"No," said David. "I will pay the full price." He built an altar, and fire came down on it from heaven, and the angel put back his sword.', '"होइन," दाऊदले भने। "म पूरा मोल तिर्नेछु।" उनले वेदी बनाए, र स्वर्गबाट त्यसमाथि आगो ओर्ल्यो, र स्वर्गदूतले आफ्नो तरवार फिर्ता राखे।']]);
 
@@ -154,7 +163,8 @@ part('The last gift of David', 'दाऊदको अन्तिम उपह�
     ['"This," said David, "is where the house of the LORD will be."', '"परमप्रभुको भवन यहीँ हुनेछ," दाऊदले भने।'],
     ['He gathered stone, iron and bronze past weighing, and cedar logs past counting. "My son is young, and the house must be magnificent."', 'उनले तौलनै नसकिने ढुङ्गा, फलाम र काँसा, र गन्नै नसकिने देवदारुका मुढा जम्मा गरे। "मेरो छोरो कलिलै छ, र भवन भव्य हुनुपर्छ।"'],
     ['davido', 'My son, I have shed too much blood to build it. But you are a man of peace.', 'मेरो छोरा, यो बनाउन मैले धेरै रगत बगाएको छु। तर तँ शान्तिको मानिस होस्।'],
-    ['davido', 'Be strong and brave. The workmen are here. Get up and do it, and the LORD be with you!', 'बलियो र साहसी हो। काम गर्नेहरू यहीँ छन्। उठ् र काम गर्, र परमप्रभु तँसँग रहून्!']]);
+    ['davido', 'Be strong and brave. The workmen are here. Get up and do it, and the LORD be with you!', 'बलियो र साहसी हो। काम गर्नेहरू यहीँ छन्। उठ् र काम गर्, र परमप्रभु तँसँग रहून्!'],
+    ['davido', 'Set your heart and your soul to look for the LORD your God.', 'आफ्ना परमप्रभु परमेश्वरलाई खोज्न आफ्नो मन र प्राण लगाऊ।']]);
 
   scene('23:1-32,24:1-31', 'temple', { light: 'gold>gold', props: 'altar@-230,s=.9,fire=1,in=1.95', cast: 'davido@-150,out=1.95 levite@-60 levite@0,id=l2 levite@60,id=l3 priest@130,in=2.95 priest@185,id=p2,in=2.95' }, [
     ['When David was old he put everything in order. Thirty-eight thousand Levites were counted.', 'वृद्ध भएपछि दाऊदले सबै कुरा मिलाए। अठतीस हजार लेवीको गन्ती भयो।'],
@@ -182,12 +192,13 @@ part('The last gift of David', 'दाऊदको अन्तिम उपह�
     ['He gave him the plans of everything: the porch, the rooms, the courts, and the weight of gold for every lamp and every fork.', 'उनले तिनलाई सबै कुराको नक्सा दिए: दलान, कोठा, चोक, र हरेक बत्ती र हरेक काँटाका निम्ति सुनको तौल।'],
     ['davido', 'All of it is in writing, from the hand of the LORD. Do not be afraid. He will not leave you until the work is finished.', 'यो सबै परमप्रभुको हातबाट लेखिएको छ। नडरा। काम नसकिउन्जेल उहाँले तँलाई छोड्नुहुनेछैन।']]);
 
-  scene('29:1-30', 'jerusalem', { light: 'gold>night', props: 'crowd@-340,kind=folk,n=16 crowd@340,kind=folk,n=16 gold@-110,y=716,s=.9,in=.95', cast: 'davido@-20,up,out=5.5 youngsol@70,out=4.95 solomon@70,in=4.95' }, [
+  scene('29:1-30', 'jerusalem', { light: 'gold>night', props: 'crowd@-340,kind=folk,n=16 crowd@340,kind=folk,n=16 gold@-110,y=716,s=.9,in=0.95', cast: 'davido@-20,up,out=6.5 youngsol@70,out=5.95 solomon@70,in=5.95' }, [
     ['davido', 'The work is great, for this house is not for man but for God. I give my own gold and silver. Who else will give gladly?', 'काम ठूलो छ, किनभने यो भवन मानिसका निम्ति होइन तर परमेश्वरका निम्ति हो। म आफ्नै सुन र चाँदी दिन्छु। अरू कसले खुसीसाथ दिन्छ?'],
     ['The leaders gave gold, silver, bronze and jewels. And the people were glad, for they gave freely, with their whole heart.', 'अगुवाहरूले सुन, चाँदी, काँसा र मणि दिए। अनि मानिसहरू आनन्दित भए, किनभने तिनीहरूले सारा हृदयले, स्वेच्छाले दिए।'],
     ['davido', 'Yours, LORD, is the greatness, and the power, and the glory.', 'हे परमप्रभु, महानता, शक्ति र महिमा तपाईंकै हुन्।'],
     ['davido', 'Who am I, and who are my people, that we should be able to give? Everything comes from you, and we have given you only what is yours.', 'म को हुँ, र मेरा मानिस को हुन्, कि हामीले दिन सकौँ? सबै कुरा तपाईंबाट आउँछ, र हामीले तपाईंकै कुरा मात्र तपाईंलाई दिएका छौँ।'],
     ['davido', 'We are strangers before you, as our fathers were. Our days on earth are like a shadow.', 'हाम्रा पिता-पुर्खाझैँ हामी तपाईंको सामु बिराना हौँ। पृथ्वीमा हाम्रा दिन छायाँजस्तै हुन्।'],
+    ['davido', 'Give my son Solomon a whole heart, to keep your words and to build this house.', 'तपाईंका वचन पालन गर्न र यो भवन बनाउन मेरो छोरा सोलोमनलाई सम्पूर्ण मन दिनुहोस्।'],
     ['They made Solomon king a second time, and sat him on the throne of the LORD.', 'तिनीहरूले सोलोमनलाई दोस्रो पल्ट राजा बनाए, र परमप्रभुको सिंहासनमा बसाए।'],
     ['And David died at a good old age, full of days, riches and honour, and his son ruled after him.', 'अनि दाऊद असल वृद्ध उमेरमा, दिन, धन र आदरले भरिएर मरे, र उनका छोराले उनीपछि राज्य गरे।'], 1]);
 });

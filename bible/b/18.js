@@ -51,7 +51,8 @@ part('Words on the ash heap', 'खरानीको थुप्रोमा �
     ['eliphaz', 'You have strengthened so many weak hands. Now trouble touches you, and you lose heart.', 'तिमीले कति कमजोर हातलाई बलियो बनायौ। अब दुःखले तिमीलाई छुन्छ, र तिमी हरेस खान्छौ।'],
     ['eliphaz', 'Think now: who that was innocent ever perished? Those who sow trouble reap it.', 'विचार गर: निर्दोष मानिस कहिले नाश भएको छ? दुःख छर्नेहरूले त्यही कटनी गर्छन्।'],
     ['eliphaz', 'Even the roaring of the lion is silenced.', 'सिंहको गर्जन पनि चुप लाग्छ।'],
-    ['eliphaz', 'In the night a breath went past my face, and my hair stood up. I heard a voice: Can a man be more just than God?', 'राति मेरो मुखनिरबाट एउटा सास गयो, र मेरो रौँ ठाडो भयो। मैले एउटा सोर सुनेँ: के मानिस परमेश्वरभन्दा बढी न्यायी हुन सक्छ?']]);
+    ['eliphaz', 'In the night a breath went past my face, and my hair stood up. I heard a voice: Can a man be more just than God?', 'राति मेरो मुखनिरबाट एउटा सास गयो, र मेरो रौँ ठाडो भयो। मैले एउटा सोर सुनेँ: के मानिस परमेश्वरभन्दा बढी न्यायी हुन सक्छ?'],
+    ['eliphaz', 'We live in houses of clay. Between morning and evening we are broken, like a moth, and no one notices.', 'हामी माटाका घरमा बस्छौँ। बिहान र साँझको बीचमा हामी पुतलीझैँ नष्ट हुन्छौँ, र कसैले थाहा पाउँदैन।']]);
 
   scene('5:1-27', 'ruins', { light: 'dusk>day', props: 'fire@180,s=.6,out=0.95 wheat@240,n=3,in=2.95', cast: 'joba@0,sit eliphaz@-110 bildad@-180,sit zophar@130,sit', rain: k => seg(k, .9, 1.3) - seg(k, 1.8, 2.2) }, [
     ['eliphaz', 'Man is born to trouble, as surely as sparks fly upward.', 'आगोका झिल्का माथि उडेजस्तै मानिस दुःखका निम्ति जन्मन्छ।'],
@@ -59,15 +60,17 @@ part('Words on the ash heap', 'खरानीको थुप्रोमा �
     ['eliphaz', 'Happy is the one whom God corrects. He wounds, and he binds up. His hands hurt, and his hands heal.', 'परमेश्वरले सुधार्नुहुने मानिस धन्यको हो। उहाँले घाउ लगाउनुहुन्छ, र पट्टी बाँध्नुहुन्छ। उहाँका हातले चोट दिन्छन्, र उहाँकै हातले निको पार्छन्।'],
     ['eliphaz', 'You will come to your grave in a full old age, like sheaves brought in at harvest. We have studied it, and it is true.', 'कटनीमा बिटा ल्याइएजस्तै तिमी पूरा बुढेसकालमा चिहानमा जानेछौ। हामीले यो खोजेका छौँ, र यो साँचो हो।']]);
 
-  scene('6:1-30', 'wild', { light: 'day>gold', props: 'scales@-220,y=700,s=.9,out=0.95 camel@240,n=3,s=.8,in=1.95', cast: 'joba@0,sit eliphaz@-110 bildad@-180,sit zophar@130,sit' }, [
+  scene('6:1-30', 'wild', { light: 'day>gold', props: 'scales@-220,y=700,s=.9,out=1.95 camel@240,n=3,s=.8,in=2.95', cast: 'joba@0,sit eliphaz@-110 bildad@-180,sit zophar@130,sit' }, [
     ['joba', 'If my trouble could be weighed, it would be heavier than the sand of the seas. That is why my words are wild.', 'मेरो दुःख तौलन सकिने भए, त्यो समुद्रको बालुवाभन्दा गह्रौँ हुनेथियो। त्यसैले मेरा कुरा बेठेगानका छन्।'],
+    ['joba', 'I wish God would crush me, and have done with it. Is my strength the strength of stones? Is my body made of bronze?', 'परमेश्वरले मलाई कुल्चेर सिध्याइदिनुभए हुन्थ्यो। के मेरो बल ढुङ्गाको बल हो? के मेरो शरीर काँसाले बनेको हो?'],
     ['joba', 'A friend should be kind to a man in despair, even one who has lost the fear of God.', 'निराश मानिसप्रति साथी दयालु हुनुपर्छ, परमेश्वरको डर गुमाएकोप्रति पनि।'],
     ['joba', 'But you are like a stream that is full in winter, and dries up in the heat. The caravans turn aside to it, and go on into the waste, and die.', 'तर तिमीहरू हिउँदमा भरिने र गर्मीमा सुक्ने खोलाजस्तै छौ। यात्री टोलीहरू त्यतातिर मोडिन्छन्, र उजाडमा पुगेर मर्छन्।'],
     ['joba', 'Did I ever ask you for a gift? Teach me, and I will be quiet. Show me where I was wrong.', 'के मैले तिमीहरूसँग कहिल्यै उपहार मागेँ? मलाई सिकाओ, र म चुप लाग्नेछु। म कहाँ गलत थिएँ, देखाइदेओ।']]);
 
-  scene('7:1-21', 'ruins', { light: 'gold>night', props: 'loom@220,in=0.95,out=1.95', cast: 'joba@0,sit eliphaz@-110,sit bildad@-180,sit zophar@130,sit' }, [
+  scene('7:1-21', 'ruins', { light: 'gold>night', props: 'loom@220,in=0.95,out=2.95', cast: 'joba@0,sit eliphaz@-110,sit bildad@-180,sit zophar@130,sit' }, [
     ['joba', 'A man\'s life on earth is hard service. When I lie down I say, "When will it be morning?" and I toss about until dawn.', 'पृथ्वीमा मानिसको जीवन कठोर सेवा हो। सुत्दा म भन्छु, "बिहान कहिले होला?" र उज्यालो नहुन्जेल छटपटाउँछु।'],
     ['joba', 'My days are swifter than a weaver\'s shuttle, and come to an end without hope.', 'मेरा दिन जुलाहाको तुरीभन्दा छिटो जान्छन्, र आशाविना सकिन्छन्।'],
+    ['joba', 'Am I the sea, or a sea monster, that you set a guard over me? I hoped my bed would comfort me, and you frightened me with dreams.', 'के म समुद्र हुँ, वा समुद्रको दानव, कि तपाईंले ममाथि पहरा राख्नुहुन्छ? ओछ्यानले मलाई सान्त्वना देला भनी आशा गरेँ, र तपाईंले मलाई सपनाले डराउनुभयो।'],
     ['joba', 'God, what is man, that you think so much of him, and test him every moment?', 'हे परमेश्वर, मानिस के हो र तपाईं उसलाई यति महत्त्व दिनुहुन्छ, र हरेक पल जाँच्नुहुन्छ?'],
     ['joba', 'If I have sinned, what have I done to you, you who watch over men? Why have you made me your target?', 'मैले पाप गरेँ भने पनि, हे मानिसहरूका रखवाला, मैले तपाईंलाई के गरेँ? मलाई किन आफ्नो निसाना बनाउनुभयो?']]);
 
@@ -77,10 +80,11 @@ part('Words on the ash heap', 'खरानीको थुप्रोमा �
     ['bildad', 'Can reeds grow without water? So are all who forget God. What they trust in is a spider\'s web.', 'के पानीविना निगालो बढ्न सक्छ? परमेश्वरलाई बिर्सने सबै त्यस्तै हुन्। तिनीहरूले भरोसा गरेको कुरा माकुराको जालो हो।'],
     ['bildad', 'But God will not cast away a blameless man. He will yet fill your mouth with laughing.', 'तर परमेश्वरले निर्दोष मानिसलाई त्याग्नुहुन्न। उहाँले तिम्रो मुख फेरि हाँसोले भर्नुहुनेछ।']]);
 
-  scene('9:1-35', 'space', { light: 'night>night', cast: 'joba@0,sit', back: (k, t) => starry(t, 200, seg(k, .5, 1.4)) }, [
+  scene('9:1-35', 'space', { light: 'night>night', cast: 'joba@0,sit', back: (k, t) => starry(t, 200, seg(k, 0.5, 1.4)) }, [
     ['joba', 'I know it is so. But how can a man be right before God? If he argued with him, he could not answer once in a thousand times.', 'यो यस्तै हो भनी म जान्दछु। तर मानिस परमेश्वरको सामु कसरी धर्मी ठहरिन सक्छ? उहाँसँग बहस गरे, उसले हजारमा एउटा पनि जवाफ दिन सक्दैन।'],
     ['joba', 'He moves the mountains. He made the Bear, Orion and the Pleiades. He passes me by, and I do not see him.', 'उहाँले पहाडहरू सार्नुहुन्छ। उहाँले सप्तर्षि, मृगशिरा र किरकिटी बनाउनुभयो। उहाँ मेरो छेउबाट जानुहुन्छ, र म उहाँलाई देख्दिनँ।'],
     ['joba', 'It is all the same, I say. He destroys the good and the wicked together. If it is not he, then who is it?', 'म भन्छु, सबै एउटै हो। उहाँले असल र दुष्ट दुवैलाई नाश गर्नुहुन्छ। उहाँ होइन भने, को हो त?'],
+    ['joba', 'If I washed myself with snow, you would still push me into the mud.', 'मैले आफूलाई हिउँले धोए पनि तपाईंले मलाई हिलोमै डुबाउनुहुनेथियो।'],
     ['joba', 'There is no one between us, to lay his hand on us both.', 'हामी दुवैमाथि हात राख्ने, हाम्रो बीचमा कोही छैन।']]);
 
   scene('10:1-22', 'ruins', { light: 'night>dark', props: 'jar@180,y=712,in=0.95', cast: 'joba@0,pray eliphaz@-180,sit bildad@-110,sit zophar@130,sit' }, [
@@ -106,6 +110,7 @@ part('Though he slay me', 'उहाँले मलाई मारे पन�
   scene('13:1-28', 'ruins', { light: 'day>gold', cast: 'joba@0 zophar@110 eliphaz@-110 bildad@-180' }, [
     ['joba', 'I want to speak with God himself. You are doctors who cannot heal. If only you would be silent! That would be your wisdom.', 'म परमेश्वरसँगै बोल्न चाहन्छु। तिमीहरू निको पार्न नसक्ने वैद्य हौ। तिमीहरू चुप लागे हुन्थ्यो! त्यही तिमीहरूको बुद्धि हुनेथियो।'],
     ['joba', 'Will you tell lies for God? Will you take his side as if he needed it?', 'के तिमीहरू परमेश्वरका निम्ति झूट बोल्छौ? उहाँलाई खाँचो भएझैँ उहाँको पक्ष लिन्छौ?'],
+    ['joba', 'Your wise sayings are proverbs of ashes, and your walls are walls of clay.', 'तपाईंहरूका बुद्धिका भनाइ खरानीका उखान हुन्, र तपाईंहरूका पर्खाल माटाका पर्खाल।'],
     ['joba', 'Even if he kills me, I will hope in him. But I will defend my ways to his face.', 'उहाँले मलाई मार्नुभए पनि, म उहाँमा आशा राख्नेछु। तर म उहाँकै सामु आफ्ना चाल सही ठहराउनेछु।'],
     ['joba', 'How many are my sins? Why do you hide your face, and count me your enemy? Will you frighten a leaf that the wind is blowing?', 'मेरा पाप कति छन्? तपाईं किन आफ्नो मुख लुकाउनुहुन्छ, र मलाई आफ्नो शत्रु ठान्नुहुन्छ? के तपाईं बतासले उडाएको पातलाई तर्साउनुहुन्छ?']]);
 
@@ -113,6 +118,7 @@ part('Though he slay me', 'उहाँले मलाई मारे पन�
     ['joba', 'Man is born of woman, lives a few days, and is full of trouble. He comes up like a flower, and is cut down.', 'स्त्रीबाट जन्मेको मानिस थोरै दिन बाँच्छ, र दुःखले भरिएको हुन्छ। ऊ फूलझैँ आउँछ, र काटिन्छ।'],
     ['joba', 'There is hope for a tree. If it is cut down, at the scent of water it will bud again.', 'रूखका निम्ति आशा छ। त्यो काटियो भने पनि, पानीको गन्ध पाउनेबित्तिकै फेरि पालुवा हाल्छ।'],
     ['joba', 'But a man dies, and is gone. If he dies, will he live again?', 'तर मानिस मर्छ, र जान्छ। ऊ मर्यो भने, के फेरि जीवित हुनेछ?'],
+    ['joba', 'Water wears away the stones, and mountains crumble. So you wear away the hope of a man.', 'पानीले ढुङ्गा खियाउँछ, र पर्वतहरू भत्किन्छन्। त्यसै गरी तपाईंले मानिसको आशा खियाउनुहुन्छ।'],
     ['joba', 'If you would hide me in the grave until your anger is past, and set me a time, and remember me! You would call, and I would answer you.', 'आफ्नो रिस नमरुन्जेल तपाईं मलाई चिहानमा लुकाएर, समय तोकेर, मलाई सम्झनुभए हुन्थ्यो! तपाईं बोलाउनुहुनेथियो, र म जवाफ दिनेथिएँ।']]);
 
   scene('15:1-35', 'ruins', { light: 'night>dark', cast: 'joba@0,sit eliphaz@-110,mad bildad@-180,sit zophar@130,sit' }, [
@@ -154,6 +160,7 @@ part('I know that my Redeemer lives', 'मेरा उद्धारक जी
   scene('21:1-34', 'garden', { light: 'gold>day', props: 'cow@-240,n=2 harp@220,s=.8', cast: 'man5@130 boy@180,up girl@230,up joba@-60' }, [
     ['joba', 'Listen to me, and then go on mocking. Why do the wicked live, and grow old, and grow strong?', 'मेरो कुरा सुन, अनि खिसी गर्दै जाओ। दुष्टहरू किन बाँच्छन्, बूढा हुन्छन्, र बलिया हुँदै जान्छन्?'],
     ['joba', 'Their bulls never fail. Their children dance to the harp. They say to God, "Leave us alone," and they go down to the grave in peace.', 'तिनका साँढे कहिल्यै असफल हुँदैनन्। तिनका छोराछोरी वीणाको तालमा नाच्छन्। तिनीहरू परमेश्वरलाई भन्छन्, "हामीलाई छोडिदिनुहोस्," र शान्तिसाथ चिहानमा जान्छन्।'],
+    ['joba', 'How often is their lamp really put out? You say, "God keeps the punishment for his children." Let him pay himself, so that he knows!', 'तिनीहरूको बत्ती साँच्चै कति पटक निभ्छ? तपाईंहरू भन्नुहुन्छ, "परमेश्वरले दण्ड उसका छोराछोरीका निम्ति राख्नुहुन्छ।" उसैले तिरोस्, र थाहा पाओस्!'],
     ['joba', 'One man dies full of health, another dies bitter and has never tasted good. They lie down alike in the dust.', 'एक जना स्वस्थ भएर मर्छ, अर्को तीतोपनमा मर्छ, र उसले कहिल्यै असल चाखेको हुँदैन। धूलोमा तिनीहरू उस्तै गरी पल्टन्छन्।'],
     ['joba', 'Ask any traveller, and he will tell you. So how can you comfort me with empty words?', 'कुनै यात्रीलाई सोध, र उसले तिमीहरूलाई भन्नेछ। अनि तिमीहरू खोक्रा कुराले मलाई कसरी सान्त्वना दिन सक्छौ?']]);
 
@@ -162,9 +169,10 @@ part('I know that my Redeemer lives', 'मेरा उद्धारक जी
     ['eliphaz', 'You gave no water to the weary. You held back bread from the hungry. You sent widows away with nothing.', 'तिमीले थाकेकालाई पानी दिएनौ। भोकालाई रोटी रोक्यौ। विधवाहरूलाई रित्तै पठायौ।'],
     ['eliphaz', 'Make friends with God, and be at peace. Lay your gold in the dust, and the Almighty will be your gold.', 'परमेश्वरसँग मित्रता गर, र शान्तिमा बस। आफ्नो सुन धूलोमा राख, र सर्वशक्तिमान् नै तिम्रो सुन हुनुहुनेछ।']]);
 
-  scene('23:1-17', 'wild', { light: 'dusk>dawn', props: 'gold@160,y=716,s=.8,in=1.95', cast: 'joba@0,mv=1>3:60' }, [
+  scene('23:1-17', 'wild', { light: 'dusk>dawn', props: 'gold@160,y=716,s=.8,in=2.95', cast: 'joba@0,mv=1>4:60' }, [
     ['joba', 'If only I knew where to find him! I would lay my case before him, and he would listen.', 'उहाँलाई कहाँ भेट्टाउने भनी थाहा भए हुन्थ्यो! म उहाँको सामु आफ्नो मुद्दा राख्नेथिएँ, र उहाँले सुन्नुहुनेथियो।'],
     ['joba', 'I go east, and he is not there. I go west, and I cannot see him.', 'म पूर्वतिर जान्छु, र उहाँ त्यहाँ हुनुहुन्न। म पश्चिमतिर जान्छु, र उहाँलाई देख्न सक्दिनँ।'],
+    ['joba', 'I have kept to his path. I have loved the words of his mouth more than my daily bread. But he does what he wants, and I am afraid.', 'म उहाँकै बाटोमा हिँडेको छु। मैले उहाँको मुखका वचनलाई दैनिक रोटीभन्दा बढी प्रेम गरेको छु। तर उहाँले जे चाहनुहुन्छ त्यही गर्नुहुन्छ, र म डराउँछु।'],
     ['joba', 'But he knows the way that I take. When he has tested me, I will come out like gold.', 'तर म जाने बाटो उहाँ जान्नुहुन्छ। उहाँले मलाई जाँच्नुभएपछि, म सुनझैँ निस्कनेछु।']]);
 
   scene('24:1-25', 'field', { light: 'dawn>dusk', props: 'sheaf@220,n=3 ox@-270', cast: 'servant@90 woman4@150,sad boy@190,sad joba@-60' }, [
@@ -204,12 +212,13 @@ part('Where is wisdom found?', 'बुद्धि कहाँ पाइन्�
     ['joba', 'I cry to you, God, and you do not answer. I wept for those in trouble. And when I looked for good, evil came.', 'म तपाईंलाई पुकार्छु, परमेश्वर, र तपाईं जवाफ दिनुहुन्न। दुःखमा परेकाहरूका निम्ति म रोएँ। अनि मैले असल खोज्दा, खराबी आयो।'],
     ['joba', 'I am a brother to jackals. My harp is turned to mourning.', 'म स्यालहरूको भाइ भएको छु। मेरो वीणा शोकमा फेरिएको छ।']]);
 
-  scene('31:1-40', 'ruins', { light: 'night>dawn', props: 'scales@-230,y=700,s=.9,in=0.95,out=2.95 scroll@200,y=620,in=4.95 thorns@250,in=5.95', cast: 'joba@0,up eliphaz@-110,sit bildad@-180,sit zophar@130,sit' }, [
+  scene('31:1-40', 'ruins', { light: 'night>dawn', props: 'scales@-230,y=700,s=.9,in=0.95,out=2.95 scroll@200,y=620,in=5.95 thorns@250,in=6.95', cast: 'joba@0,up eliphaz@-110,sit bildad@-180,sit zophar@130,sit' }, [
     ['Then Job swore an oath, and laid his whole life open.', 'त्यसपछि अय्यूबले शपथ खाए, र आफ्नो सारा जीवन खोलेर राखे।'],
     ['joba', 'I made a promise with my eyes, not to look at a young woman with desire. Let me be weighed in honest scales.', 'कुनै जवान स्त्रीलाई अभिलाषाले नहेर्ने भनी मैले आफ्ना आँखासँग वाचा गरेँ। म ठीक तराजुमा तौलिऊँ।'],
     ['joba', 'If I refused justice to my servant, man or woman, what would I do when God stands up? Did not he who made me in the womb make them too?', 'मैले आफ्नो दास वा दासीलाई न्याय दिन अस्वीकार गरेको भए, परमेश्वर खडा हुँदा म के गर्नेथिएँ? गर्भमा मलाई बनाउनुहुनेले नै के तिनीहरूलाई पनि बनाउनुभएको होइन र?'],
     ['joba', 'If I ate my bread alone, and the orphan had none of it. If I saw anyone without clothes, and did not warm them with the wool of my sheep.', 'मैले आफ्नो रोटी एकलै खाएँ, र अनाथले केही पाएन भने। लुगा नभएको कसैलाई देखेर मैले आफ्ना भेडाको ऊनले न्यानो पारिनँ भने।'],
     ['joba', 'If I made gold my hope. If I was glad when my enemy fell. If I hid my sin like Adam.', 'मैले सुनलाई आफ्नो आशा बनाएँ भने। आफ्नो शत्रु ढल्दा म खुसी भएँ भने। आदमझैँ मैले आफ्नो पाप लुकाएँ भने।'],
+    ['joba', 'No stranger ever had to sleep in the street. My door was open to everyone on the road.', 'कुनै परदेशीले कहिल्यै सडकमा सुत्नु परेन। बाटो हिँड्ने सबैका निम्ति मेरो ढोका खुला थियो।'],
     ['joba', 'If only someone would hear me! Here is my signature. Let the Almighty answer me!', 'कसैले मेरो कुरा सुनिदिए हुन्थ्यो! यो मेरो दस्तखत हो। सर्वशक्तिमान्ले मलाई जवाफ दिनुहोस्!'],
     ['joba', 'If my land cries out against me, let thorns grow instead of wheat.', 'मेरो भूमि मेरो विरुद्ध कराउँछ भने, गहुँको सट्टा काँढा उम्रून्।'],
     ['The words of Job are ended.', 'अय्यूबका कुरा सकिए।']]);
@@ -248,11 +257,14 @@ part('Out of the whirlwind', 'आँधीबाट', () => {
     ['lord', 'Have you ever told the morning to come, and shown the dawn its place?', 'के तैँले कहिल्यै बिहानलाई आउने आज्ञा दिएको छस्, र उज्यालोलाई त्यसको ठाउँ देखाएको छस्?']]);
 
   scene('38:16-21', 'under', { light: 'night>night', props: 'fish@200,n=4', cast: 'joba@0,kneel' }, [
-    ['lord', 'Have you walked at the bottom of the sea? Have the gates of death been shown to you?', 'के तँ समुद्रको पिँधमा हिँडेको छस्? के मृत्युका ढोकाहरू तँलाई देखाइएका छन्?']]);
+    ['lord', 'Have you walked at the bottom of the sea? Have the gates of death been shown to you?', 'के तँ समुद्रको पिँधमा हिँडेको छस्? के मृत्युका ढोकाहरू तँलाई देखाइएका छन्?'],
+    ['lord', 'Do you know how wide the earth is? Which is the way to the house of light, and where does darkness live?', 'पृथ्वी कति फराकिलो छ तँलाई थाहा छ? ज्योतिको घर जाने बाटो कुन हो, र अन्धकार कहाँ बस्छ?'],
+    ['lord', 'You must know, for you were born by then! The number of your days is so great.', 'तँलाई त थाहा हुनुपर्छ, किनभने तँ त्यतिबेला जन्मिसकेको थिइस्! तेरा दिनको सङ्ख्या यति धेरै छ।']]);
 
-  scene('38:22-38', 'mountain', { light: 'storm>night', props: 'snow@0,out=.95 lightning@230,in=1.95', cast: 'joba@0,kneel', rain: k => seg(k, .9, 1.3) - seg(k, 1.7, 2), back: (k, t) => { starry(t, 160, seg(k, 1.7, 2.4)); } }, [
+  scene('38:22-38', 'mountain', { light: 'storm>night', props: 'snow@0,out=0.95 lightning@230,in=2.95', cast: 'joba@0,kneel', rain: k => seg(k, 0.9, 1.3) - seg(k, 1.7, 3), back: (k, t) => { starry(t, 160, seg(k, 1.7, 3.4)); } }, [
     ['lord', 'Have you seen the storehouses of the snow, and the hail?', 'के तैँले हिउँका भण्डार र असिनाका भण्डार देखेको छस्?'],
     ['lord', 'Who cuts a channel for the rain, to water a land where no one lives, and make the grass grow there?', 'कोही नबस्ने भूमिलाई भिजाउन र त्यहाँ घाँस उमार्न, वर्षाका निम्ति कसले नहर काट्छ?'],
+    ['lord', 'Has the rain a father? Who gave birth to the drops of dew, and the ice, and the frost of heaven?', 'के पानीको बुबा छ? शीतका थोपा, हिउँ, र आकाशको तुसारोलाई कसले जन्म दियो?'],
     ['lord', 'Can you tie the cords of the Pleiades, or loosen Orion\'s belt? Can you call to the lightning, and it says to you, "Here we are"?', 'के तैँले किरकिटीलाई बाँध्न, वा मृगशिराको पेटी फुकाल्न सक्छस्? के तैँले बिजुलीलाई बोलाउन सक्छस्, र त्यसले तँलाई "हामी यहाँ छौँ" भन्छ?']]);
 
   scene('38:39-41,39:1-12', 'wild', { light: 'dawn>day', props: 'lion@-220,out=1.95 raven@100,h=40,out=0.95 deer@200,n=2,in=0.95,out=2.95 donkey@-200,in=1.95 ox@250,in=2.95', cast: 'joba@0,kneel' }, [
@@ -273,14 +285,16 @@ part('Out of the whirlwind', 'आँधीबाट', () => {
     ['lord', 'Look at Behemoth, whom I made, as I made you. He eats grass like an ox, and his bones are like tubes of bronze.', 'बहेमोथलाई हेर्, जसलाई मैले तँलाई बनाएझैँ बनाएँ। त्यसले गोरुझैँ घाँस खान्छ, र त्यसका हाड काँसाका नलीजस्ता छन्।'],
     ['lord', 'He lies under the lotus plants, in the shade of the reeds. The river may rage, and he is not afraid.', 'त्यो कमलका बोटमुनि, निगालाको छायामा पल्टन्छ। नदी उर्लँदा पनि त्यो डराउँदैन।']]);
 
-  scene('41:1-34', 'sea', { light: 'day>storm', props: 'bigfish@140,s=1.1 fire@150,y=600,s=.5,in=0.95,out=1.95', cast: 'joba@-120,kneel,y=690' }, [
+  scene('41:1-34', 'sea', { light: 'day>storm', props: 'bigfish@140,s=1.1 fire@150,y=600,s=.5,in=0.95,out=2.95', cast: 'joba@-120,kneel,y=690' }, [
     ['lord', 'Can you catch Leviathan with a hook, or play with him as with a bird, or put him on a lead for your girls?', 'के तँ लिव्यातनलाई बल्छीले समात्न सक्छस्, वा चरासँग झैँ त्यससँग खेल्न, वा आफ्ना छोरीहरूका निम्ति डोरीले बाँध्न सक्छस्?'],
     ['lord', 'His back is made of rows of shields. His sneezing flashes light, and sparks leap from his mouth.', 'त्यसको ढाड ढालका लहरले बनेको छ। त्यसको हाच्छ्यूँले ज्योति चम्काउँछ, र मुखबाट झिल्काहरू निस्कन्छन्।'],
+    ['lord', 'Will he beg you for mercy? Will he make a promise to serve you? Lay a hand on him once. You will not do it again.', 'के त्यसले तँसँग दया माग्नेछ? के त्यसले तेरो सेवा गर्ने वाचा गर्नेछ? एक पटक त्यसलाई छोएर हेर्। फेरि छुनेछैनस्।'],
     ['lord', 'He makes the deep boil like a pot. On earth there is nothing like him, a creature without fear.', 'त्यसले गहिरो सागरलाई भाँडोझैँ उमाल्छ। पृथ्वीमा त्यसजस्तो केही छैन, डर नभएको प्राणी।'],
     ['lord', 'No one dares to wake him. Who then can stand before me? Everything under heaven is mine.', 'त्यसलाई ब्यूँझाउने साहस कसैले गर्दैन। त्यसो भए मेरो सामु को खडा हुन सक्छ? आकाशमुनिको सबै कुरा मेरै हो।']]);
 
-  scene('42:1-9', 'ruins', { light: 'storm>dawn', props: 'altar@220,s=.8,fire=1,in=3.95', cast: 'joba@0,kneel eliphaz@90,in=2.95,bow bildad@140,in=2.95,bow zophar@180,in=2.95,bow' }, [
+  scene('42:1-9', 'ruins', { light: 'storm>dawn', props: 'altar@220,s=.8,fire=1,in=4.95', cast: 'joba@0,kneel eliphaz@90,in=3.95,bow bildad@140,in=3.95,bow zophar@180,in=3.95,bow' }, [
     ['joba', 'I know that you can do everything. I spoke of things too wonderful for me, which I did not understand.', 'तपाईं सबै कुरा गर्न सक्नुहुन्छ भनी म जान्दछु। मैले आफूले नबुझेका, मेरा निम्ति अति अचम्मका कुरा बोलेँ।'],
+    ['joba', 'You asked, "Who is this that hides my plans without knowledge?" It was I.', 'तपाईंले सोध्नुभयो, "ज्ञानविना मेरो योजना ढाक्ने यो को हो?" त्यो म नै थिएँ।'],
     ['joba', 'I had heard of you with my ears, but now my eyes have seen you. I take it back, in dust and ashes.', 'मैले तपाईंको बारेमा कानले सुनेको थिएँ, तर अब मेरा आँखाले तपाईंलाई देखेका छन्। धूलो र खरानीमा म आफ्ना कुरा फिर्ता लिन्छु।'],
     ['God had not told him why. But God had come.', 'परमेश्वरले उनलाई किन भनी बताउनुभएन। तर परमेश्वर आउनुभयो।'],
     ['lord', 'Eliphaz, I am angry with you and your two friends. You have not spoken rightly of me, as my servant Job has.', 'एलीपज, म तँ र तेरा दुई साथीसँग रिसाएको छु। मेरो दास अय्यूबले झैँ तिमीहरूले मेरो विषयमा ठीक बोलेनौ।'],

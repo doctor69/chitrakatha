@@ -2,10 +2,11 @@
 people({ rehoboam: { like: 'king', name: ['Rehoboam', 'रहबाम'], beard: null, mantle: '#7A3A5A' }, shemaiah: { like: 'prophet', name: ['Shemaiah', 'शमायाह'] }, abijah: { like: 'king', name: ['Abijah', 'अबिया'], mantle: '#4A5A8A' }, asa: { like: 'king', name: ['Asa', 'आसा'], mantle: '#3A6A4A' }, hanani: { like: 'prophet', name: ['Hanani', 'हनानी'] }, jehoshaphat: { like: 'king', name: ['Jehoshaphat', 'यहोशापात'], mantle: '#3A5AA8' }, jahaziel: { like: 'levite', name: ['Jahaziel', 'यहासेल'] }, joashk: { like: 'king', name: ['Joash', 'योआश'], beard: null, mantle: '#6A5A2E' }, zechariah: { like: 'priest', name: ['Zechariah', 'जकरिया'] }, uzziah: { like: 'king', name: ['Uzziah', 'उज्जियाह'], mantle: '#8A4A2E' }, oded: { like: 'prophet', name: ['Oded', 'ओदेद'] }, manasseh: { like: 'king', name: ['Manasseh', 'मनश्शे'], mantle: '#4A2E4A' } });
 
 part('The cloud in the house', 'भवनमा बादल', () => {
-  scene('1:1-17', 'tentin', { light: 'night>dawn', props: 'light@30,s=1.3,out=3 gold@-160,y=716,s=.8,in=3.95 horse@250,s=.9,in=3.95', cast: 'solomon@0' }, [
+  scene('1:1-17', 'tentin', { light: 'night>dawn', props: 'light@30,s=1.3,out=4 gold@-160,y=716,s=.8,in=4.95 horse@250,s=.9,in=4.95', cast: 'solomon@0' }, [
     ['Solomon went up to Gibeon, where the old tent of Moses still stood, and offered a thousand burnt offerings on the bronze altar.', 'सोलोमन गिबोनमा गए, जहाँ मोशाको पुरानो पाल अझै थियो, र काँसाको वेदीमा हजार होमबलि चढाए।'],
     ['god', 'Ask. What shall I give you?', 'माग्। म तँलाई के दिऊँ?'],
     ['solomon', 'You have made me king over a people as many as the dust of the earth. Give me wisdom and knowledge, for who can judge this great people of yours?', 'तपाईंले मलाई पृथ्वीको धूलोझैँ धेरै मानिसमाथि राजा बनाउनुभयो। मलाई बुद्धि र ज्ञान दिनुहोस्, किनभने तपाईंका यी महान् मानिसको न्याय कसले गर्न सक्छ?'],
+    ['god', 'You did not ask for riches, or long life, or the death of those who hate you. Wisdom is yours, and riches too, such as no king had before you.', 'तैँले धन, लामो आयु, वा तँलाई घृणा गर्नेको मृत्यु मागिनस्। बुद्धि तेरो भयो, र तँभन्दा अघिका कुनै राजाले नपाएको धन पनि।'],
     ['God gave him that, and riches too. Chariots came from Egypt, and silver was as common in Jerusalem as stones.', 'परमेश्वरले उनलाई त्यो दिनुभयो, र धन पनि। मिश्रबाट रथहरू आए, र यरूशलेममा चाँदी ढुङ्गाझैँ साधारण भयो।']]);
 
   scene('2:1-18', 'hall', { light: 'day>gold', props: 'throne@190 cedar@-300,s=.9,in=2.95', cast: 'solomon@120 messenger@-20 hiram@-110,in=1.95' }, [
@@ -30,6 +31,7 @@ part('The cloud in the house', 'भवनमा बादल', () => {
 
   scene('6:1-42', 'temple', { light: 'heaven>gold', props: 'altar@-230,s=1 crowd@340,kind=folk,n=16 crowd@-360,kind=folk,n=12', cast: 'solomon@0,pray' }, [
     ['He stood on a bronze platform, then knelt before all the people, and spread out his hands to heaven.', 'उनी काँसाको मञ्चमा उभिए, र सबै मानिसको सामु घुँडा टेके, र स्वर्गतिर आफ्ना हात पसारे।'],
+    ['solomon', 'LORD, there is no God like you in heaven or on earth. You keep your promises to those who walk with you with all their heart.', 'हे परमप्रभु, स्वर्ग वा पृथ्वीमा तपाईंजस्तो परमेश्वर कोही छैन। सम्पूर्ण मनले तपाईंसँग हिँड्नेहरूसँग तपाईं आफ्ना वाचा पूरा गर्नुहुन्छ।'],
     ['solomon', 'Will God really live with people on earth? Hear from heaven when we pray toward this place, and forgive.', 'के परमेश्वर साँच्चै पृथ्वीमा मानिसहरूसँग बस्नुहुन्छ? हामीले यस ठाउँतिर प्रार्थना गर्दा स्वर्गबाट सुन्नुहोस्, र क्षमा गर्नुहोस्।'],
     ['solomon', 'When the heavens are shut and there is no rain, when there is hunger or sickness, hear anyone who knows the trouble of his own heart.', 'आकाश बन्द भई वर्षा नहुँदा, अनिकाल वा रोग हुँदा, आफ्नो मनको कष्ट जान्ने जोसुकैको प्रार्थना सुन्नुहोस्।'],
     ['solomon', 'Hear the stranger too, and hear us if we are carried away, for there is no one who does not sin.', 'बिरानालाई पनि सुन्नुहोस्, र हामी लगिए भने हामीलाई सुन्नुहोस्, किनभने पाप नगर्ने कोही छैन।'],
@@ -52,8 +54,9 @@ part('The cloud in the house', 'भवनमा बादल', () => {
 });
 
 part('The eyes of the LORD', 'परमप्रभुका आँखा', () => {
-  scene('10:1-19', 'gate', { light: 'day>dusk', cast: 'rehoboam@60 old@150,out=2.95 man3@150,in=1.95 jeroboam@-60 man5@-130,mad' }, [
+  scene('10:1-19', 'gate', { light: 'day>dusk', cast: 'rehoboam@60 old@150,out=3.95 man3@150,in=2.95 jeroboam@-60 man5@-130,mad' }, [
     ['jeroboam', 'Your father made our yoke heavy. Make it lighter, and we will serve you.', 'तपाईंका बुबाले हाम्रो जुवा गह्रौँ बनाउनुभयो। त्यो हलुका बनाइदिनुहोस्, र हामी तपाईंको सेवा गर्नेछौँ।'],
+    ['rehoboam', 'Come back to me in three days.', 'तीन दिनपछि मकहाँ फर्केर आओ।'],
     ['"If you are kind to these people," said the old men, "they will be yours for ever." He asked the young men he had grown up with.', '"तपाईं यी मानिसहरूप्रति दयालु हुनुभयो भने," वृद्धहरूले भने, "तिनीहरू सदा तपाईंका हुनेछन्।" उनले आफूसँगै हुर्केका जवानहरूलाई सोधे।'],
     ['rehoboam', 'My father beat you with whips. I will beat you with scorpions.', 'मेरा बुबाले तिमीहरूलाई कोर्राले पिट्नुभयो। म बिच्छीले पिट्नेछु।'],
     ['"What share have we in David? To your tents, Israel!" Ten tribes walked away. He sent the master of the forced labour after them, and they killed him.', '"दाऊदमा हाम्रो के भाग छ? हे इस्राएल, आ-आफ्ना पालमा!" दश कुल छोडेर गए। उनले बेगारका मुखियालाई तिनको पछि पठाए, र तिनीहरूले उनलाई मारे।']]);
@@ -64,25 +67,29 @@ part('The eyes of the LORD', 'परमप्रभुका आँखा', () =
     ['He had eighteen wives and eighty-eight children. For three years all went well.', 'उनका अठार पत्नी र अठासी सन्तान थिए। तीन वर्षसम्म सबै राम्रो भयो।'],
     ['When he was strong he forgot the LORD. Then Shishak of Egypt came with twelve hundred chariots.', 'बलियो भएपछि उनले परमप्रभुलाई बिर्से। त्यसपछि मिश्रका शीशक बाह्र सय रथ लिएर आए।'],
     ['shemaiah', 'You have left me, so I have left you, says the LORD.', 'तिमीहरूले मलाई छोड्यौ, यसैले मैले तिमीहरूलाई छोडेको छु, परमप्रभु भन्नुहुन्छ।'],
-    ['"The LORD is right," said the king, and humbled himself. The city was spared, but Shishak took the gold shields, and Rehoboam made bronze ones.', '"परमप्रभु ठीक हुनुहुन्छ," राजाले भने, र नम्र भए। सहर जोगियो, तर शीशकले सुनका ढाल लगे, र रहबामले काँसाका बनाए।']]);
+    ['"The LORD is right," said the king, and humbled himself. The city was spared, but Shishak took the gold shields, and Rehoboam made bronze ones.', '"परमप्रभु ठीक हुनुहुन्छ," राजाले भने, र नम्र भए। सहर जोगियो, तर शीशकले सुनका ढाल लगे, र रहबामले काँसाका बनाए।'],
+    ['He did wrong, the book says, because he never set his heart to look for the LORD.', 'उनले खराब गरे, पुस्तक भन्छ, किनभने परमप्रभुलाई खोज्न उनले कहिल्यै मन लगाएनन्।']]);
 
-  scene('13:1-22', 'battle', { light: 'dawn>day', props: 'trumpet@-120,y=560,s=1.2,in=2.95', cast: 'abijah@-40,up priest@-110,in=2.95', enemy: 'folk', us: 'israel' }, [
+  scene('13:1-22', 'battle', { light: 'dawn>day', props: 'trumpet@-120,y=560,s=1.2,in=3.95', cast: 'abijah@-40,up priest@-110,in=3.95', enemy: 'folk', us: 'israel' }, [
     ['King Abijah climbed a hill with four hundred thousand men, and Jeroboam stood against him with eight hundred thousand.', 'राजा अबिया चार लाख मानिससँग डाँडामा उक्ले, र यारोबाम आठ लाखसँग उनको विरुद्ध उभिए।'],
     ['abijah', 'You have your golden calves. We have the LORD, and he has not left us. God himself is at our head.', 'तिमीहरूसँग तिमीहरूका सुनका बाछा छन्। हामीसँग परमप्रभु हुनुहुन्छ, र उहाँले हामीलाई छोड्नुभएको छैन। परमेश्वर आफै हाम्रो अगि हुनुहुन्छ।'],
+    ['abijah', 'You drove out the priests of the LORD, and now anyone who comes with a young bull can be a priest of what is no god.', 'तिमीहरूले परमप्रभुका पुजारीहरूलाई धपायौ, र अहिले बाछो लिएर आउने जोसुकै ईश्वर नै नभएकाको पुजारी हुन सक्छ।'],
     ['abijah', 'People of Israel, do not fight the God of your fathers!', 'हे इस्राएलका मानिसहरू, आफ्ना पुर्खाका परमेश्वरसँग नलड!'],
     ['While he spoke, they laid an ambush behind him. The priests blew the trumpets, the men of Judah shouted, and the north was broken.', 'उनी बोल्दै गर्दा तिनीहरूले उनको पछाडि मानिस लुकाए। पुजारीहरूले तुरही फुके, यहूदाका मानिसहरू कराए, र उत्तर हार्यो।']]);
 
-  scene('14:1-15,15:1-19', 'hills', { light: 'dawn>gold', props: 'idol@160,s=.9,in=3.95,out=4.95 fire@160,s=1,in=4.5 trumpet@220,y=560,s=1.1,in=4.95 crowd@340,kind=host,n=14,in=.95,out=2.95', cast: 'asa@0 prophet@-100,in=2.95' }, [
+  scene('14:1-15,15:1-19', 'hills', { light: 'dawn>gold', props: 'idol@160,s=.9,in=4.95,out=5.95 fire@160,s=1,in=5.5 trumpet@220,y=560,s=1.1,in=5.95 crowd@340,kind=host,n=14,in=0.95,out=2.95', cast: 'asa@0 prophet@-100,in=2.95' }, [
     ['For ten years King Asa had peace. He built walls and towers, and told the people to seek the LORD.', 'राजा आसाले दश वर्ष शान्ति पाए। उनले पर्खाल र धरहरा बनाए, र मानिसहरूलाई परमप्रभुको खोजी गर्न भने।'],
     ['Then Zerah the Cushite came with a million men and three hundred chariots.', 'त्यसपछि कूशी जेरह दश लाख मानिस र तीन सय रथ लिएर आए।'],
     ['asa', 'LORD, there is no one like you to help the weak against the strong. Help us, for we lean on you!', 'हे परमप्रभु, बलियाको विरुद्ध कमजोरलाई सहायता गर्ने तपाईंजस्तो कोही छैन। हामीलाई सहायता गर्नुहोस्, किनभने हामी तपाईंमाथि भर पर्छौँ!'],
     ['"The LORD is with you while you are with him," said the prophet Azariah. "Be strong, for your work will be rewarded."', '"तिमीहरू उहाँसँग हुन्जेल परमप्रभु तिमीहरूसँग हुनुहुन्छ," अगमवक्ता अजर्याहले भने। "बलियो होओ, किनभने तिमीहरूको कामको इनाम हुनेछ।"'],
+    ['People came to him from Ephraim and Manasseh too, when they saw that God was with him.', 'परमेश्वर आसासँग हुनुहुन्छ भन्ने देखेर एफ्राइम र मनश्शेबाट पनि मानिसहरू उनीकहाँ आए।'],
     ['Asa threw out the idols, even the one his own grandmother had made, and burned it by the brook.', 'आसाले मूर्तिहरू फाले, आफ्नै हजुरआमाले बनाएकी समेत, र खोलाको छेउमा त्यसलाई जलाए।'],
     ['All Judah swore with a shout to seek the LORD with all their heart. They found him, and he gave them rest.', 'सारा यहूदाले ठूलो सोरमा, सारा हृदयले परमप्रभुलाई खोज्ने शपथ खायो। तिनीहरूले उहाँलाई भेट्टाए, र उहाँले तिनीहरूलाई विश्राम दिनुभयो।']]);
 
-  scene('16:1-14', 'hall', { light: 'dusk>dark', props: 'throne@160 gold@-60,y=716,s=.8,out=1.95', cast: 'asa@90,mad,hair=#C8C0B4,beard=#C8C0B4 hanani@-60,in=.95,out=3.95 messenger@-120,out=.95' }, [
+  scene('16:1-14', 'hall', { light: 'dusk>dark', props: 'throne@160 gold@-60,y=716,s=.8,out=2.95', cast: 'asa@90,mad,hair=#C8C0B4,beard=#C8C0B4 hanani@-60,in=0.95,out=4.95 messenger@-120,out=0.95' }, [
     ['Near the end, when Israel built a wall against him, Asa sent the temple\'s silver to Aram to buy help.', 'अन्त्यतिर, इस्राएलले उनको विरुद्ध पर्खाल बनाउँदा, आसाले सहायता किन्न मन्दिरको चाँदी अराममा पठाए।'],
     ['hanani', 'The eyes of the LORD run over all the earth, to strengthen those whose hearts are his. You have been foolish.', 'आफ्नो हृदय उहाँमा लगाउनेहरूलाई बलियो बनाउन परमप्रभुका आँखा सारा पृथ्वीमा घुम्छन्। तपाईंले मूर्ख काम गर्नुभयो।'],
+    ['hanani', 'Was not the army of Cush huge, with its chariots? You leaned on the LORD then, and he gave it into your hand.', 'रथहरूसहितको कूशको सेना के विशाल थिएन? त्यस बेला तपाईंले परमप्रभुमाथि भर पर्नुभयो, र उहाँले त्यो तपाईंको हातमा दिनुभयो।'],
     ['The king was furious, and put the seer in the stocks.', 'राजा साह्रै रिसाए, र दर्शीलाई ठिँगुरोमा हाले।'],
     ['His feet were diseased in his old age, and even then he asked only the doctors, and not the LORD. They laid him in a bed of spices, and lit a great fire for him.', 'वृद्ध उमेरमा उनका खुट्टामा रोग लाग्यो, र त्यस बेला पनि उनले वैद्यहरूलाई मात्र सोधे, परमप्रभुलाई होइन। तिनीहरूले उनलाई मसलाको ओछ्यानमा राखे, र उनका निम्ति ठूलो आगो बाले।'], .6]);
 });
@@ -93,9 +100,10 @@ part('The army that sang', 'गाउने सेना', () => {
     ['He sent teachers with the book of the law from town to town, through all Judah.', 'उनले व्यवस्थाको पुस्तकसँग शिक्षकहरूलाई सारा यहूदाका नगर-नगर पठाए।'],
     ['The kingdoms round about were afraid to fight him. Philistines brought him silver, and Arabs brought him seven thousand rams.', 'वरिपरिका राज्यहरू उनीसँग लड्न डराए। पलिश्तीहरूले उनलाई चाँदी ल्याए, र अरबीहरूले सात हजार भेडा।']]);
 
-  scene('18:1-34', 'gate', { light: 'day>dusk', props: 'throne@110,s=.9,out=3.95 throne@190,s=.9,out=3.95 chariot@150,s=1,in=3.95', cast: 'ahab@110,sit,y=676,out=3.95 jehoshaphat@190,sit,y=676,out=3.95 prophet@-180,up,out=3.95 micaiah@-40,in=1.95,out=3.95 jehoshaphat@90,id=j2,in=3.95,up' }, [
+  scene('18:1-34', 'gate', { light: 'day>dusk', props: 'throne@110,s=.9,out=4.95 throne@190,s=.9,out=4.95 chariot@150,s=1,in=4.95', cast: 'ahab@110,sit,y=676,out=4.95 jehoshaphat@190,sit,y=676,out=4.95 prophet@-180,up,out=4.95 micaiah@-40,in=2.95,out=4.95 jehoshaphat@90,id=j2,in=4.95,up' }, [
     ['He made one friend he should not have made. His son married Ahab\'s daughter, and Ahab asked him to go to war.', 'उनले एउटा मित्र बनाए, जो बनाउनु हुँदैनथ्यो। उनका छोराले आहाबकी छोरीसँग विवाह गरे, र आहाबले उनलाई युद्धमा जान भने।'],
     ['Four hundred prophets said, "Go, and win." Jehoshaphat asked for one more.', 'चार सय अगमवक्ताले भने, "जानुहोस्, र जित्नुहोस्।" यहोशापातले अर्को एक जना मागे।'],
+    ['ahab', 'There is one man left, but I hate him. He never says anything good about me. It is Micaiah.', 'एक जना बाँकी छ, तर म उसलाई घृणा गर्छु। उसले मेरो विषयमा कहिल्यै राम्रो भन्दैन। ऊ मीकाया हो।'],
     ['micaiah', 'I saw Israel scattered like sheep without a shepherd.', 'मैले इस्राएललाई गोठालो नभएका भेडाझैँ छरिएको देखेँ।'],
     ['Zedekiah struck him on the cheek, and Ahab had him locked away with bread and water.', 'सिदकियाहले उनको गालामा हिर्काए, र आहाबले उनलाई रोटी र पानीमा थुनाए।'],
     ['In the battle only Jehoshaphat wore his royal robes, and the whole army came at him. He cried out, and the LORD helped him. Ahab died at sunset.', 'युद्धमा यहोशापातले मात्र राजकीय पोशाक लगाएका थिए, र सारा सेना उनीमाथि आयो। उनले पुकारे, र परमप्रभुले उनलाई सहायता गर्नुभयो। आहाब घाम अस्ताउँदा मरे।']]);
@@ -105,11 +113,13 @@ part('The army that sang', 'गाउने सेना', () => {
     ['He went out among his people, from Beersheba to the hills of Ephraim, and brought them back to God.', 'उनी बेर्शेबादेखि एफ्राइमका डाँडासम्म आफ्ना मानिसहरूका बीचमा गए, र तिनीहरूलाई परमेश्वरकहाँ फर्काए।'],
     ['jehoshaphat', 'Judges, take care what you do. You do not judge for people but for the LORD, and he takes no bribes.', 'हे न्यायाधीशहरू, के गर्दै छौ, होसियार होओ। तिमीहरू मानिसका निम्ति होइन, परमप्रभुका निम्ति न्याय गर्छौ, र उहाँले घूस लिनुहुन्न।']]);
 
-  scene('20:1-37', 'hills', { light: 'dusk>gold', props: 'crowd@-330,kind=folk,n=14 harp@60,s=.9,in=4.95 gold@250,y=716,s=.9,in=6.95', cast: 'jehoshaphat@-60 jahaziel@40,in=2.95,up levite@110,in=4.95,up levite@170,in=4.95,up' }, [
+  scene('20:1-37', 'hills', { light: 'dusk>gold', props: 'crowd@-330,kind=folk,n=14 harp@60,s=.9,in=6.95 gold@250,y=716,s=.9,in=8.95', cast: 'jehoshaphat@-60 jahaziel@40,in=3.95,up levite@110,in=6.95,up levite@170,in=6.95,up' }, [
     ['A vast army came from Moab and Ammon. Jehoshaphat was afraid, and called all Judah to fast. They stood before the temple with their little ones, their wives and their children.', 'मोआब र अम्मोनबाट ठूलो सेना आयो। यहोशापात डराए, र सारा यहूदालाई उपवास बस्न बोलाए। तिनीहरू आफ्ना साना बालबालिका, पत्नी र सन्तानसँग मन्दिरको सामु उभिए।'],
+    ['jehoshaphat', 'If disaster comes on us, sword or sickness or hunger, we will stand before this house and cry to you, and you will hear us.', 'तरवार, रोग वा भोकमरी, जुनै विपत्ति हामीमाथि आए पनि, हामी यस भवनको सामु उभिएर तपाईंलाई पुकार्नेछौँ, र तपाईंले हाम्रो कुरा सुन्नुहुनेछ।'],
     ['jehoshaphat', 'Are you not God in heaven? No one can stand against you.', 'के तपाईं स्वर्गका परमेश्वर हुनुहुन्न? तपाईंको विरुद्ध कोही टिक्न सक्दैन।'],
     ['jehoshaphat', 'We have no power against this great crowd. We do not know what to do, but our eyes are on you.', 'यो ठूलो भीडको विरुद्ध हामीसँग बल छैन। के गर्ने हामीलाई थाहा छैन, तर हाम्रा आँखा तपाईंमाथि छन्।'],
     ['jahaziel', 'Do not be afraid. The battle is not yours, but God\'s. Stand still, and see.', 'नडराओ। युद्ध तिमीहरूको होइन, परमेश्वरको हो। चुपचाप उभिएर हेर।'],
+    ['The king bowed with his face to the ground, and all Judah with him. And the Levites stood up to praise God with a very loud voice.', 'राजा भुइँसम्म निहुरे, र सारा यहूदा उनीसँगै। र लेवीहरू ठूलो स्वरले परमेश्वरको प्रशंसा गर्न उठे।'],
     ['jehoshaphat', 'Believe in the LORD your God, and you will stand firm.', 'परमप्रभु आफ्ना परमेश्वरमा विश्वास गर, र तिमीहरू दह्रो रहनेछौ।'],
     ['In the morning he put the singers in front of the army. "Give thanks to the LORD, for his love goes on for ever!"', 'बिहान उनले गायकहरूलाई सेनाको अगि राखे। "परमप्रभुलाई धन्यवाद देओ, किनभने उहाँको प्रेम सदासर्वदा रहन्छ!"'],
     ['As they began to sing the enemies turned on one another, until none was left.', 'तिनीहरूले गाउन थाल्दा शत्रुहरू एक-अर्कासँगै लडे, र कोही बाँकी रहेन।'],
@@ -130,11 +140,12 @@ part('The boy in the temple', 'मन्दिरको बालक', () => {
     ['Then his mother Athaliah rose up and killed the whole royal family. But Jehosheba stole the baby Joash from among them, and hid him in a bedroom.', 'त्यसपछि उनकी आमा अतल्याह उठिन्, र सारा राजपरिवारलाई मारिन्। तर यहोशेबाले तिनीहरूका बीचबाट शिशु योआशलाई चोरेर लगिन्, र सुत्ने कोठामा लुकाइन्।'],
     ['For six years he lived in the house of God, while Athaliah ruled.', 'अतल्याहले राज्य गर्दा, छ वर्ष उनी परमेश्वरको भवनमा बसे।']]);
 
-  scene('23:1-21', 'temple', { light: 'dawn>gold', props: 'trumpet@-200,y=560,s=1.1,in=1.95', cast: 'jehoiada@-40 joashk@30 levite@100 soldier@-120 soldier@160,id=s2 athaliah@240,in=2.95,out=4,mad' }, [
+  scene('23:1-21', 'temple', { light: 'dawn>gold', props: 'trumpet@-200,y=560,s=1.1,in=1.95', cast: 'jehoiada@-40 joashk@30 levite@100 soldier@-120 soldier@160,id=s2 athaliah@240,in=2.95,out=5,mad' }, [
     ['In the seventh year the priest Jehoiada took courage. He set the Levites in a ring around the boy, each with his weapon in his hand.', 'सातौँ वर्षमा पुजारी यहोयादाले साहस गरे। उनले लेवीहरूलाई बालकको वरिपरि घेरा लगाएर राखे, हरेकको हातमा हतियार।'],
     ['jehoiada', 'Look, the king\'s son! He shall reign, as the LORD promised David.', 'हेर, राजाका छोरा! परमप्रभुले दाऊदलाई प्रतिज्ञा गर्नुभएझैँ उनैले राज्य गर्नेछन्।'],
     ['They put the crown on him, and gave him the law to hold. "Long live the king!"', 'तिनीहरूले उनलाई मुकुट लगाइदिए, र व्यवस्था समाउन दिए। "राजा चिरञ्जीवी रहून्!"'],
     ['athaliah', 'Treason! Treason!', 'राजद्रोह! राजद्रोह!'],
+    ['jehoiada', 'Bring her out between the ranks. Do not kill her in the house of the LORD.', 'उसलाई सिपाहीका पङ्क्तिबीचबाट बाहिर ल्याओ। परमप्रभुको भवनमा उसलाई नमार।'],
     ['She was killed at the horse gate, not in the house of God. And all the people of the land were glad, and the city was quiet.', 'उनी घोडा-ढोकामा मारिइन्, परमेश्वरको भवनमा होइन। अनि देशका सबै मानिस आनन्दित भए, र सहर शान्त भयो।']]);
 
   scene('24:1-27', 'temple', { light: 'gold>dark', props: 'chest@90,s=.9,in=.95,out=2.95 idol@200,s=.9,in=2.95 stones@-90,s=.4,in=4.5', cast: 'joashk@0,s=1.1,hat=crown jehoiada@-90,out=2.95 zechariah@-90,in=2.95,out=4.95,up man5@130,in=2.95,mad' }, [
@@ -148,12 +159,13 @@ part('The boy in the temple', 'मन्दिरको बालक', () => {
 });
 
 part('Proud hearts', 'घमण्डी हृदयहरू', () => {
-  scene('25:1-28', 'hills', { light: 'day>dusk', props: 'gold@130,y=716,s=.7,out=1.95 idol@200,s=.9,in=2.95 idol@260,s=.7,in=2.95', cast: 'king@0 prophet@-100,in=.95 israelite@90,out=1.95' }, [
+  scene('25:1-28', 'hills', { light: 'day>dusk', props: 'gold@130,y=716,s=.7,out=1.95 idol@200,s=.9,in=2.95 idol@260,s=.7,in=2.95', cast: 'king@0 prophet@-100,in=0.95 israelite@90,out=1.95' }, [
     ['Amaziah did right, but not with his whole heart. He hired a hundred thousand men of Israel for his war.', 'अमस्याहले ठीक काम गरे, तर सारा हृदयले होइन। उनले आफ्नो युद्धका निम्ति इस्राएलका एक लाख मानिस भाडामा लिए।'],
     ['"Send them home," said a man of God. "But what about the silver I paid?" "The LORD can give you much more than that."', '"तिनीहरूलाई घर पठाउनुहोस्," परमेश्वरका जनले भने। "तर मैले तिरेको चाँदी?" "परमप्रभुले तपाईंलाई त्यसभन्दा धेरै दिन सक्नुहुन्छ।"'],
     ['He sent them home, and won without them. It was a cruel victory.', 'उनले तिनीहरूलाई घर पठाए, र तिनीहरूविना जिते। त्यो क्रूर विजय थियो।'],
     ['Then he brought home the gods of the people he had beaten, and bowed to them.', 'त्यसपछि उनले आफूले हराएका मानिसहरूका देवता घर ल्याए, र तिनलाई निहुरे।'],
     ['prophet', 'Why ask gods who could not save their own people?', 'आफ्नै मानिसलाई बचाउन नसक्ने देवताहरूलाई किन सोध्नुहुन्छ?'],
+    ['He was warned, but he would not stop. So God left him to his own pride.', 'उनलाई चेतावनी दिइयो, तर उनी रोकिएनन्। त्यसैले परमेश्वरले उनलाई आफ्नै घमण्डमा छोडिदिनुभयो।'],
     ['"Who made you the king\'s adviser?" said Amaziah. He fought Israel, and lost, and fled, and was killed.', '"तिमीलाई कसले राजाको सल्लाहकार बनायो?" अमस्याहले भने। उनी इस्राएलसँग लडे, हारे, भागे, र मारिए।']]);
 
   scene('26:1-23,27:1-9', 'temple', { light: 'day>dusk', props: 'vine@-280,s=.9,out=2.95 goldaltar@130,s=.9,in=2.95 smoke@130,s=.5,in=2.95', cast: 'uzziah@40 priest@-80,in=3.95,mad priest@-130,id=p2,in=3.95,mad' }, [
@@ -175,16 +187,18 @@ part('Proud hearts', 'घमण्डी हृदयहरू', () => {
 });
 
 part('The doors opened again', 'ढोका फेरि खोलिए', () => {
-  scene('29:1-36', 'temple', { light: 'dawn>gold', props: 'altar@-230,s=1,fire=1,in=2.95 crowd@340,kind=folk,n=18,in=2.95 harp@160,s=.9,in=2.95 trumpet@240,y=560,s=1.1,in=2.95', cast: 'hezekiah@0 priest@-90 levite@100' }, [
+  scene('29:1-36', 'temple', { light: 'dawn>gold', props: 'altar@-230,s=1,fire=1,in=3.95 crowd@340,kind=folk,n=18,in=3.95 harp@160,s=.9,in=3.95 trumpet@240,y=560,s=1.1,in=3.95', cast: 'hezekiah@0 priest@-90 levite@100' }, [
     ['In the first month of his first year Hezekiah opened the doors of the temple, and mended them.', 'आफ्नो पहिलो वर्षको पहिलो महिनामा हिजकियाले मन्दिरका ढोका खोले, र मर्मत गरे।'],
     ['hezekiah', 'Our fathers turned their faces away, and put out the lamps. My sons, do not be idle now.', 'हाम्रा पुर्खाले आफ्ना मुख फर्काए, र बत्तीहरू निभाए। मेरा छोराहरू, अब अल्छी नगर।'],
+    ['hezekiah', 'I want to make a covenant with the LORD, the God of Israel, so that his anger may turn away from us.', 'म इस्राएलका परमप्रभु परमेश्वरसँग एउटा करार गर्न चाहन्छु, ताकि उहाँको रिस हामीबाट हटोस्।'],
     ['It took sixteen days to carry the rubbish down to the brook Kidron.', 'फोहोर किद्रोन खोलामा लैजान सोह्र दिन लाग्यो।'],
     ['Then the burnt offering began, and the song of the LORD began with it, with the trumpets and the harps of David, and everyone bowed until it was finished.', 'त्यसपछि होमबलि सुरु भयो, र त्यससँगै दाऊदका तुरही र वीणासहित परमप्रभुको गीत सुरु भयो, र त्यो नसकिउन्जेल सबै निहुरे।'],
     ['There were not enough priests for all that the people brought. It had all been done so suddenly, and they were glad.', 'मानिसहरूले ल्याएका सबैका निम्ति पुजारी पुगेनन्। सबै कुरा यति अचानक भएको थियो, र तिनीहरू आनन्दित थिए।']]);
 
-  scene('30:1-27', 'temple', { light: 'day>gold', props: 'crowd@340,kind=folk,n=18,in=1.95 lamb@-180,n=2,y=712,in=1.95', cast: 'hezekiah@0 messenger@80,out=1.95 messenger@140,id=m2,out=1.95 man4@90,in=1.95 woman4@140,in=1.95' }, [
+  scene('30:1-27', 'temple', { light: 'day>gold', props: 'crowd@340,kind=folk,n=18,in=2.95 lamb@-180,n=2,y=712,in=2.95', cast: 'hezekiah@0 messenger@80,out=2.95 messenger@140,id=m2,out=2.95 man4@90,in=2.95 woman4@140,in=2.95' }, [
     ['He sent runners through the north too, as far as Zebulun. "Come home to the LORD, and keep the Passover. He will not turn his face from you."', 'उनले उत्तरमा पनि, जबूलूनसम्मै, दूत पठाए। "परमप्रभुकहाँ घर फर्क, र निस्तार-चाड मनाओ। उहाँले तिमीहरूबाट मुख फर्काउनुहुनेछैन।"'],
     ['Many laughed at them. But some were humble, and came.', 'धेरैले तिनीहरूको हाँसो गरे। तर कोही नम्र भए, र आए।'],
+    ['hezekiah', 'Do not be stubborn like your fathers. If you come back, your children who were carried away will find mercy too.', 'आफ्ना पुर्खाझैँ हठी नहोओ। तिमीहरू फर्कियौ भने, कैद गरी लगिएका तिमीहरूका छोराछोरीले पनि दया पाउनेछन्।'],
     ['They ate the Passover without having made themselves clean, which was against the rule.', 'तिनीहरूले आफूलाई शुद्ध नपारी निस्तारको भोज खाए, जो नियमविरुद्ध थियो।'],
     ['hezekiah', 'May the LORD, who is good, forgive everyone who sets his heart to seek God, even if he is not clean by the rules.', 'परमेश्वरलाई खोज्न मन लगाउने हरेकलाई, ऊ नियमअनुसार शुद्ध नभए पनि, भलो परमप्रभुले क्षमा गरून्।'],
     ['And the LORD heard him, and healed the people. They kept seven days, and then seven more. There had been no such joy since Solomon.', 'अनि परमप्रभुले उनको कुरा सुन्नुभयो, र मानिसहरूलाई निको पार्नुभयो। तिनीहरूले सात दिन मनाए, र फेरि सात दिन। सोलोमनपछि यस्तो आनन्द भएको थिएन।']]);
@@ -195,19 +209,21 @@ part('The doors opened again', 'ढोका फेरि खोलिए', () =
     ['It was shared fairly with every priest and Levite, old and young, and with their little ones.', 'त्यो हरेक पुजारी र लेवी, वृद्ध र जवान, र तिनका साना बालबालिकासँग बराबरी बाँडियो।'],
     ['Whatever he began, he did with all his heart.', 'उनले जे सुरु गरे, सारा हृदयले गरे।']]);
 
-  scene('32:1-33', 'jerusalem', { light: 'dusk>dawn', props: 'well@220,s=1,out=1.95 crowd@340,kind=assyria,n=14,in=1.95,out=3.95', cast: 'hezekiah@-30 isaiah@70,in=2.95,pray man5@150,out=1.95 man2@-150' }, [
+  scene('32:1-33', 'jerusalem', { light: 'dusk>dawn', props: 'well@220,s=1,out=2.95 crowd@340,kind=assyria,n=14,in=2.95,out=4.95', cast: 'hezekiah@-30 isaiah@70,in=3.95,pray man5@150,out=2.95 man2@-150' }, [
     ['When Assyria came he stopped the springs outside the city, and cut a tunnel through the rock to bring the water in. People can still walk in it today.', 'अश्शूर आउँदा उनले सहरबाहिरका मूल बन्द गरे, र पानी भित्र ल्याउन चट्टानमा सुरुङ खने। आज पनि मानिसहरू त्यसभित्र हिँड्न सक्छन्।'],
     ['hezekiah', 'Be strong and brave. With him is an arm of flesh, but with us is the LORD our God.', 'बलियो र साहसी होओ। उनीसँग मासुको हात छ, तर हामीसँग परमप्रभु हाम्रा परमेश्वर हुनुहुन्छ।'],
+    ['sennacherib', 'What are you trusting in, that you sit there shut up in Jerusalem? No god of any nation could save his people from my hand!', 'यरूशलेममा थुनिएर बसिरहने तिमीहरू केमा भरोसा गर्छौ? कुनै जातिको देवताले आफ्ना मानिसलाई मेरो हातबाट बचाउन सकेन!', 'Sennacherib\'s men', 'सनहेरीबका मानिस'],
     ['The servants of Sennacherib shouted up at the wall in Hebrew, to frighten the people. They spoke of God as if he were one of the gods that hands have made.', 'सनहेरीबका सेवकहरूले मानिसहरूलाई डर देखाउन पर्खालतिर हिब्रूमा कराए। तिनीहरूले परमेश्वरको विषयमा हातले बनाएका देवताको झैँ कुरा गरे।'],
     ['The king and the prophet Isaiah prayed, and the LORD sent an angel, and the army was gone.', 'राजा र अगमवक्ता यशैयाले प्रार्थना गरे, र परमप्रभुले स्वर्गदूत पठाउनुभयो, र सेना सकियो।'],
     ['He was sick, and was healed, and then his heart grew proud, and he was sorry for it. He died with honour, and all Judah mourned.', 'उनी बिरामी भए, र निको भए, र त्यसपछि उनको हृदय घमण्डी भयो, र उनी त्यसमा पछुताए। उनी आदरसाथ मरे, र सारा यहूदाले शोक गर्यो।'], .6]);
 });
 
 part('The last kings', 'अन्तिम राजाहरू', () => {
-  scene('33:1-25', 'prison', { light: 'dark>dawn', props: 'idol@180,s=.9,out=1.95 chains@40,s=1,in=1.95,out=3.95', cast: 'manasseh@0' }, [
+  scene('33:1-25', 'prison', { light: 'dark>dawn', props: 'idol@180,s=.9,out=1.95 chains@40,s=1,in=1.95,out=4.95', cast: 'manasseh@0' }, [
     ['Manasseh did more evil than any king of Judah. He set an idol in the house of God, and burned his sons in the valley.', 'मनश्शेले यहूदाका कुनै पनि राजाभन्दा बढी खराबी गरे। उनले परमेश्वरको भवनमा मूर्ति राखे, र आफ्ना छोराहरूलाई उपत्यकामा जलाए।'],
     ['The LORD spoke to him, and he would not listen.', 'परमप्रभुले उनीसँग बोल्नुभयो, र उनले सुनेनन्।'],
     ['Then the Assyrians led him away with hooks and chains to Babylon. In his trouble he bowed very low before the God of his fathers, and prayed.', 'त्यसपछि अश्शूरीहरूले उनलाई बल्छी र साङ्लासहित बेबिलोन लगे। कष्टमा उनी आफ्ना पुर्खाका परमेश्वरको सामु साह्रै नम्र भए, र प्रार्थना गरे।'],
+    ['The book does not give his words. Later someone wrote a prayer and gave it his name, but it is not in this Bible.', 'पुस्तकले उनका शब्द बताउँदैन। पछि कसैले एउटा प्रार्थना लेखेर उनको नाम दियो, तर त्यो यस बाइबलमा छैन।'],
     ['And God heard him. He brought him back to Jerusalem, and Manasseh knew then that the LORD is God.', 'अनि परमेश्वरले उनको सुन्नुभयो। उहाँले उनलाई यरूशलेम फर्काउनुभयो, र तब मनश्शेले परमप्रभु नै परमेश्वर हुनुहुन्छ भनी जाने।'],
     ['He threw out the idols he had made. His son Amon did not humble himself like his father, and his servants killed him.', 'उनले आफूले बनाएका मूर्तिहरू फाले। उनका छोरा आमोन बुबाझैँ नम्र भएनन्, र उनका सेवकहरूले उनलाई मारे।']]);
 
@@ -219,11 +235,12 @@ part('The last kings', 'अन्तिम राजाहरू', () => {
     ['huldah', 'It will all come. But you wept, and I have heard you, says the LORD. Your eyes will not see it.', 'त्यो सबै आउनेछ। तर तिमी रोयौ, र मैले सुनेको छु, परमप्रभु भन्नुहुन्छ। तिम्रा आँखाले त्यो देख्नेछैनन्।'],
     ['He read the whole book aloud to the people, great and small, and they promised to keep it.', 'उनले पूरै पुस्तक ठूला र साना सबै मानिसलाई पढेर सुनाए, र तिनीहरूले त्यो पालन गर्ने वाचा गरे।']]);
 
-  scene('35:1-27', 'temple', { light: 'gold>dark', props: 'covenant@200,s=.8,out=1.95 lamb@-180,n=3,y=712,out=1.95 chariot@150,s=.9,in=2.95', cast: 'josiah@-30,out=4 priest@80,out=2.95 levite@130,out=2.95 jeremiah@60,in=3.95,sad woman4@-90,in=3.95,sad' }, [
+  scene('35:1-27', 'temple', { light: 'gold>dark', props: 'covenant@200,s=.8,out=1.95 lamb@-180,n=3,y=712,out=1.95 chariot@150,s=.9,in=2.95', cast: 'josiah@-30,out=5 priest@80,out=2.95 levite@130,out=2.95 jeremiah@60,in=4.95,sad woman4@-90,in=4.95,sad' }, [
     ['Josiah kept a Passover such as had not been kept since the days of Samuel. He gave thirty thousand lambs from his own flocks.', 'योशियाहले यस्तो निस्तार-चाड मनाए, जस्तो शमूएलको समयदेखि मनाइएको थिएन। उनले आफ्नै बगालबाट तीस हजार थुमा दिए।'],
     ['"Put the holy ark in its place," he said. "You need carry it no more."', '"पवित्र सन्दुक आफ्नो ठाउँमा राख," उनले भने। "तिमीहरूले अब त्यो बोक्नुपर्दैन।"'],
     ['Then Neco of Egypt marched north. "What have I to do with you, king of Judah? God has told me to hurry. Do not stand in God\'s way."', 'त्यसपछि मिश्रका नेको उत्तरतिर हिँडे। "हे यहूदाका राजा, तपाईंसँग मेरो के काम? परमेश्वरले मलाई हतार गर्न भन्नुभएको छ। परमेश्वरको बाटो नरोक्नुहोस्।"'],
     ['Josiah would not turn back. He disguised himself and fought on the plain of Megiddo, and the archers shot him.', 'योशियाह फर्केनन्। उनले भेष बदले र मगिद्दोको मैदानमा लडे, र धनुर्धारीहरूले उनलाई हाने।'],
+    ['"Take me away," he told his servants, "for I am badly hurt." They brought him to Jerusalem in another chariot, and he died there.', '"मलाई लैजाऊ," उनले सेवकहरूलाई भने, "म नराम्ररी घाइते भएको छु।" तिनीहरूले उनलाई अर्को रथमा यरूशलेम ल्याए, र त्यहीँ उनको मृत्यु भयो।'],
     ['All Judah and Jerusalem mourned him. Jeremiah wrote a lament for him, and the singers sang it for years.', 'सारा यहूदा र यरूशलेमले उनका निम्ति शोक गर्यो। यर्मियाले उनका निम्ति विलापको गीत लेखे, र गायकहरूले वर्षौँसम्म त्यो गाए।']]);
 
   scene('36:1-23', 'ruins', { light: 'night>dawn', props: 'fire@-240,s=1.4,in=2.95,out=4.95 smoke@260,s=1.4,in=2.95,out=4.95 crowd@300,kind=folk,n=14,in=3.95,mv=4>5.5:380,out=5.5 scroll@60,y=620,in=5.95', cast: 'king@0,out=2.95,sad babylonian@-60,in=2.95,out=4.95 babylonian@180,id=b2,in=2.95,out=4.95 cyrus@0,in=4.95,up' }, [

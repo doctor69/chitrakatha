@@ -1,13 +1,15 @@
 /* Deuteronomy. Each scene names its verses; together they cover the whole book. English words: retold from the World English Bible. Nepali words: shortened and simplified from the Nepali Unlocked Literal Bible (c) 2019 Door43 World Missions Community, CC BY-SA 4.0, and under the same licence. People who come back in several books are in cast.js. */
 part('Remember the road', 'बाटो सम्झ', () => {
-  scene('1:1-46', 'mountain', { light: 'dawn>gold', props: 'crowd@-330,kind=folk,n=14 crowd@330,kind=folk,n=12 basket@70,y=712,in=3.95,out=4.95', cast: 'moses@0 joshua@80' }, [
+  scene('1:1-46', 'mountain', { light: 'dawn>gold', props: 'crowd@-330,kind=folk,n=14 crowd@330,kind=folk,n=12 basket@70,y=712,in=4.95,out=5.95', cast: 'moses@0 joshua@80' }, [
     ['Forty years had passed. In the plains of Moab, across the Jordan from the promised land, old Moses spoke to all Israel.', 'चालीस वर्ष बितिसकेका थिए। मोआबको मैदानमा, प्रतिज्ञाको देशको सामु यर्दनपारि, वृद्ध मोशा सारा इस्राएलसँग बोले।'],
     ['It was eleven days\' walk from Horeb to Kadesh. It had taken them forty years.', 'होरेबबाट कादेशसम्म एघार दिनको बाटो थियो। तिनीहरूलाई चालीस वर्ष लागेको थियो।'],
     ['moses', 'At Horeb God said to us, "You have stayed long enough at this mountain. Go, and take the land." And I chose wise judges to help me carry you.', 'होरेबमा परमेश्वरले हामीलाई भन्नुभयो, "तिमीहरू यस पर्वतमा धेरै बस्यौ। जाओ, र त्यो देश लेओ।" अनि मैले तिमीहरूको भार बोक्न सघाउन बुद्धिमान् न्यायकर्ताहरू चुनेँ।'],
+    ['moses', 'The LORD has made you as many as the stars. May he make you a thousand times more! But how could I carry all your troubles alone?', 'परमप्रभुले तिमीहरूलाई ताराजस्तै धेरै बनाउनुभएको छ। उहाँले तिमीहरूलाई हजार गुणा बढी बनाऊन्! तर म एक्लैले तिमीहरूका सबै कष्ट कसरी बोक्न सक्थेँ र?'],
     ['moses', 'I told them: Hear the small as well as the great. Do not be afraid of anyone, for judgment belongs to God.', 'मैले तिनीहरूलाई भनेँ: ठूलालाई झैँ सानालाई पनि सुन। कसैसँग नडराओ, किनभने न्याय परमेश्वरको हो।'],
     ['moses', 'You sent spies, and they brought back fruit. But you were afraid, and you would not go.', 'तिमीहरूले जासुस पठायौ, र तिनीहरूले फल ल्याए। तर तिमीहरू डरायौ, र जान मानेनौ।'],
     ['moses', 'Yet in the desert God had carried you, as a man carries his child.', 'तैपनि उजाड-स्थानमा परमेश्वरले तिमीहरूलाई मानिसले आफ्नो बालक बोकेझैँ बोक्नुभएको थियो।'],
-    ['moses', 'He was angry with me too, because of you. "You will not go in there either," he said.', 'तिमीहरूका कारण उहाँ मसँग पनि रिसाउनुभयो। "तँ पनि त्यहाँ जानेछैनस्," उहाँले भन्नुभयो।']]);
+    ['moses', 'He was angry with me too, because of you. "You will not go in there either," he said.', 'तिमीहरूका कारण उहाँ मसँग पनि रिसाउनुभयो। "तँ पनि त्यहाँ जानेछैनस्," उहाँले भन्नुभयो।'],
+    ['moses', '"Your little ones," he said, "who you said would be stolen from you, they will go in. I will give it to them."', '"तिमीहरूका साना बालकहरू," उहाँले भन्नुभयो, "जो खोसिनेछन् भनी तिमीहरूले भन्यौ, तिनीहरू भित्र जानेछन्। म त्यो तिनीहरूलाई दिनेछु।"']]);
   scene('2:1-37', 'wild', { light: 'gold>dusk', props: 'crowd@-300,kind=israel,n=14,mv=0>5:-120', cast: 'moses@60 joshua@130' }, [
     ['moses', 'We went past the lands of Esau, Moab and Ammon, and took nothing of theirs. In those forty years you lacked nothing.', 'हामी एसाव, मोआब र अम्मोनका देश भएर गयौँ, र तिनीहरूको केही लिएनौँ। ती चालीस वर्षमा तिमीहरूलाई केही कमी भएन।'],
     ['moses', 'The LORD said to me, "I have given Esau his hills, and Moab and Ammon their own land. Do not trouble them. Pay for your food and your water."', 'परमप्रभुले मलाई भन्नुभयो, "मैले एसावलाई त्यसका डाँडा, र मोआब र अम्मोनलाई तिनीहरूकै देश दिएको छु। तिनीहरूलाई दुःख नदेओ। आफ्नो खाना र पानीको दाम तिर।"'],
@@ -21,16 +23,19 @@ part('Remember the road', 'बाटो सम्झ', () => {
     ['lord', 'Enough. Speak to me no more of this. Go up to the top of Pisgah and look west and north and south and east, for you will not cross this Jordan.', 'पुग्यो। यस विषयमा मसँग फेरि नबोल्। पिसगाको टाकुरामा उक्ली, र पश्चिम, उत्तर, दक्षिण र पूर्वतिर हेर्, किनभने तैँले यो यर्दन पार गर्नेछैनस्।']]);
   scene('4:1-49', 'sinai', { light: 'dusk>night', mfire: 1, mcloud: 1, props: 'crowd@-300,kind=folk,n=14', cast: 'moses@60,up' }, [
     ['moses', 'Keep these laws, for this is your wisdom in the eyes of the nations. What great nation has a god so near, as the LORD is to us whenever we call?', 'यी व्यवस्था पालन गर, किनभने जातिहरूका दृष्टिमा यही तिमीहरूको बुद्धि हो। हामीले पुकार्दा परमप्रभु जति नजिक हुनुहुन्छ, त्यति नजिक देवता भएको कुन महान् जाति छ?'],
+    ['moses', 'Add nothing to what I command you, and take nothing away. Only be careful, and do not forget what your own eyes have seen.', 'मैले आज्ञा गरेको कुरामा केही नथप, र केही नघटाओ। होसियार मात्र होओ, र आफ्नै आँखाले देखेको कुरा नबिर्स।'],
     ['moses', 'You stood at the foot of the mountain while it burned to the heart of heaven. You heard a voice, but you saw no form. So never make an image of God.', 'पर्वत आकाशसम्मै बल्दा तिमीहरू त्यसको फेदमा उभियौ। तिमीहरूले आवाज सुन्यौ, तर कुनै रूप देखेनौ। त्यसैले परमेश्वरको मूर्ति कहिल्यै नबनाउनू।'],
     ['moses', 'When you look up and see the sun, the moon and the stars, do not bow to them.', 'माथि हेर्दा सूर्य, चन्द्रमा र ताराहरू देखेर तिनको सामु ननिहुर।'],
     ['moses', 'Ask from one end of heaven to the other: has any people ever heard the voice of God out of the fire, and lived? Tell it to your children, and to their children.', 'आकाशको एक छेउदेखि अर्को छेउसम्म सोध: के कुनै जातिले आगोबाट परमेश्वरको आवाज सुनेर बाँचेको छ? यो आफ्ना छोराछोरी र नातिनातिनालाई बताउनू।'],
+    ['moses', 'He brought you out of the iron furnace, out of Egypt, because he loved your fathers.', 'उहाँले तिमीहरूलाई फलामको भट्टी, मिश्रबाट निकाल्नुभयो, किनभने उहाँले तिमीहरूका पुर्खालाई प्रेम गर्नुभयो।'],
     ['moses', 'If you are ever scattered far away, and seek him with all your heart, you will find him.', 'तिमीहरू कहिल्यै टाढा-टाढा छरपस्ट भयौ र सारा हृदयले उहाँलाई खोज्यौ भने, उहाँलाई भेट्टाउनेछौ।'],
     ['Then he set apart three towns east of the Jordan where a man who had killed by accident could be safe.', 'त्यसपछि उनले यर्दनको पूर्वमा तीन नगर अलग गरे, जहाँ भूलले मानिस मार्ने सुरक्षित रहन सक्थ्यो।']]);
 });
 
 part('Hear, O Israel', 'हे इस्राएल, सुन', () => {
-  scene('5:1-33', 'israelcamp', { light: 'dawn>gold', mcloud: 1, props: 'tablets@70,s=1.2,y=640,in=0.95 crowd@-330,kind=folk,n=14', cast: 'moses@0' }, [
+  scene('5:1-33', 'israelcamp', { light: 'dawn>gold', mcloud: 1, props: 'tablets@70,s=1.2,y=640,in=1.95 crowd@-330,kind=folk,n=14', cast: 'moses@0' }, [
     ['moses', 'It was not with our fathers that the LORD made this covenant, but with us, with all of us who are alive here today.', 'परमप्रभुले यो करार हाम्रा पिता-पुर्खासँग होइन, तर हामीसँग, आज यहाँ जीवित हामी सबैसँग बाँध्नुभयो।'],
+    ['moses', 'The LORD spoke with you face to face, out of the fire. I stood between him and you that day.', 'परमप्रभुले आगोबाट तिमीहरूसँग आमनेसामने बोल्नुभयो। त्यस दिन म उहाँ र तिमीहरूको बीचमा उभिएँ।'],
     ['And he told them the Ten Commandments again. No other gods. No idols. Do not misuse his name.', 'अनि उनले तिनीहरूलाई दश आज्ञा फेरि सुनाए। अरू देवता नमान्नू। मूर्ति नबनाउनू। उहाँको नाउँ व्यर्थमा नलिनू।'],
     ['Keep the Sabbath, so that your servants may rest as well as you. Remember that you were a slave in Egypt.', 'शबाथ पालन गर, ताकि तिमीहरूसँगै तिमीहरूका सेवकहरूले पनि विश्राम गरून्। तिमीहरू मिश्रमा दास थियौ भनी सम्झ।'],
     ['Honour your father and mother. Do not kill. Do not break your marriage. Do not steal. Do not lie about your neighbour. Do not long for what is his.', 'आफ्ना बुबा र आमाको आदर गर। हत्या नगर। व्यभिचार नगर। नचोर। आफ्नो छिमेकीको विरुद्ध झूट नबोल। उसको कुराको लोभ नगर।'],
@@ -47,15 +52,18 @@ part('Hear, O Israel', 'हे इस्राएल, सुन', () => {
   scene('7:1-26', 'hills', { light: 'gold>day', props: 'crowd@-330,kind=israel,n=14', cast: 'moses@-20 joshua@60 man6@130' }, [
     ['moses', 'The LORD did not choose you because you were many, for you were the fewest of all. He chose you because he loves you.', 'तिमीहरू धेरै भएकाले परमप्रभुले तिमीहरूलाई छान्नुभएको होइन, किनभने तिमीहरू सबैभन्दा थोरै थियौ। उहाँले तिमीहरूलाई प्रेम गर्नुभएकाले छान्नुभयो।'],
     ['Seven nations lived in the land. Israel was told to destroy them, to make no peace and no marriages with them, and to break their altars. It is a hard command, and readers have struggled with it ever since.', 'त्यस देशमा सात जाति बस्थे। इस्राएललाई तिनीहरूलाई नाश गर्न, तिनीहरूसँग कुनै सन्धि र विवाह नगर्न, र तिनीहरूका वेदी भत्काउन भनियो। यो कठिन आज्ञा हो, र पढ्नेहरूले त्यसबेलादेखि यससँग सङ्घर्ष गर्दै आएका छन्।'],
+    ['Of their idols he said: burn them, and do not want the silver or the gold that is on them.', 'तिनीहरूका मूर्तिको विषयमा उनले भने: तिनलाई जलाओ, र तिनमा भएको चाँदी वा सुनको लोभ नगर।'],
     ['moses', 'He will keep his love for a thousand generations. He will drive those nations out little by little, not all at once.', 'उहाँले हजार पुस्तासम्म आफ्नो प्रेम राख्नुहुनेछ। उहाँले ती जातिहरूलाई एकैचोटि होइन, अलि-अलि गर्दै निकाल्नुहुनेछ।'],
     ['moses', 'If you say in your heart, "They are stronger than I am," remember Pharaoh. Do not be afraid.', '"तिनीहरू मभन्दा बलिया छन्" भनी मनमा लागे, फारोलाई सम्झ। नडराओ।']]);
-  scene('8:1-20', 'wild', { light: 'dawn>gold', props: 'vine@190,s=1,in=2.95 wheat@-220,in=2.95', cast: 'moses@-40 woman2@80 boy@140,bow,out=1.95' }, [
+  scene('8:1-20', 'wild', { light: 'dawn>gold', props: 'vine@190,s=1,in=3.95 wheat@-220,in=3.95', cast: 'moses@-40 woman2@80 boy@140,bow,out=1.95' }, [
     ['moses', 'He let you be hungry, and fed you with manna, to teach you that a person does not live by bread alone, but by every word that comes from the mouth of the LORD.', 'उहाँले तिमीहरूलाई भोकाउन दिनुभयो, र मन्न खुवाउनुभयो, ताकि मानिस रोटीले मात्र होइन, तर परमप्रभुको मुखबाट निस्कने हरेक वचनले बाँच्छ भनी सिकाऊन्।'],
     ['moses', 'Your clothes did not wear out, and your feet did not swell, these forty years. As a father corrects his child, he was teaching you.', 'यी चालीस वर्ष तिमीहरूका लुगा फाटेनन्, र तिमीहरूका खुट्टा सुन्निएनन्। बुबाले छोरालाई सुधारेझैँ, उहाँले तिमीहरूलाई सिकाउँदै हुनुहुन्थ्यो।'],
     ['moses', 'He is bringing you to a land of streams and springs, of wheat and barley, vines and figs, olive oil and honey.', 'उहाँले तिमीहरूलाई खोला र मूलको, गहुँ र जौको, दाख र अञ्जीरको, जैतुनको तेल र महको देशमा लैजाँदै हुनुहुन्छ।'],
+    ['moses', 'You will lack nothing there. Its stones are iron, and you can dig copper out of its hills.', 'त्यहाँ तिमीहरूलाई केहीको कमी हुनेछैन। त्यहाँका ढुङ्गा फलाम हुन्, र डाँडाबाट तामा खन्न सकिन्छ।'],
     ['moses', 'When you have eaten and are full, and your silver grows, do not say, "My own hand did this."', 'खाएर अघाएपछि, र आफ्नो चाँदी बढेपछि, "यो मेरै हातले गरेको हो" नभन।']]);
-  scene('9:1-29', 'sinai', { light: 'day>gold', props: 'goldcalf@-200,s=.9,out=1.95 tablets@70,s=1.2,y=650,in=.95,out=1.95', cast: 'moses@-20,pray' }, [
+  scene('9:1-29', 'sinai', { light: 'day>gold', props: 'goldcalf@-200,s=.9,out=2.95 tablets@70,s=1.2,y=650,in=1.95,out=2.95', cast: 'moses@-20,pray' }, [
     ['moses', 'You are not given this land because you are good. Remember the golden calf! I lay on my face forty days and forty nights for you.', 'तिमीहरू असल भएकाले यो देश दिइएको होइन। सुनको बाछो सम्झ! मैले तिमीहरूको निम्ति चालीस दिन चालीस रात घोप्टो परेर बिन्ती गरेँ।'],
+    ['moses', 'I ate no bread and drank no water. He gave me two tablets of stone, written with the finger of God. And then he said, "Go down quickly."', 'मैले रोटी खाइनँ, पानी पिइनँ। उहाँले मलाई परमेश्वरको औँलाले लेखिएका दुई ढुङ्गाका पाटी दिनुभयो। अनि भन्नुभयो, "छिटो तल जा।"'],
     ['moses', 'I came down and broke the two tablets before your eyes. I burned your calf, and threw its dust into the stream.', 'म ओर्लेर आएँ, र तिमीहरूका आँखाको सामु ती दुई शिला-पाटी फुटाएँ। मैले तिमीहरूको बाछो जलाएँ, र त्यसको धूलो खोलामा फालेँ।'],
     ['moses', 'And I prayed: LORD, do not look at how stubborn they are. They are your own people.', 'अनि मैले प्रार्थना गरेँ: हे परमप्रभु, यिनीहरूको हठ नहेर्नुहोस्। यिनीहरू तपाईंकै मानिस हुन्।']]);
   scene('10:1-22', 'sinai', { light: 'dawn>gold', props: 'tablets@60,s=1.2,y=650,out=1.95', cast: 'moses@-20 man6@120,in=1.95 oldwoman@190,in=1.95 boy@245,in=1.95' }, [
@@ -65,6 +73,7 @@ part('Hear, O Israel', 'हे इस्राएल, सुन', () => {
     ['moses', 'So love the stranger too, for you were strangers in Egypt.', 'यसैले तिमीहरूले पनि बिरानालाई प्रेम गर, किनभने तिमीहरू पनि मिश्रमा बिराना थियौ।']]);
   scene('11:1-32', 'hills', { light: 'day>gold', rain: 1, cast: 'moses@-20 man6@120 boy@180 woman2@-130' }, [
     ['moses', 'The land is not like Egypt, where you watered the fields with your feet. It drinks the rain of heaven.', 'त्यो देश मिश्रजस्तो होइन, जहाँ तिमीहरूले खुट्टाले खेतमा पानी हाल्थ्यौ। त्यसले आकाशको वर्षा पिउँछ।'],
+    ['moses', 'Your children have not seen it. But your own eyes saw the great work of the LORD, and how the earth opened under Dathan and Abiram.', 'तिमीहरूका छोराछोरीले यो देखेका छैनन्। तर तिमीहरूकै आँखाले परमप्रभुको महान् काम, र दातान र अबीरामको मुनि पृथ्वी कसरी फाट्यो, देखे।'],
     ['moses', 'If you love the LORD, the rains will come in their season, the early rain and the late. If you turn away, the sky will be shut.', 'परमप्रभुलाई प्रेम गर्यौ भने, वर्षा आफ्नो समयमा आउनेछ, अगिल्लो वर्षा र पछिल्लो वर्षा। तर्कियौ भने आकाश बन्द हुनेछ।'],
     ['moses', 'Today I set before you a blessing and a curse. The choice is yours.', 'आज म तिमीहरूको सामु आशिष र श्राप राख्छु। रोज्ने तिमीहरू नै हौ।'], .6]);
 });
@@ -92,8 +101,9 @@ part('Laws for a new land', 'नयाँ देशका नियम', () => {
     ['Seven weeks after the first sickle in the grain, the Feast of Weeks.', 'अन्नमा पहिलो हँसिया लागेको सात हप्तापछि, हप्ताहरूको चाड।'],
     ['And when the grain and the wine were in, the Feast of Shelters, seven days.', 'अनि अन्न र दाखमद्य भित्र्याएपछि, सात दिनको छाप्रो-वासको चाड।'],
     ['moses', 'Be glad, you and your children, your servants, the Levite, the stranger, the orphan and the widow. And let no one come with empty hands.', 'आनन्द गर, तिमीहरू र तिमीहरूका छोराछोरी, तिमीहरूका सेवक, लेवी, बिराना, अनाथ र विधवा। अनि कोही रित्तो हात नआओस्।']]);
-  scene('16:18-22,17:1-20', 'gate', { light: 'gold>gold', props: 'scroll@60,y=610,in=1.95', cast: 'elder@-120,out=1.95 elder@-60,out=1.95 man1@40,out=1.95 king@20,in=1.95' }, [
+  scene('16:18-22,17:1-20', 'gate', { light: 'gold>gold', props: 'scroll@60,y=610,in=2.95', cast: 'elder@-120,out=2.95 elder@-60,out=2.95 man1@40,out=2.95 king@20,in=2.95' }, [
     ['moses', 'Take no bribe, for a bribe blinds the eyes of the wise. Follow justice, and justice alone.', 'घूस नखानू, किनकि घूसले बुद्धिमान्का आँखा अन्धो पार्छ। न्याय, न्यायको मात्र पछि लाग्नू।'],
+    ['For the worst crimes two or three witnesses were needed, and the witnesses had to throw the first stones with their own hands.', 'सबभन्दा ठूला अपराधका निम्ति दुई वा तीन साक्षी चाहिन्थे, र साक्षीहरूले आफ्नै हातले पहिलो ढुङ्गा हान्नुपर्थ्यो।'],
     ['If a case was too hard for the judges of a town, they were to take it to the priests and the judge at the chosen place, and do as they said.', 'नगरका न्यायाधीशहरूका निम्ति कुनै मुद्दा साह्रै कठिन भए, तिनीहरूले त्यो छानिएको ठाउँका पुजारी र न्यायाधीशकहाँ लैजानुपर्थ्यो, र तिनीहरूले भनेझैँ गर्नुपर्थ्यो।'],
     ['moses', 'If you want a king, he must not gather many horses, or many wives, or much gold. He must copy out this law, and read it all the days of his life.', 'तिमीहरूले राजा चाह्यौ भने उसले धेरै घोडा, धेरै पत्नी वा धेरै सुन नबटुलोस्। उसले यो व्यवस्था आफ्नै निम्ति लेखोस्, र जीवनभर पढोस्।'],
     ['moses', 'Then his heart will not be lifted up above his brothers.', 'तब उसको मन आफ्ना दाजुभाइभन्दा माथि उचालिनेछैन।']]);
@@ -119,10 +129,12 @@ part('Is a tree your enemy?', 'के रूख तिमीहरूको श�
     ['A woman taken in war had to be given a month to weep for her parents. Then she could be a wife, but never be sold.', 'युद्धमा पक्रिएकी स्त्रीलाई आफ्ना बाबुआमाका निम्ति रुन एक महिना दिनुपर्थ्यो। त्यसपछि ऊ पत्नी हुन सक्थी, तर कहिल्यै बेचिन सक्दिनथी।'],
     ['A man with two wives could not take the first son\'s share from him because he loved the other mother more.', 'दुई पत्नी भएको मानिसले, अर्की आमालाई बढी प्रेम गर्छु भनेर, जेठो छोराको भाग खोस्न सक्दैनथ्यो।'],
     ['For a son who would hear no one, a drunkard and a rebel, the elders could order death. And a body hung on a tree had to be buried the same day.', 'कसैको नसुन्ने, मतवाला र विद्रोही छोरालाई धर्मगुरुहरूले मृत्युदण्ड दिन सक्थे। अनि रूखमा झुण्ड्याइएको लाश त्यही दिन गाड्नुपर्थ्यो।']]);
-  scene('22:1-30', 'field', { light: 'day>gold', props: 'ox@200,out=0.9 dove@100,y=660,in=0.9,out=1.9 tree@160,in=0.9,out=1.9,s=.8', cast: 'man2@40' }, [
+  scene('22:1-30', 'field', { light: 'day>gold', props: 'ox@200,out=0.9 dove@100,y=660,in=0.9,out=2.9 tree@160,in=0.9,out=2.9,s=.8', cast: 'man2@40' }, [
     ['moses', 'If you see your brother\'s ox wandering, do not look away. Take it home to him.', 'आफ्नो भाइको गोरु हराइरहेको देख्यौ भने मुख नफर्काउनू। त्यो उसकहाँ पुर्याइदिनू।'],
     ['moses', 'If you find a bird on her eggs, let the mother go free. Build a low wall round your roof, so that no one falls.', 'फुलमाथि बसेको चरा भेट्यौ भने माउलाई छोडिदिनू। कोही नखसोस् भनी आफ्नो छानाको वरिपरि पर्खाल लगाउनू।'],
-    ['The laws on marriage and its breaking were strict, some of them punished by death.', 'विवाह र त्यसको उल्लङ्घनका नियम कडा थिए, कुनै-कुनैको दण्ड मृत्यु थियो।']]);
+    ['Do not plough with an ox and a donkey tied together. Put tassels on the four corners of your cloak.', 'गोरु र गधालाई सँगै नारेर नजोत। आफ्नो खास्टोका चारै कुनामा झुम्का लगाऊ।'],
+    ['The laws on marriage and its breaking were strict, some of them punished by death.', 'विवाह र त्यसको उल्लङ्घनका नियम कडा थिए, कुनै-कुनैको दण्ड मृत्यु थियो।'],
+    ['And if a girl was attacked out in the fields, where no one could hear her cry, no blame was to fall on her.', 'र कसैले नसुन्ने खेतमा कुनै केटीमाथि आक्रमण भयो भने, उनलाई कुनै दोष लगाउनु हुँदैनथ्यो।']]);
   scene('23:1-25', 'vineyard', { light: 'day>dusk', cast: 'man1@-60 servant@120,sad,mv=0>1.6:60 man6@200,in=1.95 moses@-140' }, [
     ['moses', 'If a slave runs away from his master and comes to you, do not hand him back. Let him live where he likes.', 'आफ्नो मालिकबाट भागेर आएको दासलाई नफर्काओ। उसलाई मन लागेको ठाउँमा बस्न देओ।'],
     ['There were limits on who could join the assembly. Ammon and Moab were shut out, for they had hired Balaam. Edom and Egypt were not.', 'सभामा को सामेल हुन सक्छ भन्ने सिमाना थिए। अम्मोन र मोआब बाहिर राखिए, किनभने तिनीहरूले बालामलाई भाडामा लिएका थिए। एदोम र मिश्र चाहिँ होइन।'],
@@ -131,6 +143,7 @@ part('Is a tree your enemy?', 'के रूख तिमीहरूको श�
   scene('24:1-22', 'farm', { light: 'gold>dusk', props: 'sheaf@-180,n=2', cast: 'man1@-60 man4@30,nod oldwoman@90 boy@135' }, [
     ['A man who sent his wife away had to give her a letter to show she was free. If she had married again, he could not take her back.', 'पत्नीलाई छोड्ने पुरुषले ऊ स्वतन्त्र छे भनी देखाउन पत्र दिनुपर्थ्यो। उसले फेरि विवाह गरेकी भए, उसले उसलाई फिर्ता लिन सक्दैनथ्यो।'],
     ['moses', 'A newly married man shall be free at home for one year, to make his wife happy.', 'भर्खर विवाह गरेको पुरुष आफ्नी पत्नीलाई खुसी पार्न एक वर्ष घरमै स्वतन्त्र रहोस्।'],
+    ['moses', 'No one may take a family\'s millstone as a pledge. That would be taking their life. And do not go into a poor man\'s house to fetch his pledge. Wait outside.', 'कसैले कुनै परिवारको जाँतो धितोमा लिनु हुँदैन। त्यो तिनीहरूको जीवन लिनु हो। र धितो लिन गरिबको घरभित्र नपस। बाहिरै पर्ख।'],
     ['moses', 'If a poor man gives you his cloak as a pledge, give it back before the sun goes down. Pay a worker on the same day.', 'गरिबले तिमीलाई आफ्नो खास्टो बन्धक दियो भने घाम अस्ताउनुअगि फिर्ता दिनू। कामदारलाई त्यसै दिन ज्याला दिनू।'],
     ['moses', 'A sheaf you forgot in the field, leave it there, for the stranger, the orphan and the widow. Do not muzzle the ox when it treads the grain.', 'खेतमा बिर्सेको बिटा त्यहीँ छोडिदिनू, परदेशी, अनाथ र विधवाको निम्ति। दाइँ गर्दा गोरुको मुखमा मोहोलो नलगाउनू।']]);
   scene('25:1-19', 'gate', { light: 'day>dusk', props: 'scales@200,s=.9,in=1.95 ox@280,out=.95', cast: 'elder@-120 woman3@20 man2@90 moses@-190' }, [
@@ -140,6 +153,7 @@ part('Is a tree your enemy?', 'के रूख तिमीहरूको श�
     ['moses', 'Remember what Amalek did, how they struck the tired and the weak at the back of the line.', 'अमालेकले के गर्यो, सम्झ: लामको पछाडिका थाकेका र कमजोरहरूलाई तिनीहरूले कसरी हाने।']]);
   scene('26:1-19', 'tabernacle', { light: 'dusk>gold', props: 'altar@-220,s=1,fire=1 basket@20,y=712', cast: 'priest@-80 man1@60 woman1@120 girl@170' }, [
     ['moses', 'Bring the first of your fruit in a basket, and say, "My father was a wandering Aramean. We were slaves in Egypt, and we cried out, and the LORD brought us here."', 'आफ्नो पहिलो फल डालोमा ल्याउनू, र भन्नू, "मेरा पुर्खा फिरन्ते अरामी थिए। हामी मिश्रमा दास थियौँ, र हामीले पुकार्यौँ, र परमप्रभुले हामीलाई यहाँ ल्याउनुभयो।"'],
+    ['moses', 'Then you and the Levite and the stranger shall eat together, and be glad for all the good things he has given you.', 'त्यसपछि तिमी, लेवी र परदेशीले सँगै खाओ, र उहाँले दिनुभएका सबै असल कुराका निम्ति रमाओ।'],
     ['Every third year, when the tenth had been given away, each one said before God: "I have kept nothing back. Look down from heaven, and bless your people."', 'हरेक तेस्रो वर्ष, दशौँ भाग दिइसकेपछि, हरेकले परमेश्वरको सामु भन्थ्यो: "मैले केही रोकेको छैनँ। स्वर्गबाट हेर्नुहोस्, र आफ्ना मानिसलाई आशिष दिनुहोस्।"'],
     ['Today you have said that the LORD is your God. And today he has said that you are his own treasure.', 'आज तिमीहरूले परमप्रभु आफ्ना परमेश्वर हुनुहुन्छ भनेका छौ। अनि आज उहाँले तिमीहरू उहाँकै निजी धन हौ भन्नुभएको छ।'], .6]);
 });
@@ -151,15 +165,18 @@ part('Choose life', 'जीवन रोज', () => {
     ['moses', 'Be silent, Israel, and listen. Today you have become the people of the LORD your God.', 'हे इस्राएल, चुप लाग, र सुन। आज तिमीहरू परमप्रभु आफ्ना परमेश्वरका मानिस भएका छौ।'],
     ['Twelve curses were to be read aloud, for things done where no one sees: the hidden idol, the moved boundary stone, the bribe to kill.', 'कसैले नदेख्ने ठाउँमा गरिएका कुराका निम्ति बाह्र श्राप ठूलो सोरमा पढिनेथिए: लुकाइएको मूर्ति, सारिएको साँध-ढुङ्गा, मार्न लिइएको घूस।'],
     ['Cursed is the one who misleads the blind, who denies justice to the stranger, who strikes his neighbour in secret. And all the people shall say, Amen.', 'अन्धोलाई बाटो बिराउने, परदेशीको न्याय मार्ने, लुकेर छिमेकीलाई हिर्काउने श्रापित होस्। अनि सबै मानिसले "आमेन" भनून्।']]);
-  scene('28:1-68', 'field', { light: 'gold>storm', props: 'sheaf@-220,n=3,out=2 sheep@240,n=4,out=2', rain: 1, cast: 'moses@0 folk@-110,in=2,sad folkw@110,in=2,sad' }, [
+  scene('28:1-68', 'field', { light: 'gold>storm', props: 'sheaf@-220,n=3,out=3 sheep@240,n=4,out=3', rain: 1, cast: 'moses@0 folk@-110,in=3,sad folkw@110,in=3,sad' }, [
     ['moses', 'If you listen, you will be blessed in the city and in the field, blessed when you come in and blessed when you go out.', 'तिमीहरूले सुन्यौ भने सहरमा र खेतमा आशिषित हुनेछौ, भित्र आउँदा र बाहिर जाँदा आशिषित हुनेछौ।'],
     ['moses', 'Your basket and your kneading bowl will be blessed. You will lend to many, and borrow from none.', 'तिमीहरूको टोकरी र आटा मुछ्ने भाँडो आशिषित हुनेछन्। तिमीहरूले धेरैलाई ऋण दिनेछौ, र कसैबाट लिनेछैनौ।'],
+    ['moses', 'He will make you the head, and not the tail. Your enemies will come at you by one road, and run from you by seven.', 'उहाँले तिमीहरूलाई पुच्छर होइन, शिर बनाउनुहुनेछ। तिमीहरूका शत्रु एउटा बाटोबाट आउनेछन्, र सात बाटोबाट भाग्नेछन्।'],
     ['moses', 'If you will not listen, all these curses will come: drought and sickness, hunger and siege, things too terrible to say.', 'तिमीहरूले सुनेनौ भने यी सबै श्राप आउनेछन्: खडेरी र रोग, भोक र घेराबन्दी, भन्नै नसकिने भयानक कुराहरू।'],
     ['moses', 'You will plant a vineyard and not drink its wine. A nation from far away will come like an eagle, whose language you do not know.', 'तिमीहरूले दाखबारी लगाउनेछौ, तर त्यसको दाखमद्य पिउनेछैनौ। टाढाको एउटा जाति गरुडझैँ आउनेछ, जसको भाषा तिमीहरू बुझ्दैनौ।'],
     ['moses', 'You will be scattered among the nations. In the morning you will say, "If only it were evening!" and in the evening, "If only it were morning!"', 'तिमीहरू जातिहरूका बीचमा छरिनेछौ। बिहान "साँझ भए हुन्थ्यो!" र साँझ "बिहान भए हुन्थ्यो!" भन्नेछौ।'],
+    ['moses', 'You will go back to Egypt in ships, and offer yourselves for sale as slaves, and no one will buy you.', 'तिमीहरू जहाजमा मिश्र फर्कनेछौ, र आफूलाई दासको रूपमा बेच्न राख्नेछौ, तर कसैले किन्नेछैन।'],
     ['It is the longest of his warnings. Centuries later, in the ruins of Jerusalem, people would read it and weep.', 'यो उनको सबैभन्दा लामो चेतावनी हो। शताब्दीयौँपछि, यरूशलेमको भग्नावशेषमा, मानिसहरूले यो पढेर रुनेथिए।']]);
   scene('29:1-29', 'hills', { light: 'storm>dawn', cast: 'moses@0,up man1@-120 woman1@-180 man6@120 boy@170 old@230' }, [
     ['moses', 'You saw all he did in Egypt, and still you have not had eyes to see, or ears to hear, until today.', 'उहाँले मिश्रमा गर्नुभएको सबै तिमीहरूले देख्यौ, तैपनि आजसम्म तिमीहरूका देख्ने आँखा वा सुन्ने कान भएका छैनन्।'],
+    ['moses', 'I led you forty years in the desert, and your shoes did not wear out on your feet.', 'मैले तिमीहरूलाई चालीस वर्ष मरुभूमिमा डोर्याएँ, र तिमीहरूका खुट्टाका जुत्ता फाटेनन्।'],
     ['They all stood before the LORD that day, leaders and children, and the stranger who carried the water, and made the covenant anew.', 'त्यस दिन ती सबै परमप्रभुको सामु उभिए, नाइके र बालबालिका, र पानी बोक्ने परदेशी पनि, र करार नयाँ गरियो।'],
     ['moses', 'I make it not only with you, but with those who are not here yet.', 'म यो तिमीहरूसँग मात्र होइन, तर अझै यहाँ नभएकाहरूसँग पनि बाँध्दै छु।'],
     ['moses', 'The hidden things belong to God. What he has shown us belongs to us and our children for ever.', 'गुप्त कुराहरू परमेश्वरका हुन्। उहाँले हामीलाई देखाउनुभएका कुरा सदाका निम्ति हाम्रा र हाम्रा छोराछोरीका हुन्।']]);
@@ -171,15 +188,18 @@ part('Choose life', 'जीवन रोज', () => {
 });
 
 part('The last mountain', 'अन्तिम पर्वत', () => {
-  scene('31:1-30', 'tabernacle', { light: 'dawn>gold', props: 'scroll@10,y=620,out=2 cloudpillar@200,in=1.95,s=1', cast: 'moses@-50 joshua@60,nod levite@140,out=1.95' }, [
+  scene('31:1-30', 'tabernacle', { light: 'dawn>gold', props: 'scroll@10,y=620,out=3 cloudpillar@200,in=2.95,s=1', cast: 'moses@-50 joshua@60,nod levite@140,out=2.95' }, [
     ['moses', 'I am a hundred and twenty years old. Be strong and brave, Joshua. The LORD goes before you. He will not leave you, or forget you.', 'म एक सय बीस वर्षको भएँ। यहोशू, बलियो र साहसी हुनू। परमप्रभु तिम्रो अगिअगि जानुहुन्छ। उहाँले तिमीलाई छोड्नुहुनेछैन, न त त्याग्नुहुनेछ।'],
+    ['moses', 'What he did to Sihon and Og he will do again. He himself will cross over in front of you.', 'सीहोन र ओगलाई जे गर्नुभयो उहाँले फेरि त्यही गर्नुहुनेछ। उहाँ आफैँ तिमीहरूको अगिअगि पार गर्नुहुनेछ।'],
     ['He wrote down the law and gave it to the priests, to be read aloud to everyone, men, women, children and strangers, every seven years.', 'उनले व्यवस्था लेखेर पुजारीहरूलाई दिए, ताकि हरेक सात वर्षमा पुरुष, स्त्री, बालबालिका र परदेशी सबैलाई पढेर सुनाइयोस्।'],
     ['The LORD called Moses and Joshua into the tent, and a pillar of cloud stood at the door.', 'परमप्रभुले मोशा र यहोशूलाई पालमा बोलाउनुभयो, र बादलको खम्बा ढोकामा उभियो।'],
-    ['lord', 'You will soon sleep with your fathers, and these people will leave me for other gods. Write down a song, and teach it to them. It will speak to them when that day comes.', 'तँ चाँडै आफ्ना पिता-पुर्खासँग सुत्नेछस्, र यी मानिसहरूले अरू देवताहरूका निम्ति मलाई त्याग्नेछन्। एउटा गीत लेख्, र तिनीहरूलाई सिका। त्यो दिन आउँदा त्यो तिनीहरूसँग बोल्नेछ।']]);
-  scene('32:1-52', 'mountain', { light: 'dusk>gold', props: 'eagle@150,h=300,in=.95,out=2.95,s=1 crowd@-330,kind=folk,n=14', cast: 'moses@0,up joshua@80' }, [
+    ['lord', 'You will soon sleep with your fathers, and these people will leave me for other gods. Write down a song, and teach it to them. It will speak to them when that day comes.', 'तँ चाँडै आफ्ना पिता-पुर्खासँग सुत्नेछस्, र यी मानिसहरूले अरू देवताहरूका निम्ति मलाई त्याग्नेछन्। एउटा गीत लेख्, र तिनीहरूलाई सिका। त्यो दिन आउँदा त्यो तिनीहरूसँग बोल्नेछ।'],
+    ['He put the scroll beside the ark. "Even now, while I am alive, you fight with the LORD," he said. "What will you do when I am dead?"', 'उनले मुट्ठा सन्दुकको छेउमा राखे। "म जीवित हुँदै पनि तिमीहरू परमप्रभुसँग झगडा गर्छौ," उनले भने। "म मरेपछि के गर्नेछौ?"']]);
+  scene('32:1-52', 'mountain', { light: 'dusk>gold', props: 'eagle@150,h=300,in=0.95,out=3.95,s=1 crowd@-330,kind=folk,n=14', cast: 'moses@0,up joshua@80' }, [
     ['moses', 'Listen, heavens, and let the earth hear. He is the Rock. His work is perfect, and all his ways are just.', 'हे आकाश, सुन, र पृथ्वीले सुनोस्। उहाँ चट्टान हुनुहुन्छ। उहाँको काम सिद्ध छ, र उहाँका सबै मार्ग न्यायी छन्।'],
     ['moses', 'He found Jacob in a howling desert. He kept him as the apple of his eye, as an eagle stirs up her nest, and carries her young on her wings.', 'उहाँले याकूबलाई गर्जने मरुभूमिमा भेट्टाउनुभयो। उहाँले त्यसलाई आफ्नो आँखाको नानीझैँ राख्नुभयो, जसरी गरुडले आफ्नो गुँड चलाउँछ, र आफ्ना बचेरालाई पखेटामा बोक्छ।'],
     ['moses', 'But Jacob grew fat, and kicked, and forgot the Rock who gave him birth.', 'तर याकूब मोटायो, र लात हान्यो, र आफूलाई जन्म दिने चट्टानलाई बिर्स्यो।'],
+    ['moses', 'They made him jealous with strange gods, with new ones that came up yesterday. How could one man chase a thousand, unless their Rock had sold them?', 'तिनीहरूले पराई देवताले, हिजो आएका नयाँहरूले उहाँलाई डाही बनाए। तिनीहरूको चट्टानले नबेचेको भए, एक जनाले हजारलाई कसरी लखेट्न सक्थ्यो?'],
     ['lord', 'I kill and I make alive. I wound and I heal. There is no god beside me.', 'मार्ने र जीवन दिने म नै हुँ। घाइते पार्ने र निको पार्ने म नै हुँ। मबाहेक अर्को परमेश्वर छैन।'],
     ['moses', 'These are not empty words for you. They are your life.', 'यी तिमीहरूका निम्ति खोक्रा शब्द होइनन्। यी तिमीहरूको जीवन हुन्।'],
     ['That same day the LORD told him to climb Mount Nebo.', 'त्यही दिन परमप्रभुले उनलाई नेबो पर्वतमा उक्लन भन्नुभयो।']]);
@@ -191,9 +211,10 @@ part('The last mountain', 'अन्तिम पर्वत', () => {
     ['Zebulun and Issachar will feast by the sea. Gad is a lion, and Dan a lion\'s cub. Naphtali is full, and Asher dips his foot in oil.', 'जबूलून र इस्साखार समुद्रको छेउमा भोज गर्नेछन्। गाद सिंह हो, र दान सिंहको डमरु। नप्ताली भरिपूर्ण छ, र आशेरले आफ्नो खुट्टा तेलमा चोप्छ।'],
     ['moses', 'The eternal God is your home, and underneath are the everlasting arms.', 'अनन्त परमेश्वर तिमीहरूको वासस्थान हुनुहुन्छ, र मुनि उहाँका सनातन पाखुरा छन्।'],
     ['moses', 'Happy are you, Israel! Who is like you, a people saved by the LORD?', 'हे इस्राएल, तिमीहरू धन्य हौ! परमप्रभुले बचाउनुभएको तिमीहरूजस्तो जाति को छ र?']]);
-  scene('34:1-12', 'top', { light: 'gold>night', cast: 'moses@-40,out=2.1 joshua@60,in=3.95', back: (k, t) => starry(t, 90, seg(k, 2, 5)) }, [
+  scene('34:1-12', 'top', { light: 'gold>night', cast: 'moses@-40,out=3.1 joshua@60,in=4.95', back: (k, t) => starry(t, 90, seg(k, 3, 6)) }, [
     ['Moses climbed Mount Nebo alone. The LORD showed him the whole land: Gilead, Judah to the western sea, and Jericho, the city of palm trees.', 'मोशा एक्लै नेबो डाँडामा उक्ले। परमप्रभुले उनलाई सारा देश देखाउनुभयो: गिलाद, पश्चिमी समुद्रसम्मको यहूदा, र खजूरका रूखहरूको सहर यरीहो।'],
     ['lord', 'This is the land I promised to Abraham, Isaac and Jacob. I have let you see it with your eyes, but you will not go over.', 'मैले अब्राहाम, इसहाक र याकूबलाई दिन्छु भनेको देश यही हो। मैले तँलाई त्यो आफ्नै आँखाले देख्न दिएको छु, तर तँ पारि जानेछैनस्।'],
+    ['He looked for a long time.', 'उनले धेरै बेरसम्म हेरे।'],
     ['There Moses, the servant of the LORD, died. The LORD buried him in a valley, and to this day no one knows where his grave is.', 'त्यहीँ परमप्रभुका दास मोशा मरे। परमप्रभुले उनलाई एउटा बेँसीमा गाड्नुभयो, र आजसम्म उनको चिहान कसैलाई थाहा छैन।'],
     ['He was a hundred and twenty years old. His eyes were not dim, and his strength had not gone.', 'उनी एक सय बीस वर्षका थिए। उनका आँखा धमिला भएका थिएनन्, र उनको बल घटेको थिएन।'],
     ['Joshua was full of the spirit of wisdom, for Moses had laid his hands on him.', 'यहोशू बुद्धिको आत्माले भरिएका थिए, किनभने मोशाले उनीमाथि हात राखेका थिए।'],

@@ -10,11 +10,12 @@ part('The orphan who became queen', 'रानी बनेकी अनाथ',
     ['She would not come.', 'उनी आइनन्।'],
     ['The king burned with anger. "If this gets about, every wife will despise her husband," said his advisers. And Vashti was queen no more.', 'राजा रिसले जले। "यो फैलियो भने हरेक पत्नीले आफ्नो पतिलाई तुच्छ ठान्नेछन्," उनका सल्लाहकारहरूले भने। अनि वश्ती रानी रहिनन्।'],
     ['Letters went to every province, in every language, that each man should be master in his own house.', 'हरेक पुरुष आफ्नै घरको मालिक होस् भनी हरेक प्रान्तमा, हरेक भाषामा, चिठीहरू गए।']]);
-  scene('2:1-23', 'persia', { light: 'dawn>night', cast: 'mordecai@-90 esthery@0,out=3.9 maid@80,out=3.9 maid@130,id=m2,out=3.9 esther@20,in=3.9 ahasuerus@110,in=3.9' }, [
+  scene('2:1-23', 'persia', { light: 'dawn>night', cast: 'mordecai@-90 esthery@0,out=4.9 maid@80,out=4.9 maid@130,id=m2,out=4.9 esther@20,in=4.9 ahasuerus@110,in=4.9' }, [
     ['They looked for a new queen through the whole empire. In Susa lived a Jew named Mordecai, who had brought up his cousin Esther, an orphan.', 'तिनीहरूले सारा साम्राज्यमा नयाँ रानी खोजे। शूशनमा मोर्दकै नाउँका एक जना यहूदी बस्थे, जसले आफ्नी अनाथ काकाकी छोरी एस्तरलाई हुर्काएका थिए।'],
     ['She was taken to the palace with the other girls. "Do not tell anyone who your people are," he told her.', 'अरू केटीहरूसँगै उनी दरबारमा लगिइन्। "तिमी कुन जातिकी हौ, कसैलाई नबताउनू," उनले भने।'],
     ['Every day he walked past the courtyard to ask how she was.', 'उनी कस्ती छिन् भनी सोध्न उनी हरेक दिन चोकको छेउबाट हिँड्थे।'],
     ['Twelve months they were prepared, six with oil of myrrh and six with perfumes, before each one went to the king for a night.', 'हरेक एक रातका निम्ति राजाकहाँ जानुअगि तिनीहरूलाई बाह्र महिना तयार पारियो, छ महिना मूर्रको तेलले र छ महिना अत्तरले।'],
+    ['Esther asked for nothing but what the king\'s servant advised, and everyone who saw her liked her.', 'एस्तरले राजाका सेवकले सल्लाह दिएभन्दा बढी केही मागिनन्, र उनलाई देख्ने सबैले मन पराए।'],
     ['The king loved Esther more than all the others, and set the crown on her head.', 'राजाले अरू सबैभन्दा बढी एस्तरलाई प्रेम गरे, र उनको शिरमा मुकुट लगाइदिए।'],
     ['Mordecai, sitting at the gate, heard two guards plotting to kill the king. He told Esther, and the king was saved. It was written in the book of records, and forgotten.', 'ढोकामा बसेका मोर्दकैले दुई पहरेदारले राजालाई मार्ने षड्यन्त्र गरेको सुने। उनले एस्तरलाई भने, र राजा बचे। त्यो अभिलेखको पुस्तकमा लेखियो, र बिर्सियो।']]);
   scene('3:1-15', 'gate', { light: 'day>dusk', props: 'scroll@130,y=620,in=4.9', cast: 'haman@60,mad mordecai@-90 man2@-10,bow,out=3.9 man5@130,bow,out=3.9 ahasuerus@130,in=3.9' }, [
@@ -25,20 +26,22 @@ part('The orphan who became queen', 'रानी बनेकी अनाथ',
     ['haman', 'There is a certain people scattered through your empire, and they do not keep the king\'s laws. Let them be destroyed, and I will pay ten thousand talents of silver.', 'तपाईंको साम्राज्यभरि छरिएको एउटा जाति छ, र तिनीहरूले राजाका नियम मान्दैनन्। तिनीहरूलाई नाश गरियोस्, र म दश हजार तोडा चाँदी दिनेछु।'],
     ['The king gave him his ring. Letters went out to every province, to kill all the Jews, young and old, in a single day. And the king and Haman sat down to drink.', 'राजाले उसलाई आफ्नो औँठी दिए। जवान र वृद्ध सबै यहूदीलाई एकै दिनमा मार्न हरेक प्रान्तमा पत्र पठाइए। अनि राजा र हामान पिउन बसे।'],
     ['But the city of Susa was bewildered.', 'तर शूशन सहर अलमलमा पर्यो।']]);
-  scene('4:1-17', 'gate', { light: 'dusk>night', cast: 'mordecai@-60,sad,rough=1 messenger@30,out=2.9 esther@60,in=2.9,sad' }, [
+  scene('4:1-17', 'gate', { light: 'dusk>night', cast: 'mordecai@-60,sad,rough=1 messenger@30,out=3.9 esther@60,in=3.9,sad' }, [
     ['Mordecai put on sackcloth and ashes, and cried out in the middle of the city.', 'मोर्दकैले भाङ्ग्रा र खरानी लगाए, र सहरको बीचमा चर्को स्वरले रोए।'],
     ['In every province where the order came, the Jews fasted and wept. Esther sent him clothes, and he would not take them.', 'आज्ञा पुगेको हरेक प्रान्तमा यहूदीहरूले उपवास बसे र रोए। एस्तरले उनलाई लुगा पठाइन्, र उनले लिएनन्।'],
     ['He sent Esther a copy of the order. "Go to the king, and plead for your people."', 'उनले एस्तरलाई आज्ञापत्रको प्रतिलिपि पठाए। "राजाकहाँ जाऊ, र आफ्नो जातिको निम्ति बिन्ती गर।"'],
+    ['mordecai', 'Ten thousand talents, he has promised the king for our lives.', 'हाम्रो जीवनको निम्ति उसले राजालाई दस हजार तोडा चाँदी दिने वाचा गरेको छ।'],
     ['esther', 'Anyone who goes to the king without being called must die, unless he holds out his golden sceptre. He has not called me for thirty days.', 'नबोलाईकन राजाकहाँ जाने जोसुकै मर्नैपर्छ, उनले सुनको राजदण्ड नपसारेसम्म। उनले मलाई तीस दिनदेखि बोलाएका छैनन्।'],
     ['mordecai', 'Do not think that you will escape in the palace. Help will come from somewhere. But who knows whether you have become queen for just such a time as this?', 'दरबारमा हुँदैमा तिमी उम्कनेछ्यौ भनी नठान। सहायता कतैबाट आउनेछ। तर तिमी यस्तै समयका निम्ति रानी भएकी हौ कि, कसलाई थाहा छ?'],
     ['esther', 'Gather all the Jews, and fast for me three days. Then I will go to the king, though it is against the law. And if I perish, I perish.', 'सबै यहूदीलाई भेला गर्नुहोस्, र मेरो निम्ति तीन दिन उपवास बस्नुहोस्। त्यसपछि नियमविरुद्ध भए पनि म राजाकहाँ जानेछु। अनि नष्ट भएँ भने नष्ट हुन्छु।'], .6]);
 });
 
 part('The night the king could not sleep', 'राजालाई निद्रा नलागेको रात', () => {
-  scene('5:1-14', 'persia', { light: 'dawn>dusk', props: 'throne@170 table@20,s=.9,in=2.9,out=4.9', cast: 'esther@-50,out=4.9 ahasuerus@130,out=4.9 haman@60,in=2.9 zeresh@130,in=4.9' }, [
+  scene('5:1-14', 'persia', { light: 'dawn>dusk', props: 'throne@170 table@20,s=.9,in=3.9,out=5.9', cast: 'esther@-50,out=5.9 ahasuerus@130,out=5.9 haman@60,in=3.9 zeresh@130,in=5.9' }, [
     ['On the third day Esther put on her royal robes, and stood in the inner court. The king saw her, and held out the golden sceptre.', 'तेस्रो दिन एस्तरले आफ्नो राजकीय वस्त्र लगाइन्, र भित्री चोकमा उभिइन्। राजाले उनलाई देखे, र सुनको राजदण्ड पसारे।'],
     ['ahasuerus', 'What is it, Queen Esther? You shall have it, even half of my kingdom.', 'के छ, रानी एस्तर? तिमीले पाउनेछ्यौ, मेरो आधा राज्यसमेत।'],
     ['esther', 'Let the king and Haman come today to the feast that I have prepared.', 'मैले तयार पारेको भोजमा आज राजा र हामान आउनुहोस्।'],
+    ['esther', 'If I have found favour with the king, come again tomorrow, both of you, and then I will tell you.', 'राजाको नजरमा मैले निगाह पाएकी छु भने, भोलि फेरि आउनुहोस्, तपाईंहरू दुवै, र त्यसपछि म बताउनेछु।'],
     ['At the feast she asked only that they come again tomorrow.', 'भोजमा उनले भोलि पनि आउनुहोस् भनी मात्र मागिन्।'],
     ['"Even the queen invites no one but me," said Haman. "But all of it is nothing to me while I see that Jew at the gate."', '"रानीले पनि मलाई बाहेक कसैलाई बोलाउनुभएन," हामानले भने। "तर ढोकामा त्यो यहूदीलाई देखुन्जेल यो सबै मेरा निम्ति केही होइन।"'],
     ['"Build a gallows seventy-five feet high," said his wife Zeresh and all his friends, "and ask for him to be hanged on it in the morning."', '"पचहत्तर फिट अग्लो झुण्ड्याउने खम्बा बनाउनुहोस्," उनकी पत्नी जेरेश र सबै साथीले भने, "र बिहान उसलाई त्यसमा झुण्ड्याउन माग्नुहोस्।"']]);
@@ -52,16 +55,19 @@ part('The night the king could not sleep', 'राजालाई निद्�
   scene('7:1-10', 'persia', { light: 'gold>dusk', props: 'table@30,s=1', cast: 'esther@-50 ahasuerus@110,mad haman@190,sad' }, [
     ['ahasuerus', 'Now tell me, Queen Esther. What is your wish?', 'अब भन, रानी एस्तर। तिम्रो इच्छा के हो?'],
     ['esther', 'Let my life be given to me, and the life of my people. For we have been sold, I and my people, to be destroyed.', 'मलाई मेरो प्राण, र मेरा मानिसको प्राण दिइयोस्। किनकि म र मेरो जाति नाश हुन बेचिएका छौँ।'],
+    ['esther', 'If we had only been sold as slaves I would have kept silent, and not troubled the king.', 'हामी दासका रूपमा मात्र बेचिएका भए, म चुप लाग्ने थिएँ, र राजालाई दुःख दिने थिइनँ।'],
     ['ahasuerus', 'Who is he? Where is the man who has dared to do this?', 'त्यो को हो? यस्तो गर्ने आँट गर्ने मानिस कहाँ छ?'],
     ['esther', 'The enemy is this wicked Haman!', 'शत्रु यही दुष्ट हामान हो!'],
     ['The king went out into the garden in his anger. Haman fell on the queen\'s couch to beg for his life, just as the king came back.', 'राजा रिसाएर बगैँचामा निस्के। हामान आफ्नो ज्यानको बिन्ती गर्न रानीको पलङमा घोप्टो परे, ठीक त्यही बेला राजा फर्के।'],
+    ['"The gallows is standing at Haman\'s own house," said one of the servants. "Use it," said the king.', '"फाँसीको खम्बा हामानकै घरमा खडा छ," एक जना सेवकले भने। "त्यही प्रयोग गर," राजाले भने।'],
     ['And Haman was put to death on the gallows that he had built for Mordecai.', 'अनि हामानलाई मोर्दकैको निम्ति उसले बनाएकै खम्बामा मारियो।']]);
 });
 
 part('The days of Purim', 'पूरीमका दिन', () => {
-  scene('8:1-17', 'persia', { light: 'dusk>dawn', props: 'scroll@10,y=620,in=2.9 horse@-240,n=2,in=2.9,s=.9', cast: 'esther@-60,sad mordecai@20,in=1.95,mantle=#3A4A9A,hat=crown ahasuerus@120' }, [
+  scene('8:1-17', 'persia', { light: 'dusk>dawn', props: 'scroll@10,y=620,in=3.9 horse@-240,n=2,in=3.9,s=.9', cast: 'esther@-60,sad mordecai@20,in=2.95,mantle=#3A4A9A,hat=crown ahasuerus@120' }, [
     ['But the letters had gone out, and a law of the Persians could not be taken back. Esther fell at the king\'s feet, and wept.', 'तर पत्रहरू गइसकेका थिए, र फारसीहरूको नियम फिर्ता लिन सकिँदैनथ्यो। एस्तर राजाको पाउमा परेर रोइन्।'],
     ['esther', 'How can I bear to see the evil that will come to my people?', 'मेरा मानिसमाथि आउने विपत्ति म कसरी हेर्न सकूँ?'],
+    ['ahasuerus', 'I have given you Haman\'s house. Now write to the Jews as you think best, in my name, and seal it with my ring.', 'मैले तिमीलाई हामानको घर दिएको छु। अब मेरो नाममा यहूदीहरूलाई आफूलाई जे असल लाग्छ त्यही लेख, र मेरो औँठीले छाप लगाऊ।'],
     ['The king gave his ring to Mordecai. "Write another law."', 'राजाले आफ्नो औँठी मोर्दकैलाई दिए। "अर्को नियम लेख।"'],
     ['Riders on fast horses carried it from India to Cush. On that day the Jews could gather and defend their lives.', 'छिटो घोडा चढ्नेहरूले त्यो भारतदेखि कूशसम्म पुर्याए। त्यस दिन यहूदीहरू भेला भई आफ्नो प्राणको रक्षा गर्न सक्थे।'],
     ['Mordecai went out in robes of blue and white, and the city of Susa shouted for joy. For the Jews there was light, and gladness, and honour.', 'मोर्दकै नीलो र सेतो पोशाकमा निस्के, र शूशन सहर आनन्दले करायो। यहूदीहरूका निम्ति उज्यालो, खुसी र आदर थियो।']]);

@@ -2,18 +2,21 @@
 people({ ahaziah: { like: 'king', name: ['Ahaziah', 'अहज्याह'], mantle: '#6A3A6A' }, widow: { like: 'woman4', name: ['The widow', 'विधवा'] }, shunem: { like: 'woman2', name: ['The woman of Shunem', 'शूनेमकी स्त्री'] }, gehazi: { like: 'servant', name: ['Gehazi', 'गेहजी'] }, naaman: { like: 'captain', name: ['Naaman', 'नामान'], mantle: '#2E5A6A' }, slavegirl: { like: 'girl', name: ['The slave girl', 'दासी केटी'] }, jking: { like: 'king', name: ['The king of Israel', 'इस्राएलका राजा'], mantle: '#4A6A3A' }, leper: { like: 'servant', name: ['The four sick men', 'चार बिरामी मानिस'], rough: 1, hat: 'cloth', hc: '#D8CCB8' }, leper2: { like: 'man5', name: ['The four sick men', 'चार बिरामी मानिस'], rough: 1 }, hazael: { like: 'captain', name: ['Hazael', 'हजाएल'] }, jehu: { like: 'captain', name: ['Jehu', 'येहू'], mantle: '#8A2E2E' }, athaliah: { like: 'queen', name: ['Athaliah', 'अतल्याह'], mantle: '#3A1E3E' }, jehoiada: { like: 'highpriest', name: ['Jehoiada', 'यहोयादा'] }, joashk: { like: 'boy', name: ['Joash', 'योआश'], hat: 'crown' }, sennacherib: { like: 'assyrian', name: ['The Assyrian commander', 'अश्शूरी सेनापति'] }, hilkiah: { like: 'highpriest', name: ['Hilkiah', 'हिल्कियाह'] }, huldah: { like: 'woman3', name: ['Huldah', 'हुल्दा'] }, zedekiah: { like: 'king', name: ['Zedekiah', 'सिदकियाह'], mantle: '#5A4A7A' } });
 
 part('The chariot of fire', 'आगोको रथ', () => {
-  scene('1:1-18', 'hills', { light: 'dawn>gold', props: 'fire@230,s=1.1,in=3.9,out=5', cast: 'elijah@0,sit captain@150,in=1.95,mad,out=5 soldier@220,in=1.95,out=5 captain@130,id=c3,in=5,kneel' }, [
+  scene('1:1-18', 'hills', { light: 'dawn>gold', props: 'fire@230,s=1.1,in=4.9,out=6', cast: 'elijah@0,sit captain@150,in=2.95,mad,out=6 soldier@220,in=2.95,out=6 captain@130,id=c3,in=6,kneel' }, [
     ['King Ahaziah fell through the lattice of his upper room. He sent to ask the god of Ekron if he would live. Elijah stopped the messengers. "Is there no God in Israel?"', 'राजा अहज्याह आफ्नो माथिल्लो कोठाको झ्यालबाट खसे। आफू बाँच्छु कि भनी सोध्न उनले एक्रोनको देवताकहाँ दूत पठाए। एलियाले दूतहरूलाई रोके। "के इस्राएलमा परमेश्वर हुनुहुन्न?"'],
+    ['elijah', 'You will not leave the bed you are lying on. You will surely die.', 'तपाईं पल्टिनुभएको ओछ्यानबाट उठ्नुहुनेछैन। तपाईं निश्चय मर्नुहुनेछ।'],
     ['"What did he look like?" asked the king. "He wore a coat of hair, and a leather belt." "It is Elijah!"', '"उनी कस्ता देखिन्थे?" राजाले सोधे। "उनले रौँको लुगा र छालाको पेटी लगाएका थिए।" "त्यो एलिया हो!"'],
     ['The king sent a captain with fifty men to fetch him.', 'उनलाई ल्याउन राजाले एक जना कप्तानलाई पचास जनासँग पठाए।'],
     ['captain', 'Man of God, the king says, come down!', 'हे परमेश्वरका जन, राजा भन्नुहुन्छ, तल आउनुहोस्!'],
     ['Fire came down from heaven on them, and on the next fifty.', 'तिनीहरूमाथि स्वर्गबाट आगो झर्यो, र अर्को पचासमाथि पनि।'],
     ['The third captain went on his knees and begged for his life, and Elijah went with him. And the king died, as Elijah had said.', 'तेस्रो कप्तानले घुँडा टेकेर आफ्नो प्राणको भिख मागे, र एलिया उनीसँग गए। अनि एलियाले भनेझैँ राजा मरे।'],
     ['He left no son, so his brother Joram became king.', 'उनको छोरा थिएन, यसैले उनका भाइ योराम राजा भए।']]);
-  scene('2:1-18', 'jordan', { light: 'gold>storm', props: 'firechariot@90,y=520,s=1.1,in=2.9,out=4.3', cast: 'elijah@-20,out=3 elisha@-100 elijah@90,id=e2,y=460,z=-30,s=.8,in=3,out=4.2,up' }, [
+  scene('2:1-18', 'jordan', { light: 'gold>storm', props: 'firechariot@90,y=520,s=1.1,in=4.9,out=6.3', cast: 'elijah@-20,out=5 elisha@-100 elijah@90,id=e2,y=460,z=-30,s=.8,in=5,out=6.2,up' }, [
     ['Elijah knew that this was his last day. Three times he told Elisha to stay behind.', 'यो आफ्नो अन्तिम दिन हो भनी एलियालाई थाहा थियो। तीन पटक उनले एलीशालाई पछि बस्न भने।'],
     ['elisha', 'As the LORD lives, and as you live, I will not leave you.', 'जीवित परमप्रभु र तपाईंको प्राणको शपथ, म तपाईंलाई छोड्नेछैनँ।'],
+    ['"Do you know that the LORD will take your master from you today?" the young prophets asked him. "I know. Say nothing."', '"आज परमप्रभुले तपाईंका मालिकलाई लैजानुहुनेछ भन्ने तपाईंलाई थाहा छ?" जवान अगमवक्ताहरूले उनलाई सोधे। "थाहा छ। चुप लाग।"'],
     ['Elijah struck the Jordan with his rolled cloak, and they crossed on dry ground. "What shall I give you?" "A double share of your spirit."', 'एलियाले बेरेको खास्टोले यर्दनलाई हिर्काए, र तिनीहरू सुक्खा भूमिमा तरे। "म तिमीलाई के दिऊँ?" "तपाईंको आत्माको दोब्बर भाग।"'],
+    ['elijah', 'You have asked a hard thing. If you see me when I am taken, it will be yours.', 'तिमीले गाह्रो कुरा माग्यौ। म लगिँदा तिमीले मलाई देख्यौ भने, त्यो तिम्रो हुनेछ।'],
     ['They were still walking and talking when a chariot of fire and horses of fire came between them, and Elijah went up to heaven in a whirlwind.', 'तिनीहरू हिँड्दै, कुरा गर्दै गर्दा आगोको रथ र आगोका घोडाहरू तिनीहरूका बीचमा आए, र एलिया भुमरीमा स्वर्गतिर गए।'],
     ['elisha', 'My father, my father! The chariots of Israel, and its horsemen!', 'मेरा बुबा, मेरा बुबा! इस्राएलका रथहरू र त्यसका घोडचढीहरू!'],
     ['He picked up the cloak that had fallen, and struck the water. "Where is the LORD, the God of Elijah?" And the river opened for him too.', 'उनले खसेको खास्टो टिपे, र पानीलाई हिर्काए। "एलियाका परमेश्वर परमप्रभु कहाँ हुनुहुन्छ?" अनि नदी उनको निम्ति पनि उघ्रियो।'],
@@ -35,28 +38,32 @@ part('The chariot of fire', 'आगोको रथ', () => {
 });
 
 part('A mother, a general, and a little servant girl', 'एउटी आमा, एक सेनापति, र एउटी सानी दासी', () => {
-  scene('4:8-37', 'upper', { light: 'day>gold', props: 'bed@120,s=1', cast: 'elisha@-40 shunem@-120 boy@10,in=2.95,out=3.95 boy@130,id=b2,lie,y=676,in=3.95,out=6.2 boy@50,id=b3,in=6.2 gehazi@-200' }, [
+  scene('4:8-37', 'upper', { light: 'day>gold', props: 'bed@120,s=1', cast: 'elisha@-40 shunem@-120 boy@10,in=3.95,out=4.95 boy@130,id=b2,lie,y=676,in=4.95,out=8.2 boy@50,id=b3,in=8.2 gehazi@-200' }, [
     ['A woman of Shunem gave Elisha food whenever he passed, and built a little room for him on the roof, with a bed, a table, a chair and a lamp.', 'शूनेमकी एउटी स्त्रीले एलीशा आउँदा सधैँ खाना दिन्थिन्, र छानामा उनको निम्ति एउटा सानो कोठा बनाइन्, ओछ्यान, टेबल, कुर्सी र बत्तीसहित।'],
     ['She had no child. "This time next year," he said, "you will hold a son in your arms."', 'उनको सन्तान थिएन। "अर्को वर्ष यही समयमा," उनले भने, "तिमीले काखमा छोरा लिनेछ्यौ।"'],
+    ['elisha', 'You have taken all this trouble for us. What can I do for you?', 'तपाईंले हाम्रा निम्ति यति दुःख गर्नुभयो। म तपाईंका निम्ति के गर्न सक्छु?'],
     ['shunem', 'No, my lord, do not deceive your servant.', 'होइन, मेरा मालिक, आफ्नी दासीलाई नछल्नुहोस्।'],
     ['And she had a son. One day among the reapers the boy cried, "My head, my head!"', 'अनि उनले छोरा जन्माइन्। एक दिन कटनी गर्नेहरूका बीचमा बालक कराए, "मेरो टाउको, मेरो टाउको!"'],
     ['He sat on his mother\'s lap until noon, and died. She laid him on the prophet\'s bed, shut the door, and rode to Mount Carmel. "Is all well?" "All is well," she said, and took hold of his feet.', 'उनी दिउँसोसम्म आमाको काखमा बसे, र मरे। उनले तिनलाई अगमवक्ताको ओछ्यानमा सुताइन्, ढोका बन्द गरिन्, र कर्मेल डाँडामा गइन्। "सबै ठीकै छ?" "ठीकै छ," उनले भनिन्, र उनका खुट्टा समातिन्।'],
     ['shunem', 'Did I ask you for a son, my lord? I will not leave you.', 'मेरा मालिक, के मैले तपाईंसँग छोरो मागेकी थिएँ र? म तपाईंलाई छोड्दिनँ।'],
+    ['elisha', 'Her heart is full of pain, and the LORD has hidden it from me.', 'उनको मन पीडाले भरिएको छ, र परमप्रभुले त्यो मबाट लुकाउनुभएको छ।'],
     ['Elisha lay on the child, mouth to mouth, eyes to eyes, hands to hands. The boy sneezed seven times, and opened his eyes.', 'एलीशा बालकमाथि पल्टिए, मुखमा मुख, आँखामा आँखा, हातमा हात राखेर। बालकले सात पटक हाच्छ्युँ गर्यो, र आँखा खोल्यो।'],
     ['elisha', 'Take up your son.', 'आफ्नो छोरालाई लेऊ।']]);
   scene('4:38-44', 'camp', { light: 'dusk>gold', props: 'fire@60,s=.5 jar@60,y=700,s=.9 basket@150,y=712,in=1.95', cast: 'elisha@-40 man1@130 man3@180 gehazi@-130' }, [
     ['In a famine Elisha\'s servant made a stew for the young prophets, and someone put wild gourds in it.', 'अनिकालमा एलीशाका सेवकले जवान अगमवक्ताहरूका निम्ति तरकारी पकाए, र कसैले त्यसमा जङ्गली फर्सी हाल्यो।'],
     ['"There is death in the pot!" they cried. He threw in a handful of flour, and it was good to eat.', '"भाँडोमा मृत्यु छ!" तिनीहरू कराए। उनले एक मुट्ठी पिठो हाले, र त्यो खान योग्य भयो।'],
     ['A man brought twenty small loaves of barley. "How can I set this before a hundred men?" said the servant. They ate, and there was some left over.', 'एक जना मानिसले जौका बीस साना रोटी ल्याए। "म यो सय जनाको सामु कसरी राखूँ?" सेवकले भने। तिनीहरूले खाए, र केही उब्रियो।']]);
-  scene('5:1-27', 'jordan', { light: 'day>dusk', props: 'chariot@300,s=.9 gold@120,y=716,s=.7,in=6.9', cast: 'naaman@40,mad slavegirl@-60,out=1.95 servant@110,in=2,out=6.9 elisha@-60,in=4 gehazi@-130,in=6.9,sad' }, [
+  scene('5:1-27', 'jordan', { light: 'day>dusk', props: 'chariot@300,s=.9 gold@120,y=716,s=.7,in=7.9', cast: 'naaman@40,mad slavegirl@-60,out=1.95 servant@110,in=2,out=7.9 elisha@-60,in=5 gehazi@-130,in=7.9,sad' }, [
     ['Naaman, the great general of Aram, had a skin disease. An Israelite girl, taken captive to serve his wife, said, "If only my master would see the prophet in Samaria!"', 'अरामका महान् सेनापति नामानलाई छालाको रोग थियो। उनकी पत्नीको सेवा गर्न कैद गरेर ल्याइएकी एउटी इस्राएली केटीले भनिन्, "मेरा मालिकले सामरियाका अगमवक्तालाई भेट्नुभए हुन्थ्यो!"'],
     ['The king of Israel tore his clothes when he read the letter. "Am I God, to cure a man?" "Send him to me," said Elisha.', 'चिठी पढेर इस्राएलका राजाले आफ्ना लुगा च्याते। "के म परमेश्वर हुँ, र मानिसलाई निको पारूँ?" "उनलाई मकहाँ पठाउनुहोस्," एलीशाले भने।'],
     ['Elisha did not even come out to him. He sent a message: "Wash in the Jordan seven times."', 'एलीशा उनलाई भेट्न बाहिरसमेत निस्किएनन्। उनले खबर पठाए: "यर्दनमा सात पटक नुहाउनुहोस्।"'],
+    ['naaman', 'I thought he would come out, and call on his God, and wave his hand over me!', 'मैले त उनी बाहिर आएर आफ्ना परमेश्वरलाई पुकार्नेछन्, र ममाथि हात हल्लाउनेछन् भन्ठानेको थिएँ!'],
     ['naaman', 'Are not the rivers of Damascus better than all the waters of Israel?', 'के दमस्कसका नदीहरू इस्राएलका सबै पानीभन्दा असल छैनन् र?'],
     ['"If he had asked something great, you would have done it," said his servants. So he went down and dipped seven times, and his skin became like a little child\'s. "Now I know there is no God but in Israel."', '"उनले ठूलो कुरा भनेका भए तपाईंले गर्नुहुनेथियो," उनका सेवकहरूले भने। त्यसैले उनी झरे र सात पटक डुबे, र उनको छाला सानो बालकको जस्तै भयो। "अब मैले जानेँ, इस्राएलमा बाहेक अन्त परमेश्वर हुनुहुन्न।"'],
     ['naaman', 'When my master leans on my arm in the temple of his god, and I bow too, may the LORD forgive me.', 'मेरा मालिक आफ्नो देवताको मन्दिरमा मेरो हातमा अडेस लाग्दा म पनि निहुर्छु भने, परमप्रभुले मलाई क्षमा गर्नुहोस्।'],
     ['elisha', 'Go in peace.', 'शान्तिसँग जानुहोस्।'],
-    ['Elisha would take no gift. But his servant Gehazi ran after the chariot and lied to get silver, and the sickness of Naaman came on him.', 'एलीशाले कुनै उपहार लिएनन्। तर उनको सेवक गेहजी रथको पछि दौड्यो, र ढाँटेर चाँदी लियो, र नामानको रोग उसैलाई लाग्यो।'], .6]);
+    ['Elisha would take no gift. But his servant Gehazi ran after the chariot and lied to get silver, and the sickness of Naaman came on him.', 'एलीशाले कुनै उपहार लिएनन्। तर उनको सेवक गेहजी रथको पछि दौड्यो, र ढाँटेर चाँदी लियो, र नामानको रोग उसैलाई लाग्यो।'],
+    ['elisha', 'Where have you been, Gehazi? Did not my heart go with you, when the man got down from his chariot?', 'गेहजी, तिमी कहाँ गएका थियौ? त्यो मानिस रथबाट ओर्लँदा के मेरो मन तिमीसँगै थिएन?'], .6]);
 });
 
 part('Chariots on the hills, and a hidden boy', 'पहाडभरि रथ, र लुकाइएको बालक', () => {
@@ -74,7 +81,9 @@ part('Chariots on the hills, and a hidden boy', 'पहाडभरि रथ, �
     ['"Not if the LORD opened windows in heaven!" said the king\'s officer. "You will see it," said Elisha, "but you will not eat of it."', '"परमप्रभुले आकाशमा झ्याल खोल्नुभए पनि होइन!" राजाका अधिकारीले भने। "तिमीले त्यो देख्नेछौ," एलीशाले भने, "तर त्यसबाट खानेछैनौ।"'],
     ['Four men with the skin disease sat outside the gate. "If we stay we die. Let us go to the enemy."', 'छालाको रोग लागेका चार जना मानिस ढोकाबाहिर बसेका थिए। "बस्यौँ भने मर्छौँ। शत्रुकहाँ जाऔँ।"'],
     ['The camp was empty. The LORD had made the army hear the sound of chariots, and it had run, leaving its tents, its horses and its food.', 'छाउनी खाली थियो। परमप्रभुले सेनालाई रथहरूको आवाज सुनाउनुभएको थियो, र त्यो पाल, घोडा र खाना छोडेर भागेको थियो।'],
+    ['They went from tent to tent, and ate and drank, and hid silver and gold.', 'तिनीहरू पाल-पाल गए, खाए र पिए, र चाँदी र सुन लुकाए।'],
     ['leper', 'This is a day of good news, and we are keeping quiet. Let us go and tell them.', 'आज सुसमाचारको दिन हो, र हामी चुप बसेका छौँ। गएर तिनीहरूलाई बताऔँ।'],
+    ['The king feared a trap, and sent two men on horses. The road to the Jordan was covered with clothes and weapons thrown away in haste.', 'राजालाई पासो होला भन्ने डर लाग्यो, र उनले घोडामा दुई जना पठाए। यर्दनसम्मको बाटो हतारमा फालिएका लुगा र हतियारले ढाकिएको थियो।'],
     ['The people rushed out through the gate, and the officer was crushed there. Flour was sold as the prophet had said.', 'मानिसहरू ढोकाबाट हूल गरेर निस्के, र अधिकारी त्यहीँ कुल्चिए। अगमवक्ताले भनेझैँ पिठो बिक्यो।']]);
   scene('8:1-29', 'room', { light: 'day>dusk', props: 'bed@200,s=1,in=2', cast: 'shunem@-130,out=2 jking@-40,out=2 elisha@-30,in=2,sad hazael@60,in=2' }, [
     ['The woman of Shunem came home after seven years of famine, just as Gehazi was telling the king her story. And the king gave back her land.', 'शूनेमकी स्त्री सात वर्षको अनिकालपछि घर फर्किन्, ठिक त्यही बेला जब गेहजीले राजालाई उनैको कथा सुनाउँदै थियो। अनि राजाले उनको जमिन फिर्ता दिए।'],
@@ -87,13 +96,15 @@ part('Chariots on the hills, and a hidden boy', 'पहाडभरि रथ, �
 });
 
 part('The chariot of Jehu', 'येहूको रथ', () => {
-  scene('9:1-37', 'gate', { light: 'dawn>dusk', props: 'chariot@-130,s=1,in=2 dog@190,n=2,in=5.9', cast: 'jehu@-60 prophet@20,out=2 jking@120,in=2,out=4.9 jezebel@100,y=500,s=.62,in=4.9,out=5.9' }, [
+  scene('9:1-37', 'gate', { light: 'dawn>dusk', props: 'chariot@-130,s=1,in=3 dog@190,n=2,in=7.9', cast: 'jehu@-60 prophet@20,out=3 jking@120,in=3,out=5.9 jezebel@100,y=500,s=.62,in=5.9,out=7.9' }, [
     ['Elisha sent a young prophet to the army camp, to pour oil on Jehu, a captain. "You will strike down the house of Ahab." And he opened the door and ran.', 'एलीशाले येहू नाउँका कप्तानमाथि तेल खन्याउन एक जना जवान अगमवक्तालाई सेनाको छाउनीमा पठाए। "तपाईंले आहाबको घरानालाई नाश गर्नुहुनेछ।" अनि उनी ढोका खोलेर भागे।'],
     ['"What did that madman want?" asked the other officers. When he told them they threw their cloaks under his feet and blew the trumpet. "Jehu is king!"', '"त्यो पागलले के चाहेको थियो?" अरू अधिकारीहरूले सोधे। उनले बताएपछि तिनीहरूले आफ्ना लुगा उनको खुट्टामुनि ओछ्याए, र तुरही फुके। "येहू राजा हुन्!"'],
+    ['Twice the watchman on the tower of Jezreel saw a rider go out to ask, "Is it peace?" Neither came back.', 'यिज्रेलको धरहराको पहरेदारले "शान्ति छ?" भनी सोध्न निस्केको घोडसवार दुई पटक देख्यो। कोही फर्केन।'],
     ['"The driving is like Jehu\'s," said the watchman. "He drives like a madman."', '"रथ हाँकाइ येहूकै जस्तो छ," पहरेदारले भन्यो। "ऊ पागलले झैँ हाँक्छ।"'],
     ['The king of Israel rode out. "Is it peace, Jehu?" "What peace, while your mother Jezebel lives?" And his arrow went through the king\'s heart, in the field that had been Naboth\'s.', 'इस्राएलका राजा रथमा निस्के। "येहू, शान्ति छ?" "तपाईंकी आमा ईजेबेल जीवित रहुन्जेल के शान्ति?" अनि उनको काँडले राजाको मुटु छेड्यो, नाबोतको भएको त्यही खेतमा।'],
     ['King Ahaziah of Judah was with him, and fled, and was struck down too.', 'यहूदाका राजा अहज्याह उनीसँगै थिए, र भागे, र उनलाई पनि मारियो।'],
     ['Jezebel painted her eyes, and did her hair, and looked down from her window.', 'ईजेबेलले आँखामा गाजल लगाइन्, कपाल कोरिन्, र झ्यालबाट तल हेरिन्।'],
+    ['jezebel', 'Is it peace, Zimri, you murderer of your master?', 'शान्ति छ, ए आफ्नो मालिकको हत्यारा सिम्री?'],
     ['"Who is on my side?" called Jehu. Two servants threw her down. When they went to bury her the dogs had left almost nothing, as Elijah had said.', '"मेरो पक्षमा को छ?" येहू कराए। दुई सेवकले उनलाई तल फालिदिए। गाड्न जाँदा कुकुरहरूले झन्डै केही छोडेका थिएनन्, एलियाले भनेझैँ।']]);
   scene('10:1-36', 'temple', { light: 'dusk>dark', props: 'idol@150,s=1.2,out=5', cast: 'jehu@-40,mad man1@-130 priest@220,out=4.9' }, [
     ['Jehu had Ahab\'s seventy sons killed, and everyone who was left of his house.', 'येहूले आहाबका सत्तरी छोरा, र उनको घरानाका बाँकी सबैलाई मार्न लगाए।'],
@@ -102,9 +113,10 @@ part('The chariot of Jehu', 'येहूको रथ', () => {
     ['The prophet Hosea would later say that God would punish the blood that Jehu shed there.', 'पछि अगमवक्ता होशेले, येहूले त्यहाँ बगाएको रगतको दण्ड परमेश्वरले दिनुहुनेछ भने।'],
     ['He called all the priests of Baal to a great feast, and when the temple was full he sent in his soldiers. They broke down the house of Baal, and made it a latrine.', 'उनले बालका सबै पुजारीलाई ठूलो चाडमा बोलाए, र मन्दिर भरिएपछि सिपाहीहरू भित्र पठाए। तिनीहरूले बालको मन्दिर भत्काए, र त्यसलाई शौचालय बनाए।'],
     ['But he kept the golden calves, and Aram cut away piece after piece of Israel.', 'तर उनले सुनका बाछाहरू राखे, र अरामले इस्राएललाई टुक्रा-टुक्रा गरी काट्दै लग्यो।']]);
-  scene('11:1-21', 'temple', { light: 'dark>dawn', props: 'throne@60,s=.6,in=2.9', cast: 'athaliah@200,mad,out=1,holds=sword:.6 woman2@-60,holds=baby:1,out=1.9,sad jehoiada@-30,in=1.9 joashk@60,in=1.9 soldier@130,in=1.9 soldier@-120,id=s2,in=1.9 athaliah@230,id=a2,in=3,mad', }, [
+  scene('11:1-21', 'temple', { light: 'dark>dawn', props: 'throne@60,s=.6,in=3.9', cast: 'athaliah@200,mad,out=1,holds=sword:.6 woman2@-60,holds=baby:1,out=2.9,sad jehoiada@-30,in=2.9 joashk@60,in=2.9 soldier@130,in=2.9 soldier@-120,id=s2,in=2.9 athaliah@230,id=a2,in=4,mad', }, [
     ['In Judah, Queen Athaliah saw that her son was dead, and killed all the royal children, her own grandsons, to rule alone.', 'यहूदामा रानी अतल्याहले आफ्नो छोरो मरेको देखिन्, र एक्लै राज्य गर्न सबै राजकीय बालबालिका, आफ्नै नातिहरूलाई मारिन्।'],
     ['But his aunt Jehosheba stole away the baby Joash, and hid him in the temple for six years.', 'तर फुपू यहोशेबाले शिशु योआशलाई सुटुक्क लगिन्, र छ वर्षसम्म मन्दिरमा लुकाइन्।'],
+    ['The nurse was with him, and no one else knew.', 'धाई उनीसँग थिइन्, र अरू कसैलाई थाहा थिएन।'],
     ['In the seventh year the priest Jehoiada set guards around the boy, and put the crown on his head. "Long live the king!"', 'सातौँ वर्षमा पुजारी यहोयादाले बालकको वरिपरि पहरा राखे, र उसको शिरमा मुकुट लगाइदिए। "राजा अमर रहून्!"'],
     ['athaliah', 'Treason! Treason!', 'षड्यन्त्र! षड्यन्त्र!'],
     ['They led her out, and she was killed at the horse gate. Joash was seven years old when he became king.', 'तिनीहरूले उनलाई बाहिर लगे, र घोडा-ढोकामा उनी मारिइन्। राजा हुँदा योआश सात वर्षका थिए।'],
@@ -114,17 +126,19 @@ part('The chariot of Jehu', 'येहूको रथ', () => {
     ['Joash put a chest beside the altar with a hole in its lid, and the people filled it with money to mend the temple.', 'योआशले वेदीको छेउमा बिर्कोमा प्वाल भएको एउटा सन्दुक राखे, र मन्दिर मर्मत गर्न मानिसहरूले त्यो पैसाले भरे।'],
     ['It went to the carpenters, the builders and the stone cutters. No one asked them for an account, for they were honest men.', 'त्यो सिकर्मी, निर्माण गर्ने र ढुङ्गा काट्नेहरूलाई दिइयो। कसैले तिनीहरूसँग हिसाब मागेन, किनभने तिनीहरू इमानदार थिए।'],
     ['When Hazael marched on Jerusalem, Joash gave him every holy treasure to make him go. In the end his own servants killed him.', 'हजाएल यरूशलेमतिर आउँदा, योआशले उनलाई फर्काउन हरेक पवित्र खजाना दिए। अन्त्यमा उनकै सेवकहरूले उनलाई मारे।']]);
-  scene('13:1-25', 'room', { light: 'dusk>dawn', props: 'bed@130,s=1,out=3.95 tomb@180,s=.8,in=3.95', cast: 'jking@40,sad,in=.95,out=3.95 elisha@140,sit,y=668,out=3.95 man1@60,in=3.95,up man4@-60,in=3.95' }, [
+  scene('13:1-25', 'room', { light: 'dusk>dawn', props: 'bed@130,s=1,out=4.95 tomb@180,s=.8,in=4.95', cast: 'jking@40,sad,in=0.95,out=4.95 elisha@140,sit,y=668,out=4.95 man1@60,in=4.95,up man4@-60,in=4.95' }, [
     ['In Israel Jehu\'s son Jehoahaz was left with only fifty horsemen and ten chariots. "We were like dust when it is trodden."', 'इस्राएलमा येहूका छोरा यहोआहाजसँग पचास घोडचढी र दश रथ मात्र बाँकी रहे। "हामी माडिएको धूलोझैँ थियौँ।"'],
     ['Elisha lay dying, and King Jehoash wept over him. "My father, my father! The chariots of Israel, and its horsemen!"', 'एलीशा मर्न लागेका थिए, र राजा यहोआश उनीमाथि रोए। "मेरा बुबा, मेरा बुबा! इस्राएलका रथहरू, र त्यसका घोडचढीहरू!"'],
     ['elisha', 'Open the window to the east, and shoot. It is the LORD\'s arrow of victory!', 'पूर्वतिरको झ्याल खोल्नुहोस्, र हान्नुहोस्। यो परमप्रभुको विजयको काँड हो!'],
+    ['Elisha laid his own hands on the king\'s hands as he drew the bow.', 'राजाले धनु तान्दा एलीशाले आफ्ना हात राजाका हातमाथि राखे।'],
     ['"Now strike the ground with the arrows." He struck three times and stopped. "You should have struck five or six times! Now you will beat Aram only three times."', '"अब काँडहरूले भुइँमा हान्नुहोस्।" उनले तीन पल्ट हाने र रोकिए। "पाँच-छ पल्ट हान्नुपर्थ्यो! अब तपाईंले अरामलाई तीन पल्ट मात्र हराउनुहुनेछ।"'],
     ['Elisha died and was buried. A dead man was thrown into his grave in haste, and when he touched the prophet\'s bones he came to life, and stood on his feet.', 'एलीशा मरे र गाडिए। हतारमा एउटा लाश उनको चिहानमा फालियो, र अगमवक्ताका हड्डीलाई छुनेबित्तिकै त्यो मानिस जीवित भयो, र आफ्ना खुट्टामा उभियो।'], .6]);
 });
 
 part('The fall of Israel', 'इस्राएलको पतन', () => {
-  scene('14:1-29', 'hall', { light: 'day>dark', props: 'throne@150', cast: 'king@80 jking@-40,in=0.95' }, [
+  scene('14:1-29', 'hall', { light: 'day>dark', props: 'throne@150', cast: 'king@80 jking@-40,in=1.95' }, [
     ['Amaziah of Judah beat Edom, and grew proud, and called Israel out to war.', 'यहूदाका अमस्याहले एदोमलाई हराए, र घमण्डी भए, र इस्राएललाई युद्धमा बोलाए।'],
+    ['jking', 'You have beaten Edom, and your heart is proud. Enjoy it, and stay at home.', 'तिमीले एदोमलाई हरायौ, र तिम्रो मन घमण्डी भएको छ। त्यसैमा रमाऊ, र घरै बस।'],
     ['jking', 'A thistle sent word to a cedar: give your daughter to my son. And a wild beast went by, and trod on the thistle. Stay at home.', 'एउटा काँडाको बोटले देवदारुलाई खबर पठायो: तिम्री छोरी मेरो छोरालाई देऊ। अनि एउटा जङ्गली पशु आयो, र त्यस बोटलाई कुल्च्यो। घरमै बस।'],
     ['He would not listen. Judah was beaten, and two hundred yards of Jerusalem\'s wall were broken down.', 'उनले सुनेनन्। यहूदा हार्यो, र यरूशलेमको पर्खालको दुई सय गज भत्काइयो।'],
     ['In the north a second Jeroboam ruled for forty-one years, and won back the old lands, as the prophet Jonah had said.', 'उत्तरमा दोस्रो यारोबामले एकचालीस वर्ष राज्य गरे, र अगमवक्ता योनाले भनेझैँ पुराना भूमि फिर्ता जिते।']]);
@@ -139,9 +153,10 @@ part('The fall of Israel', 'इस्राएलको पतन', () => {
     ['Aram and Israel came together against Jerusalem.', 'अराम र इस्राएल मिलेर यरूशलेमको विरुद्धमा आए।'],
     ['"I am your servant and your son," he wrote to the king of Assyria. "Come and save me." And he sent him the silver and gold of the temple.', '"म तपाईंको दास र तपाईंको छोरा हुँ," उनले अश्शूरका राजालाई लेखे। "आएर मलाई बचाउनुहोस्।" अनि उनले मन्दिरको चाँदी र सुन पठाए।'],
     ['In Damascus he saw an altar that pleased him, and had one made like it, and pushed the LORD\'s bronze altar aside.', 'दमस्कसमा उनले मन परेको एउटा वेदी देखे, र त्यस्तै बनाउन लगाए, र परमप्रभुको काँसाको वेदीलाई छेउ लगाए।']]);
-  scene('17:1-41', 'ruins', { light: 'dusk>dark', props: 'crowd@-300,kind=folk,n=18,mv=0>4:260 smoke@-330,s=1.3 lion@250,in=3.9,s=.8', cast: 'assyrian@-60,mv=0>4:160 folk@20,sad,mv=0>4:280 folkw@80,sad,mv=0>4:340 girl@130,sad,mv=0>4:380' }, [
+  scene('17:1-41', 'ruins', { light: 'dusk>dark', props: 'crowd@-300,kind=folk,n=18,mv=0>5:260 smoke@-330,s=1.3 lion@250,in=4.9,s=.8', cast: 'assyrian@-60,mv=0>5:160 folk@20,sad,mv=0>5:280 folkw@80,sad,mv=0>5:340 girl@130,sad,mv=0>5:380' }, [
     ['Samaria held out for three years. Then it fell, and the king of Assyria took Israel away, to Halah and Gozan and the cities of the Medes.', 'सामरिया तीन वर्ष टिक्यो। त्यसपछि त्यो ढल्यो, र अश्शूरका राजाले इस्राएललाई हलह, गोजान र मादीहरूका सहरमा लगे।'],
     ['God had warned them by every prophet and every seer. "Turn from your evil ways." They would not listen, and stiffened their necks.', 'परमेश्वरले हरेक अगमवक्ता र हरेक दर्शीद्वारा तिनीहरूलाई चेतावनी दिनुभएको थियो। "आफ्ना खराब मार्गबाट फर्क।" तिनीहरूले सुनेनन्, र आफ्नो गर्दन अरठ पारे।'],
+    ['They burned their own sons and daughters, and sold themselves to do evil. So the LORD put them out of his sight.', 'तिनीहरूले आफ्नै छोराछोरी जलाए, र खराबी गर्न आफूलाई बेचे। त्यसैले परमप्रभुले तिनीहरूलाई आफ्नो नजरबाट हटाउनुभयो।'],
     ['This happened because they had forgotten the LORD, who brought them out of Egypt, and followed worthless things, and became worthless themselves.', 'यो यसकारण भयो कि मिश्रबाट ल्याउनुहुने परमप्रभुलाई तिनीहरूले बिर्से, र बेकम्मा कुराहरूको पछि लागे, र आफै बेकम्मा भए।'],
     ['Only Judah was left.', 'यहूदा मात्र बाँकी रह्यो।'],
     ['Strangers were settled in the empty towns, and lions came among them. They learned to fear the LORD, and kept their own gods as well.', 'रित्ता सहरहरूमा परदेशीहरू बसाइए, र तिनीहरूका बीचमा सिंहहरू आए। तिनीहरूले परमप्रभुको भय मान्न सिके, र आफ्ना देवताहरू पनि राखे।'],
@@ -149,24 +164,29 @@ part('The fall of Israel', 'इस्राएलको पतन', () => {
 });
 
 part('Hezekiah and the letter', 'हिजकिया र चिठी', () => {
-  scene('18:1-37', 'jerusalem', { light: 'dawn>dusk', props: 'crowd@340,kind=israel,n=18,in=2 brazen@-240,s=.7,out=1.95 ', cast: 'hezekiah@-60 sennacherib@180,in=2,up elder@-130,sad elder@-190,id=e2,sad' }, [
+  scene('18:1-37', 'jerusalem', { light: 'dawn>dusk', props: 'crowd@340,kind=israel,n=18,in=3 brazen@-240,s=.7,out=2.95 ', cast: 'hezekiah@-60 sennacherib@180,in=3,up elder@-130,sad elder@-190,id=e2,sad' }, [
     ['Hezekiah trusted the LORD like no other king of Judah. He broke the idols, and even the bronze snake that Moses had made, because the people burned incense to it.', 'हिजकियाले यहूदाका अरू कुनै राजाले झैँ होइन, परमप्रभुमाथि पूरा भरोसा गरे। उनले मूर्तिहरू तोडे, र मोशाले बनाएको काँसाको सर्प पनि, किनकि मानिसहरूले त्यसलाई धूप बाल्थे।'],
+    ['In his fourteenth year Sennacherib of Assyria came against Judah.', 'उनको चौधौँ वर्षमा अश्शूरका राजा सनहेरीब यहूदाको विरुद्ध आए।'],
     ['Hezekiah paid him three hundred bags of silver and thirty of gold, and stripped the gold from the temple doors. It was not enough.', 'हिजकियाले उनलाई तीन सय थैलो चाँदी र तीस थैलो सुन तिरे, र मन्दिरका ढोकाको सुन उप्काए। त्यो पुगेन।'],
     ['Then Sennacherib of Assyria took every walled town of Judah, and his commander shouted under the walls of Jerusalem, in Hebrew, so that everyone would hear.', 'त्यसपछि अश्शूरका सनहेरीबले यहूदाका पर्खाल भएका सबै सहर लिए, र उनका सेनापति यरूशलेमको पर्खालमुनि हिब्रू भाषामा कराए, ताकि सबैले सुनून्।'],
     ['sennacherib', 'Make peace with me, and each of you will eat from his own vine. Where are the gods of Samaria?', 'मसँग मिलाप गर, र तिमीहरू हरेकले आफ्नै दाखको फल खानेछौ। सामरियाका देवताहरू कहाँ छन्?'],
+    ['sennacherib', 'I will give you two thousand horses, if you can find men to ride them!', 'तिमीहरूले चढ्ने मानिस भेट्टाउन सक्छौ भने, म तिमीहरूलाई दुई हजार घोडा दिनेछु!'],
     ['sennacherib', 'Do not let Hezekiah fool you! Has the god of any nation ever saved his land from the king of Assyria?', 'हिजकियाले तिमीहरूलाई धोका नदेओस्! के कुनै जातिको देवताले आफ्नो देश अश्शूरका राजाको हातबाट बचाएको छ?'],
     ['The people were silent, as the king had told them to be.', 'राजाले भनेझैँ मानिसहरू चुप रहे।']]);
-  scene('19:1-37', 'temple', { light: 'dusk>dawn', props: 'scroll@20,y=640,out=6', cast: 'hezekiah@-30,pray isaiah@90,in=2.95 angel@220,y=560,z=-20,holds=sword:1,in=5' }, [
+  scene('19:1-37', 'temple', { light: 'dusk>dawn', props: 'scroll@20,y=640,out=8', cast: 'hezekiah@-30,pray isaiah@90,in=3.95 angel@220,y=560,z=-20,holds=sword:1,in=7' }, [
     ['A letter came from Sennacherib. Hezekiah took it up to the temple, and spread it out before the LORD.', 'सनहेरीबबाट चिठी आयो। हिजकियाले त्यो मन्दिरमा लगे, र परमप्रभुको सामु फिँजाए।'],
+    ['hezekiah', 'This is a day of trouble and shame. Children are ready to be born, and there is no strength to bring them out.', 'यो कष्ट र लाजको दिन हो। बालकहरू जन्मिन तयार छन्, तर जन्म दिने बल छैन।'],
     ['hezekiah', 'LORD, you who sit above the cherubim, you alone are God.', 'हे परमप्रभु, करूबहरूमाथि विराजमान हुनुहुने, तपाईं मात्र परमेश्वर हुनुहुन्छ।'],
     ['hezekiah', 'LORD, God of Israel, open your eyes and see. It is true that they have destroyed the nations. Now save us, so that all the earth may know that you alone are God.', 'हे परमप्रभु, इस्राएलका परमेश्वर, आफ्ना आँखा खोलेर हेर्नुहोस्। तिनीहरूले जातिहरूलाई नाश गरेका साँचो हो। अब हामीलाई बचाउनुहोस्, ताकि तपाईं मात्र परमेश्वर हुनुहुन्छ भनी सारा पृथ्वीले जानोस्।'],
     ['isaiah', 'Whom have you mocked, Assyria? I will put my hook in your nose, and turn you back the way you came.', 'हे अश्शूर, तैँले कसलाई गिल्ला गरिस्? म तेरो नाकमा मेरो बल्छी हालेर, तँ आएकै बाटो तँलाई फर्काउनेछु।'],
+    ['isaiah', 'You said, "With my chariots I have climbed the high mountains." But I know when you sit, and when you go out, and how you rage against me.', 'तैँले भनिस्, "मेरा रथहरूसँग म अग्ला पर्वतमा उक्लेँ।" तर तँ कहिले बस्छस्, कहिले निस्कन्छस्, र मेरो विरुद्ध कसरी रिसाउँछस्, म जान्दछु।'],
     ['isaiah', 'He will not enter this city, or shoot an arrow here. By the way he came, he will go home.', 'उसले यस सहरमा पस्नेछैन, न त यहाँ एउटा काँड हान्नेछ। ऊ आएकै बाटो घर फर्कनेछ।'],
     ['That night the angel of the LORD went through the Assyrian camp, and in the morning a hundred and eighty-five thousand lay dead. Sennacherib went home, and his own sons killed him.', 'त्यस रात परमप्रभुका दूत अश्शूरीहरूको छाउनीमा गए, र बिहान एक लाख पचासी हजार मरेका थिए। सनहेरीब घर गए, र उनकै छोराहरूले उनलाई मारे।']]);
-  scene('20:1-21', 'room', { light: 'dusk>day', props: 'bed@90,s=1,out=3.95 sun@220,y=250,s=.7,in=2.95,out=3.95 gold@20,y=716,s=.9,in=3.95', cast: 'hezekiah@90,sit,y=668,sad,out=3.95 hezekiah@0,id=h2,in=3.95 isaiah@-70 babylonian@140,in=3.95,out=5 messenger@200,in=3.95,out=5' }, [
+  scene('20:1-21', 'room', { light: 'dusk>day', props: 'bed@90,s=1,out=4.95 sun@220,y=250,s=.7,in=3.95,out=4.95 gold@20,y=716,s=.9,in=4.95', cast: 'hezekiah@90,sit,y=668,sad,out=4.95 hezekiah@0,id=h2,in=4.95 isaiah@-70 babylonian@140,in=4.95,out=6 messenger@200,in=4.95,out=6' }, [
     ['isaiah', 'Put your house in order, for you will die.', 'आफ्नो घरको बन्दोबस्त मिलाउनुहोस्, किनभने तपाईं मर्नुहुनेछ।'],
     ['Hezekiah turned his face to the wall, and prayed, and wept bitterly.', 'हिजकियाले भित्तातिर मुख फर्काए, र प्रार्थना गरे, र धुरुधुरु रोए।'],
     ['lord', 'I have heard your prayer. I have seen your tears. I will add fifteen years to your life.', 'मैले तेरो प्रार्थना सुनेको छु। मैले तेरा आँसु देखेको छु। म तेरो आयुमा पन्ध्र वर्ष थप्नेछु।'],
+    ['"Which way shall the shadow go?" Isaiah asked him. "Forward is easy," said the king. "Let it go back."', '"छाया कता जाओस्?" यशैयाले उनलाई सोधे। "अगाडि जानु त सजिलो छ," राजाले भने। "त्यो पछाडि सरोस्।"'],
     ['Isaiah laid a paste of figs on the boil, and he lived. As a sign, the shadow on the stairs went back ten steps.', 'यशैयाले खटिरामा नेभाराको लेप लगाए, र उनी बाँचे। चिन्हको रूपमा, सिँढीको छायाँ दश खुड्किला पछि हट्यो।'],
     ['Messengers came from Babylon, and he proudly showed them his silver, his gold, his spices and his armour.', 'बेबिलोनबाट दूतहरू आए, र उनले घमण्डसाथ तिनलाई आफ्नो चाँदी, सुन, मसला र हतियार देखाए।'],
     ['isaiah', 'One day all of it will be carried to Babylon, and your own sons with it.', 'एक दिन यो सबै बेबिलोनमा लगिनेछ, र यससँगै तपाईंका आफ्नै छोराहरू पनि।'], .6]);
@@ -175,9 +195,10 @@ part('Hezekiah and the letter', 'हिजकिया र चिठी', () => 
     ['He asked the dead for answers, and bowed to the stars. He ruled for fifty-five years, longer than any king of Judah.', 'उनले मरेकाहरूसँग उत्तर खोजे, र ताराहरूलाई निहुरे। उनले पचपन्न वर्ष राज्य गरे, यहूदाका कुनै पनि राजाभन्दा लामो।'],
     ['lord', 'I will wipe Jerusalem as one wipes a dish, and turns it upside down.', 'कसैले थाल पुछेर घोप्ट्याएझैँ म यरूशलेमलाई पुछ्नेछु।'],
     ['His son Amon was the same, and his servants killed him after two years. And the people made his little son king.', 'उनका छोरा आमोन त्यस्तै थिए, र दुई वर्षपछि उनका सेवकहरूले उनलाई मारे। अनि मानिसहरूले उनका साना छोरालाई राजा बनाए।']]);
-  scene('22:1-20', 'temple', { light: 'dawn>day', props: 'scroll@-20,y=630', cast: 'hilkiah@-90 josiah@70 scribe@10 huldah@160,in=2.9' }, [
+  scene('22:1-20', 'temple', { light: 'dawn>day', props: 'scroll@-20,y=630', cast: 'hilkiah@-90 josiah@70 scribe@10 huldah@160,in=3.9' }, [
     ['Josiah was eight years old when he became king, and he never turned aside to the right or to the left. He had the temple repaired, and there the high priest found a book.', 'योशियाह राजा हुँदा आठ वर्षका थिए, र उनी न दाहिने न देब्रे लागे। उनले मन्दिर मर्मत गर्न लगाए, र त्यहाँ प्रधान पुजारीले एउटा पुस्तक भेट्टाए।'],
     ['It was the book of the law. When it was read to him the king tore his clothes. "Great is the anger against us, for our fathers did not listen."', 'त्यो व्यवस्थाको पुस्तक थियो। त्यो पढेर सुनाइँदा राजाले आफ्ना लुगा च्याते। "हाम्रो विरुद्धमा ठूलो क्रोध छ, किनकि हाम्रा पुर्खाहरूले सुनेनन्।"'],
+    ['The great scribe Shaphan had carried it to the palace. "Hilkiah the priest has given me a book," he said.', 'मुख्य लेखक शापानले त्यो दरबारमा ल्याएका थिए। "पुजारी हिल्कियाहले मलाई एउटा पुस्तक दिनुभएको छ," उनले भने।'],
     ['josiah', 'Go and ask the LORD for me, and for the people.', 'मेरो निम्ति, र मानिसहरूका निम्ति, गएर परमप्रभुलाई सोध।'],
     ['huldah', 'Disaster will come on this place. But because your heart was soft, and you wept, you will not see it.', 'यस ठाउँमा विपत्ति आउनेछ। तर तपाईंको हृदय कोमल भएको र तपाईं रोएकाले तपाईंले त्यो देख्नुहुनेछैन।']]);
 });
@@ -195,13 +216,15 @@ part('The last king\'s table', 'अन्तिम राजाको टेब�
     ['His son Jehoiachin was eighteen, and king for three months. He came out of the city with his mother and his servants, and gave himself up.', 'उनका छोरा यहोयाकीन अठार वर्षका थिए, र तीन महिना राजा भए। उनी आफ्नी आमा र सेवकहरूसँग सहरबाट निस्के, र आफूलाई सुम्पे।'],
     ['Nebuchadnezzar took the gold of Solomon\'s temple, the soldiers, the craftsmen and the smiths, ten thousand people. Only the poorest were left.', 'नबूकदनेसरले सोलोमनको मन्दिरको सुन, सिपाही, कारीगर र कामीहरू, दश हजार मानिस लगे। सबैभन्दा गरिबहरू मात्र बाँकी रहे।'],
     ['He made Jehoiachin\'s uncle king, and gave him the name Zedekiah.', 'उनले यहोयाकीनका काकालाई राजा बनाए, र उनको नाउँ सिदकियाह राखे।']]);
-  scene('25:1-21', 'ruins', { light: 'dusk>night', props: 'fire@-240,s=1.5,in=2.95 fire@230,s=1.7,in=2.95 smoke@260,s=1.6,in=2.95 smoke@-260,s=1.4,in=2.95 crowd@-60,kind=folk,n=14,mv=5>6.5:330,in=3.95', cast: 'nebuchadnezzar@150,out=2.95 babylonian@220,out=5 zedekiah@0,sad,out=2.95 babylonian@-120,id=b2,in=2.95' }, [
+  scene('25:1-21', 'ruins', { light: 'dusk>night', props: 'fire@-240,s=1.5,in=3.95 fire@230,s=1.7,in=3.95 smoke@260,s=1.6,in=3.95 smoke@-260,s=1.4,in=3.95 crowd@-60,kind=folk,n=14,mv=6>8.5:330,in=4.95', cast: 'nebuchadnezzar@150,out=3.95 babylonian@220,out=6 zedekiah@0,sad,out=3.95 babylonian@-120,id=b2,in=3.95' }, [
     ['Zedekiah rebelled, and for a year and a half the army lay round Jerusalem, until there was no bread.', 'सिदकियाहले विद्रोह गरे, र डेढ वर्षसम्म सेनाले यरूशलेमलाई घेर्यो, रोटी नसकिउन्जेल।'],
+    ['The long hunger took the last of their strength.', 'लामो भोकमरीले तिनीहरूको अन्तिम बल पनि लियो।'],
     ['The wall was broken. The king fled by night through the garden, and was caught on the plain of Jericho.', 'पर्खाल भत्काइयो। राजा राति बगैँचाबाट भागे, र यरीहोको मैदानमा पक्रिए।'],
     ['They killed his sons before his eyes, and then put out his eyes, and led him to Babylon in chains.', 'तिनीहरूले उनका छोराहरूलाई उनका आँखाअगाडि मारे, र त्यसपछि उनका आँखा निकाले, र साङ्लाले बाँधेर बेबिलोन लगे।'],
     ['They burned the house of the LORD, the palace, and every great house in Jerusalem, and broke down the walls.', 'तिनीहरूले परमप्रभुको भवन, दरबार, र यरूशलेमका हरेक ठूलो घर जलाए, र पर्खालहरू भत्काए।'],
     ['The bronze pillars and the great Sea were broken up and carried away, too heavy to weigh.', 'काँसाका खम्बा र त्यो विशाल सागर-भाँडो टुक्राटुक्रा पारेर लगिए, तौलनै नसकिने गरी गह्रौँ।'],
-    ['So Judah went into exile, far from its own land. Only some of the poorest were left, to look after the vineyards and the fields.', 'यसरी यहूदा आफ्नै देशबाट टाढा निर्वासनमा गयो। दाखबारी र खेतको हेरचाह गर्न केही गरिब मात्र बाँकी रहे।']]);
+    ['So Judah went into exile, far from its own land. Only some of the poorest were left, to look after the vineyards and the fields.', 'यसरी यहूदा आफ्नै देशबाट टाढा निर्वासनमा गयो। दाखबारी र खेतको हेरचाह गर्न केही गरिब मात्र बाँकी रहे।'],
+    ['They took the chief priest, and the keepers of the door, and killed them at Riblah.', 'तिनीहरूले मुख्य पुजारी र ढोकाका रक्षकहरूलाई लगेर रिब्लामा मारे।']]);
   scene('25:22-30', 'babhall', { light: 'night>gold', props: 'table@20,s=.9', cast: 'king@-40,hair=#C8C0B4,beard=#C8C0B4 babylonian@150 nebuchadnezzar@90' }, [
     ['The governor Gedaliah was murdered, and the rest of the people fled to Egypt.', 'शासक गदल्याह मारिए, र बाँकी मानिसहरू मिश्रमा भागे।'],
     ['But after thirty-seven years a new king of Babylon took Jehoiachin out of prison, spoke kindly to him, and gave him a seat at his own table, every day for the rest of his life.', 'तर सैँतीस वर्षपछि बेबिलोनका नयाँ राजाले यहोयाकीनलाई झ्यालखानाबाट निकाले, उनीसँग दयापूर्वक बोले, र जीवनभर हरेक दिन आफ्नै टेबलमा ठाउँ दिए।'], 1]);

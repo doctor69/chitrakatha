@@ -29,7 +29,7 @@ window.BIBLE = [
   ['Daniel', 'दानिएल', 'A fiery furnace, a hand on the wall, and a night with lions.', 'दन्किरहेको भट्टी, भित्तामा एउटा हात, र सिंहहरूसँग एक रात।', 3],
   ['Hosea', 'होशे', 'A husband who will not stop loving.', 'माया गर्न नछोड्ने पति।', 3],
   ['Joel', 'योएल', 'Locusts like an army, and then the rain.', 'सेनाजस्ता सलह, र त्यसपछि वर्षा।', 1],
-  ['Amos', 'आमोस', 'A shepherd tells the rich to let justice roll like a river.', 'एक गोठालोले धनीहरूलाई न्याय नदीझैँ बगोस् भन्छन्।', 1],
+  ['Amos', 'आमोस', 'A shepherd tells the rich to let justice roll like a river.', 'एक गोठालोले धनीहरूलाई न्याय नदीझैँ बगोस् भन्छन्।', 2],
   ['Obadiah', 'ओबदिया', 'A word to a brother who stood and watched.', 'उभिएर हेरिरहने भाइलाई एउटा वचन।', 1],
   ['Jonah', 'योना', 'A prophet runs away, and a fish brings him back.', 'अगमवक्ता भाग्छन्, र माछाले फर्काएर ल्याउँछ।', 1],
   ['Micah', 'मिका', 'Do right, love kindness, walk humbly.', 'न्याय गर, दयालाई प्रेम गर, नम्र भएर हिँड।', 1],

@@ -51,16 +51,19 @@ part('Fire before the LORD', 'परमप्रभुको सामु आग
     ['A ram was offered, and Moses touched its blood to the right ear, the right thumb and the right toe of each of them: to hear, to do, to walk.', 'एउटा भेडा चढाइयो, र मोशाले त्यसको रगत हरेकको दाहिने कान, दाहिने बूढी औँला र दाहिने खुट्टाको औँलामा लगाए: सुन्न, गर्न र हिँड्न।'],
     ['moses', 'Stay at the door of the tent day and night, for seven days.', 'सात दिनसम्म दिनरात पालको ढोकामा बस।'],
     ['And they did all that the LORD had said through Moses.', 'अनि परमप्रभुले मोशाद्वारा भन्नुभएको सबै तिनीहरूले गरे।']]);
-  scene('9:1-24', 'tabernacle', { light: 'dawn>gold', props: 'altar@-220,s=1,out=4.4 altar@-220,s=1,fire=1,in=4.3,id=a2 glory@0,h=420,in=3.95 calf@200,s=.9,out=2.95 crowd@330,kind=folk,n=12', cast: 'aaronp@0,out=2.95 aaronp@0,id=a3,up,in=2.95 moses@-90 priest@90 priest@140' }, [
+  scene('9:1-24', 'tabernacle', { light: 'dawn>gold', props: 'altar@-220,s=1,out=5.4 altar@-220,s=1,fire=1,in=5.3,id=a2 glory@0,h=420,in=4.95 calf@200,s=.9,out=3.95 crowd@330,kind=folk,n=12', cast: 'aaronp@0,out=3.95 aaronp@0,id=a3,up,in=3.95 moses@-90 priest@90 priest@140' }, [
     ['On the eighth day Moses said, "Today the LORD will appear to you."', 'आठौँ दिनमा मोशाले भने, "आज परमप्रभु तिमीहरूकहाँ देखा पर्नुहुनेछ।"'],
+    ['moses', 'Come near to the altar, Aaron.', 'वेदीको नजिक आउनुहोस्, हारून।'],
     ['Aaron offered first a calf for his own sins, and only then for the people.', 'हारूनले पहिले आफ्नै पापका निम्ति बाछो चढाए, र त्यसपछि मात्र मानिसहरूका निम्ति।'],
     ['He finished, and lifted his hands toward the people, and blessed them.', 'उनले सिध्याए, र मानिसहरूतिर आफ्ना हात उठाए, र तिनीहरूलाई आशिष दिए।'],
     ['He and Moses went into the tent, and came out, and the glory of the LORD appeared to everyone.', 'उनी र मोशा पालभित्र गए, र बाहिर आए, र परमप्रभुको महिमा सबैकहाँ देखा पर्यो।'],
     ['Fire came out from the LORD and burned what was on the altar. The people shouted, and fell on their faces.', 'परमप्रभुबाट आगो निस्क्यो, र वेदीमा भएको कुरा भस्म पार्यो। मानिसहरू कराए, र घोप्टो परे।']]);
-  scene('10:1-20', 'tabernacle', { light: 'gold>dusk', props: 'fire@40,s=.9,in=0.9,out=1.7 smoke@40,s=.6,in=1', cast: 'nadab@0,out=1.3,holds=fire:.18 abihu@80,out=1.3,holds=fire:.18 moses@-120,sad aaronp@-40,in=1.8,sad,out=6 priest@180,sad priest@240,sad' }, [
+  scene('10:1-20', 'tabernacle', { light: 'gold>dusk', props: 'fire@40,s=.9,in=0.9,out=1.7 smoke@40,s=.6,in=1', cast: 'nadab@0,out=1.3,holds=fire:.18 abihu@80,out=1.3,holds=fire:.18 moses@-120,sad aaronp@-40,in=1.8,sad,out=8 priest@180,sad priest@240,sad' }, [
     ['But Aaron\'s sons Nadab and Abihu put fire in their censers, strange fire, that the LORD had not asked for.', 'तर हारूनका छोरा नादाब र अबीहूले आफ्ना धुपौरोमा आगो राखे, परमप्रभुले आज्ञा नगर्नुभएको अर्कै आगो।'],
     ['Fire came out from the LORD, and they died before him.', 'परमप्रभुको सामुबाट आगो निस्क्यो, र तिनीहरू उहाँको सामु मरे।'],
+    ['moses', 'This is what the LORD meant when he said, "By those who come near me I will be shown to be holy."', 'परमप्रभुले "मेरो नजिक आउनेहरूद्वारा म पवित्र देखाइनेछु," भन्नुभएको यही हो।'],
     ['Aaron said nothing. He was told not to leave the holy place, even to weep.', 'हारून चुप रहे। रुनलाई पनि पवित्रस्थान नछोड्नू भनी उनलाई भनियो।'],
+    ['Two cousins carried the brothers out of the camp, still in their priestly coats.', 'दुई जना काकाका छोराले दाजुभाइलाई पुजारीकै लुगामा छाउनीबाहिर बोकेर लगे।'],
     ['lord', 'The priests must not drink wine when they go into the tent. They must know the holy from the common, and teach the people.', 'पालमा जाँदा पुजारीहरूले मद्य पिउनु हुँदैन। तिनीहरूले पवित्र र साधारण कुरा छुट्ट्याउन जान्नुपर्छ, र मानिसहरूलाई सिकाउनुपर्छ।'],
     ['Later Moses was angry that the offering had not been eaten. "After all that has happened to me today," said Aaron, "would it have pleased the LORD?" And Moses let it be.', 'पछि बलि नखाइएकोमा मोशा रिसाए। "आज मलाई यी सबै कुरा भएपछि," हारूनले भने, "के त्यसले परमप्रभुलाई खुसी पार्थ्यो र?" अनि मोशाले केही भनेनन्।'], .6]);
 });
@@ -100,10 +103,11 @@ part('Clean and unclean', 'शुद्ध र अशुद्ध', () => {
 });
 
 part('Be holy, for I am holy', 'पवित्र होओ, किनभने म पवित्र छु', () => {
-  scene('16:1-34', 'tabernacle', { light: 'day>dusk', props: 'goat@90,n=1,out=4.2 goat@170,n=1,mv=4.3>6:470 altar@-220,s=1,fire=1', cast: 'aaronp@20,cloth=#FFFFFF,plate=0,ephod=0 man5@240,in=4.2,mv=4.3>6:530 moses@-110' }, [
+  scene('16:1-34', 'tabernacle', { light: 'day>dusk', props: 'goat@90,n=1,out=5.2 goat@170,n=1,mv=5.3>7:470 altar@-220,s=1,fire=1', cast: 'aaronp@20,cloth=#FFFFFF,plate=0,ephod=0 man5@240,in=5.2,mv=5.3>7:530 moses@-110' }, [
     ['Once a year, on the Day of Atonement, Aaron put off his gold and wore plain white linen. He went alone behind the veil, in a cloud of incense.', 'वर्षमा एक पटक, प्रायश्चित्तको दिनमा, हारूनले सुनका वस्त्र फुकालेर साधारण सेतो लुगा लगाउँथे। उनी एक्लै धूपको बादलमा पर्दाभित्र जान्थे।'],
     ['It was after the death of his two sons. "Tell Aaron not to come behind the veil whenever he likes, or he will die."', 'यो तिनका दुई छोराको मृत्युपछि थियो। "हारूनलाई चाहेको बेला पर्दाभित्र नआउनू भन्, नत्र ऊ मर्नेछ।"'],
     ['Two goats stood before him, and he cast lots. One was for the LORD.', 'उनको सामु दुई बोका हुन्थे, र उनले चिट्ठा हाल्थे। एउटा परमप्रभुको निम्ति हुन्थ्यो।'],
+    ['First he offered a bull for himself and his own house. Even the high priest had to ask forgiveness.', 'पहिले उनले आफ्नो र आफ्नै घरानाको निम्ति एउटा साँढे चढाए। महापुजारीले पनि क्षमा माग्नुपर्थ्यो।'],
     ['Its blood was carried behind the veil, and sprinkled before the ark, because of all that the people had done.', 'मानिसहरूले गरेका सबै कुराको कारण त्यसको रगत पर्दाभित्र लगियो, र सन्दुकको सामु छर्कियो।'],
     ['He laid both his hands on the head of the other, and told over it all the wrongs of the people. Then it was led away into the desert.', 'उनले अर्कोको शिरमा दुवै हात राखेर मानिसहरूका सबै अपराध स्वीकार गर्थे। त्यसपछि त्यसलाई उजाड-स्थानमा लगिन्थ्यो।'],
     ['The goat carried all their sins to a lonely land, and was let go.', 'त्यो बोकाले तिनीहरूका सबै पाप बोकेर एकान्त ठाउँमा लग्थ्यो, र त्यसलाई छोडिन्थ्यो।'],
@@ -119,6 +123,7 @@ part('Be holy, for I am holy', 'पवित्र होओ, किनभने
     ['lord', 'When you harvest your land, do not cut the corners of your field, or pick up what falls. Leave it for the poor and the stranger.', 'आफ्नो जमिनको कटनी गर्दा खेतका कुनाहरू नकाट्नू, र झरेका बाला नबटुल्नू। गरिब र परदेशीको निम्ति छोडिदिनू।'],
     ['lord', 'Let every one of you respect his mother and his father.', 'तिमीहरू हरेकले आफ्नी आमा र आफ्ना बुबाको आदर गर।'],
     ['lord', 'Do not steal. Do not lie. Do not keep a worker\'s wages overnight. Do not mock the deaf, or put a stone in the way of the blind.', 'चोरी नगर्नू। नढाँट्नू। कामदारको ज्याला रातभरि नराख्नू। बहिरोलाई नसराप्नू, र अन्धोको बाटोमा ठेस लाग्ने कुरा नराख्नू।'],
+    ['lord', 'In court do not favour the poor, and do not bow to the great. Do not carry tales. Do not stand by while your neighbour\'s life is in danger.', 'अदालतमा गरिबको पक्ष नलेऊ, र ठूलाको सामु ननिहुर। कुरा नलगाऊ। छिमेकीको ज्यान जोखिममा हुँदा हेरेर नबस।'],
     ['lord', 'Stand up before the grey head. Use honest scales. Hold no grudge. Love your neighbour as yourself. I am the LORD.', 'फुलेको कपाल भएका मानिसको सामु खडा हुनू। ठिक तराजु प्रयोग गर्नू। इख नराख्नू। आफ्नो छिमेकीलाई आफैलाई झैँ प्रेम गर्नू। म परमप्रभु हुँ।'],
     ['Then smaller things: do not mix two kinds of seed in one field. Leave a young fruit tree alone for three years. Make no cuts in your skin for the dead, and ask nothing of ghosts.', 'त्यसपछि साना कुरा: एउटै खेतमा दुई थरी बीउ नमिसाओ। सानो फलको रूखलाई तीन वर्ष छोडिदेओ। मरेकाहरूका निम्ति आफ्नो छाला नकाट, र भूतहरूलाई केही नसोध।'],
     ['lord', 'And love the stranger who lives with you as yourself, for you were strangers in the land of Egypt.', 'अनि तिमीहरूसँग बस्ने परदेशीलाई पनि आफैलाई झैँ प्रेम गर्नू, किनकि तिमीहरू मिश्र देशमा परदेशी थियौ।']]);
@@ -144,15 +149,17 @@ part('Liberty through all the land', 'सारा देशमा स्वत�
     ['In the seventh month, the day of trumpets, and the Day of Atonement, a day of fasting and rest.', 'सातौँ महिनामा तुरहीको दिन, र प्रायश्चित्तको दिन, उपवास र विश्रामको दिन।'],
     ['And then seven days of joy, living in huts made of branches, to remember the tents of the desert.', 'अनि त्यसपछि सात दिनको आनन्द, हाँगाका छाप्रोमा बसेर, उजाड-स्थानका पाल सम्झन।'],
     ['lord', 'Take branches of palm and willow and leafy trees, and be glad before the LORD your God for seven days.', 'खजुर, लहरेपीपल र पातैपात भएका रूखका हाँगा लेओ, र सात दिन परमप्रभु आफ्ना परमेश्वरको सामु आनन्द गर।']]);
-  scene('24:1-23', 'israelcamp', { light: 'dusk>dark', props: 'lamp@-280,y=640,out=3 stones@200,in=3.5,s=.6', cast: 'aaronp@-200,out=3 moses@-60,in=3 man5@70,in=3,mad folk@150,in=3,mad' }, [
+  scene('24:1-23', 'israelcamp', { light: 'dusk>dark', props: 'lamp@-280,y=640,out=4 stones@200,in=4.5,s=.6', cast: 'aaronp@-200,out=4 moses@-60,in=4 man5@70,in=4,mad folk@150,in=4,mad' }, [
     ['Aaron tended the lamps from evening to morning, and set out twelve fresh loaves each Sabbath.', 'हारूनले साँझदेखि बिहानसम्म बत्तीको हेरचाह गर्थे, र हरेक शबाथमा बाह्र ताजा रोटी मिलाएर राख्थे।'],
     ['In the night, in the dark of the desert, there was always one light burning.', 'रातमा, मरुभूमिको अन्धकारमा, सधैँ एउटा बत्ती बलिरहन्थ्यो।'],
     ['His mother was Shelomith, of the tribe of Dan, and his father was an Egyptian.', 'उसकी आमा दान कुलकी शलोमीत थिइन्, र उसको बुबा मिश्री थियो।'],
+    ['Two men began to fight.', 'दुई जना मानिस लड्न थाले।'],
     ['In a fight in the camp a man cursed the name of God. They asked the LORD what to do, and he was put to death with stones. There was one law for the stranger and for the one born there.', 'छाउनीमा झगडा हुँदा एक जना मानिसले परमेश्वरको नाउँलाई सराप्यो। तिनीहरूले के गर्ने भनी परमप्रभुलाई सोधे, र उसलाई ढुङ्गाले हानेर मारियो। परदेशी र त्यहीँ जन्मेको दुवैको निम्ति एउटै नियम थियो।'],
     ['"A break for a break, an eye for an eye." And whoever kills an animal must replace it.', '"भाँचेको बदला भाँच्ने, आँखाको बदला आँखा।" अनि पशु मार्नेले त्यसको सट्टा भर्नुपर्छ।']]);
-  scene('25:1-55', 'hills', { light: 'dawn>gold', props: 'trumpet@-180,y=560,s=1.3,in=0.8 wheat@-330,n=14 house@320,s=.8', cast: 'priest@-120,in=0.8 servant@20,up=0,mv=3.9>5:160 woman1@200,in=2,up boy@250,in=2,up old@-40' }, [
+  scene('25:1-55', 'hills', { light: 'dawn>gold', props: 'trumpet@-180,y=560,s=1.3,in=0.8 wheat@-330,n=14 house@320,s=.8', cast: 'priest@-120,in=0.8 servant@20,up=0,mv=4.9>6:160 woman1@200,in=3,up boy@250,in=3,up old@-40' }, [
     ['lord', 'Every seventh year the land shall rest. And after seven times seven years, blow the trumpet through all the land, and call out liberty to everyone who lives in it.', 'हरेक सातौँ वर्ष भूमिले विश्राम पाओस्। अनि सात पटक सात वर्षपछि सारा देशमा तुरही फुक्नू, र त्यहाँ बस्ने सबैलाई स्वतन्त्रताको घोषणा गर्नू।'],
     ['What grows by itself that year is for everyone, for you and your servants, the stranger, the cattle and the wild beasts.', 'त्यस वर्ष आफै उम्रेको कुरा सबैका निम्ति हो, तिमीहरू र तिमीहरूका सेवक, बिराना, गाईवस्तु र जङ्गली पशुका निम्ति।'],
+    ['lord', 'Do not cheat one another. Count the years until the Jubilee, and ask a fair price, for it is only the harvests that you are selling.', 'एक अर्कालाई नठग। योबेलसम्मका वर्ष गनेर उचित मूल्य माग, किनभने तिमीहरूले बेच्ने भनेको बाली मात्र हो।'],
     ['In that fiftieth year, the Jubilee, sold land went back to its family, and those who had sold themselves went home free.', 'त्यो पचासौँ वर्ष, जुबिलीमा, बेचिएको जमिन आफ्नै परिवारकहाँ फर्कन्थ्यो, र आफूलाई बेचेकाहरू स्वतन्त्र भई घर जान्थे।'],
     ['"What will we eat?" people would ask. The sixth year would bring enough for three.', '"हामी के खाने?" मानिसहरूले सोध्नेथिए। छैटौँ वर्षले तीन वर्षलाई पुग्ने दिनेथियो।'],
     ['lord', 'The land is mine. You are strangers and guests with me. If your brother becomes poor, help him, and take no interest from him.', 'भूमि मेरो हो। तिमीहरू मेरो सामु परदेशी र पाहुना हौ। तिमीहरूको भाइ गरिब भयो भने उसलाई सहायता गर्नू, र उसबाट ब्याज नलिनू।'],
@@ -162,6 +169,8 @@ part('Liberty through all the land', 'सारा देशमा स्वत�
     ['lord', 'If you walk in my ways I will give you rain in its season, and peace in the land. I will walk among you. I will be your God, and you will be my people.', 'तिमीहरू मेरा मार्गमा हिँड्यौ भने म तिमीहरूलाई समयमा पानी र देशमा शान्ति दिनेछु। म तिमीहरूका बीचमा हिँड्नेछु। म तिमीहरूका परमेश्वर हुनेछु, र तिमीहरू मेरा मानिस हुनेछौ।'],
     ['lord', 'Five of you will chase a hundred, and you will lie down with no one to make you afraid. I broke the bars of your yoke, and made you walk upright.', 'तिमीहरूका पाँच जनाले सय जनालाई खेद्नेछन्, र तिमीहरूलाई डराउने कोही नभई तिमीहरू सुत्नेछौ। मैले तिमीहरूको जुवाका बार भाँचेँ, र तिमीहरूलाई ठाडो भई हिँड्ने बनाएँ।'],
     ['lord', 'If you will not listen, your strength will be spent for nothing. The sky will be like iron, and the earth like bronze. The sound of a blown leaf will make you run.', 'तिमीहरूले सुनेनौ भने, तिमीहरूको बल व्यर्थै खर्च हुनेछ। आकाश फलामझैँ, र पृथ्वी काँसाझैँ हुनेछ। उडेको पातको आवाजले पनि तिमीहरूलाई भगाउनेछ।'],
+    ['lord', 'You will sow your seed, and your enemies will eat it. Ten women will bake bread in one oven, and weigh it out to you.', 'तिमीहरूले बीउ छर्नेछौ, र शत्रुले खानेछन्। दस जना स्त्रीले एउटै चुल्हामा रोटी पकाउनेछन्, र तौलेर तिमीहरूलाई दिनेछन्।'],
+    ['lord', 'Then the land will have the rest that you never gave it.', 'अनि तिमीहरूले कहिल्यै नदिएको विश्राम भूमिले पाउनेछ।'],
     ['lord', 'I will scatter you among the nations, and your land will lie empty. But even then, if you turn back, I will remember my covenant.', 'तिमीहरूले सुनेनौ भने म तिमीहरूलाई जातिहरूका बीचमा तितरबितर पार्नेछु, र तिमीहरूको देश उजाड हुनेछ। तर त्यस बेला पनि तिमीहरू फर्क्यौ भने म मेरो करार सम्झनेछु।']]);
   scene('27:1-34', 'tabernacle', { light: 'dusk>night', props: 'scales@90,s=.8 sheep@230,n=3', cast: 'moses@-60 priest@20 man4@150' }, [
     ['Last came the rules for vows. A person, a house or a field promised to God could be valued in silver and bought back.', 'अन्त्यमा भाकलका नियम आए। परमेश्वरलाई भाकल गरिएको मानिस, घर वा खेतको मोल चाँदीमा तोकेर किनेर फर्काउन सकिन्थ्यो।'],
