@@ -2,7 +2,7 @@
 people({ worker: { like: 'man6', name: ['A worker', 'एक कामदार'] } });
 
 part('Do not grow tired of doing good', 'भलाइ गर्न नथाक', () => {
-  scene('1:1-12', 'street', { light: 'storm>gold', props: 'light@0,s=1.8,in=3.95', cast: 'paul@-170 woman3@-20 man1@35 worker@90 roman@220,mad,out=3.95', rain: k => 1 - seg(k, 1, 2.5) }, [
+  scene('1:1-12', 'street', { light: 'storm>gold', props: 'light@0,s=1.8,in=2.95', cast: 'paul@-170 woman3@-20 man1@35 worker@90 roman@220,mad,out=2.95', rain: k => 1 - seg(k, 1, 2.5) }, [
     ['A second letter to Thessalonica. Things there had grown harder.', 'थेसलोनिकेलाई दोस्रो पत्र। त्यहाँको अवस्था झन् कठिन भएको थियो।'],
     ['Your faith is growing, and your love for one another, in all the trouble you are bearing. We boast of you to the other churches.', 'तिमीहरूले सहिरहेका सबै कष्टमा तिमीहरूको विश्वास र एकअर्काप्रतिको प्रेम बढ्दै छ। हामी अरू मण्डलीहरूमा तिमीहरूको बढाइँ गर्छौँ।'],
     ['God is just. He will give rest to you who are hurt, when the Lord Jesus comes from heaven in blazing fire with his angels.', 'परमेश्वर न्यायी हुनुहुन्छ। प्रभु येशू आफ्ना स्वर्गदूतहरूसँग बल्दो आगोमा स्वर्गबाट आउनुहुँदा, चोट खाएका तिमीहरूलाई उहाँले विश्राम दिनुहुनेछ।'],
@@ -18,7 +18,7 @@ part('Do not grow tired of doing good', 'भलाइ गर्न नथाक'
     ['He will come with false signs and wonders, and those who did not love the truth will believe the lie.', 'ऊ झूटा चिन्ह र अचम्मसाथ आउनेछ, र सत्यलाई प्रेम नगर्नेहरूले झूटमा विश्वास गर्नेछन्।'],
     ['But God chose you from the beginning. Stand firm, and hold to what we taught you.', 'तर परमेश्वरले तिमीहरूलाई सुरुदेखि नै चुन्नुभयो। स्थिर रहो, र हामीले सिकाएको कुरा समातिराख।'],
     ['paul', 'May our Lord Jesus Christ, and God our Father, who loved us and gave us comfort without end, strengthen your hearts.', 'हाम्रा प्रभु येशू ख्रीष्ट, र हामीलाई प्रेम गरी अनन्त सान्त्वना दिनुहुने हाम्रा पिता परमेश्वरले तिमीहरूको हृदय बलियो पारून्।']]);
-  scene('3:1-18', 'street', { light: 'day>gold', props: 'tent@130,s=.7 loom@60,s=.6 bread@220,y=640,s=.6,in=4.95', cast: 'paul@0,rough=1 worker@-150,sit,out=4.95 worker@-110,id=w2,in=4.95 merchant@-200 woman3@210' }, [
+  scene('3:1-18', 'street', { light: 'day>gold', props: 'tent@130,s=.7 loom@60,s=.6 bread@220,y=640,s=.6,in=3.95', cast: 'paul@0,rough=1 worker@-150,sit,out=3.95 worker@-110,id=w2,in=3.95 merchant@-200 woman3@210' }, [
     ['Pray for us, that the message may run on quickly, and that we may be saved from wicked people. The Lord is faithful. He will guard you.', 'हाम्रा निम्ति प्रार्थना गर, ताकि सन्देश छिटो फैलियोस्, र हामी दुष्ट मानिसबाट बचौँ। प्रभु विश्वासयोग्य हुनुहुन्छ। उहाँले तिमीहरूको रक्षा गर्नुहुनेछ।'],
     ['May the Lord lead your hearts into the love of God, and into the patience of Christ.', 'प्रभुले तिमीहरूको हृदयलाई परमेश्वरको प्रेम र ख्रीष्टको धैर्यमा डोर्याउनुभएको होस्।'],
     ['Some of them had stopped working, perhaps to wait for the end, and were living off the others and minding everyone\'s business.', 'तिनीहरूमध्ये केहीले, सायद अन्त्यको प्रतीक्षामा, काम गर्न छोडेका थिए, र अरूको भरमा जिउँदै सबैको कुरामा चासो राख्थे।'],

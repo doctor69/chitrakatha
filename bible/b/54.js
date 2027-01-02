@@ -1,6 +1,6 @@
 /* 1 Timothy. Each scene names its verses; together they cover the whole book. English words: retold from the World English Bible. Nepali words: shortened and simplified from the Nepali Unlocked Literal Bible (c) 2019 Door43 World Missions Community, CC BY-SA 4.0, and under the same licence. People who come back in several books are in cast.js. */
 part('To my true son', 'मेरा साँचो छोरालाई', () => {
-  scene('1:1-20', 'greekhall', { light: 'dawn>gold', cast: 'timothy@60 paul@-90 pharisee@150,out=2.95 merchant@205,out=2.95 saul@130,in=3.95,out=4.95,mad', props: 'light@-90,s=1.2,in=4.95 scroll@-10,y=640,s=.6' }, [
+  scene('1:1-20', 'greekhall', { light: 'dawn>gold', cast: 'timothy@60 paul@-90 pharisee@150,out=2.95 merchant@205,out=2.95 saul@130,in=2.95,out=3.95,mad', props: 'light@-90,s=1.2,in=3.95 scroll@-10,y=640,s=.6' }, [
     ['To Timothy, my true son in the faith. Stay in Ephesus, and stop those who teach strange things, and lose themselves in endless family trees and myths.', 'विश्वासमा मेरा साँचो छोरा तिमोथीलाई। एफिससमै बस, र अनौठा शिक्षा दिने, अन्त्यहीन वंशावली र दन्त्यकथामा हराउनेहरूलाई रोक।'],
     ['The aim of it all is love, from a clean heart and a good conscience and a real faith.', 'यी सबैको लक्ष्य प्रेम हो, शुद्ध हृदय, असल विवेक र साँचो विश्वासबाट आउने।'],
     ['They want to teach the Law, and do not understand what they are saying. The Law is good, if it is used rightly. It is made for those who kill and lie, who trade in slaves, and who do harm.', 'तिनीहरू व्यवस्था सिकाउन चाहन्छन्, तर आफैले के भन्दै छन् बुझ्दैनन्। ठीकसँग चलाए व्यवस्था असल छ। यो हत्या गर्ने र झूट बोल्ने, दास बेच्ने र हानि गर्नेहरूका निम्ति बनाइएको हो।'],
@@ -25,14 +25,14 @@ part('To my true son', 'मेरा साँचो छोरालाई', () 
 });
 
 part('Fight the good fight', 'असल लडाइँ लड', () => {
-  scene('4:1-16', 'greekhall', { light: 'dawn>day', props: 'bread@180,y=650,s=.7,out=2.95', cast: 'timothy@0 paul@-110 elder@90,out=2.95 old@70,in=3.95 elder@130,in=4.95,id=e2 priscilla@185,in=4.95' }, [
+  scene('4:1-16', 'greekhall', { light: 'dawn>day', props: 'bread@180,y=650,s=.7,out=2.95', cast: 'timothy@0 paul@-110 elder@90,out=1.95 old@70,in=2.95 elder@130,in=3.95,id=e2 priscilla@185,in=3.95' }, [
     ['Some will forbid marriage, and tell people not to eat this or that. But everything God made is good, if it is taken with thanks.', 'कसैले विवाह गर्न मनाही गर्नेछन्, र यो वा त्यो नखाओ भन्नेछन्। तर धन्यवादसाथ लिइयो भने परमेश्वरले बनाउनुभएको सबै कुरा असल छ।'],
     ['Train yourself in godliness. Training the body is of some use, but this is of use for everything.', 'भक्तिमा आफूलाई अभ्यास गराऊ। शरीरको अभ्यास केही कामको हुन्छ, तर यो सबै कुराको निम्ति कामको हुन्छ।'],
     ['Have nothing to do with silly old tales. We work and strive because our hope is set on the living God.', 'व्यर्थका पुराना कथासँग केही सरोकार नराख। जीवित परमेश्वरमा आशा राखेकाले हामी परिश्रम र सङ्घर्ष गर्छौँ।'],
     ['paul', 'Let no one look down on you because you are young. Be an example in what you say, in how you live, in love, in faith, in purity.', 'तिमी जवान छौ भनेर कसैले तिमीलाई हेला नगरोस्। बोलीमा, चालचलनमा, प्रेममा, विश्वासमा र शुद्धतामा नमुना बन।'],
     ['Read the scriptures aloud, and encourage, and teach. Do not neglect the gift that was given you when the elders laid their hands on you.', 'धर्मशास्त्र पढेर सुनाऊ, उत्साह देऊ, र सिकाऊ। एल्डरहरूले तिमीमाथि हात राख्दा दिइएको वरदानलाई बेवास्ता नगर।'],
     ['Keep watch on yourself, and on what you teach. So you will save both yourself and those who hear you.', 'आफूमाथि, र आफूले सिकाउने कुरामाथि निगरानी राख। यसरी तिमीले आफैलाई, र तिम्रो कुरा सुन्नेहरूलाई पनि बचाउनेछौ।']]);
-  scene('5:1-25', 'street', { light: 'day>gold', props: 'jar@220,s=.6,in=5.95 basket@90,s=.7,in=1.95', cast: 'timothy@-90 old@-10,stick=1 oldwoman@45 widow@120,in=0.95 girl@160,in=0.95 elder@220,in=3.95' }, [
+  scene('5:1-25', 'street', { light: 'day>gold', props: 'jar@220,s=.6,in=4.95 basket@90,s=.7,in=1.95', cast: 'timothy@-90 old@-10,stick=1 oldwoman@45 widow@120,in=0.95 girl@160,in=0.95 elder@220,in=3.95' }, [
     ['Speak to an older man as you would to your father, to young men as brothers, to older women as mothers, and to younger women as sisters.', 'बूढालाई बुबासँग झैँ, जवानलाई दाजुभाइसँग झैँ, वृद्धालाई आमासँग झैँ, र जवान स्त्रीलाई दिदीबहिनीसँग झैँ बोल।'],
     ['Look after widows who have no one. But if a widow has children or grandchildren, let them learn to pay back what they owe to those who raised them.', 'कोही नभएका विधवाको हेरचाह गर। तर विधवाका छोराछोरी वा नातिनातिना छन् भने, आफूलाई हुर्काउनेहरूको गुन तिर्न तिनीहरूले सिकून्।'],
     ['Anyone who does not provide for his own family has denied the faith.', 'आफ्नै परिवारको पालनपोषण नगर्नेले विश्वासलाई इन्कार गरेको छ।'],

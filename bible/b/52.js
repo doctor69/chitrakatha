@@ -2,13 +2,13 @@
 people({ dark1: { like: 'man5', name: ['A thief', 'एक चोर'], cloth: '#3A3444', mantle: '#2A2634', hat: 'cloth', hc: '#2A2634' }, worker: { like: 'man6', name: ['A worker', 'एक कामदार'] } });
 
 part('Awake in the daylight', 'दिनको उज्यालोमा जागा', () => {
-  scene('1:1-10', 'greekhall', { light: 'dawn>day', props: 'idol@200,s=.9,out=3.95', cast: 'paul@-60 silas@-120 timothy@-175 man1@60,in=1.95 woman3@110,in=1.95 worker@165,in=3.95' }, [
+  scene('1:1-10', 'greekhall', { light: 'dawn>day', props: 'idol@200,s=.9,out=2.95', cast: 'paul@-60 silas@-120 timothy@-175 man1@60,in=1.95 woman3@110,in=1.95 worker@165,in=2.95' }, [
     ['This may be the oldest letter of Paul that we have. He had been in Thessalonica only a few weeks when a mob drove him out at night.', 'यो हामीसँग भएको पावलको सबैभन्दा पुरानो पत्र हुन सक्छ। उनी थेसलोनिकेमा केही हप्ता मात्र बसेका थिए, जब भीडले उनलाई राति नै धपायो।'],
     ['So he wrote, with Silas and Timothy: "We always thank God for you, for your work of faith, your labour of love, and your hope that holds."', 'त्यसैले उनले सिलास र तिमोथीसँग मिलेर लेखे: "तिमीहरूको विश्वासको काम, प्रेमको परिश्रम र अटल आशाका निम्ति हामी सधैँ परमेश्वरलाई धन्यवाद दिन्छौँ।"'],
     ['You welcomed the message with joy, though it brought you trouble. And from you it has rung out everywhere.', 'त्यसले कष्ट ल्याए पनि तिमीहरूले सन्देश आनन्दसाथ ग्रहण गर्यौ। अनि तिमीहरूबाट यो सबैतिर गुञ्जेको छ।'],
     ['paul', 'People everywhere tell how you turned from idols to serve the living God, and to wait for his Son from heaven, Jesus, whom he raised from the dead.', 'तिमीहरू मूर्तिबाट फर्केर जीवित परमेश्वरको सेवा गर्न, र उहाँले मरेकाबाट जीवित पार्नुभएका उहाँका पुत्र येशूलाई स्वर्गबाट पर्खन लागेको कुरा सबैतिर मानिसहरू भन्छन्।'],
     ['You became an example to everyone who believes, in Macedonia and in Achaia.', 'माकेडोनिया र अखैयाका विश्वास गर्ने सबैका निम्ति तिमीहरू नमुना बन्यौ।']]);
-  scene('2:1-16', 'street', { light: 'night>day', props: 'tent@170,s=.7 loom@90,s=.6', cast: 'paul@0,rough=1 woman1@-90,holds=baby:1,in=1.95 worker@-160,in=3.95 silas@240' }, [
+  scene('2:1-16', 'street', { light: 'night>day', props: 'tent@170,s=.7 loom@90,s=.6', cast: 'paul@0,rough=1 woman1@-90,holds=baby:1,in=0.95 worker@-160,in=1.95 silas@240' }, [
     ['We came to you after we had been beaten in Philippi, and we spoke boldly. We did not flatter you, and we were not after your money.', 'फिलिप्पीमा कुटाइ खाएपछि हामी तिमीहरूकहाँ आयौँ, र साहससाथ बोल्यौँ। हामीले चाप्लुसी गरेनौँ, र हामी तिमीहरूको पैसाको पछि लागेनौँ।'],
     ['We were gentle with you, like a mother nursing her own children. We were ready to share with you not only the good news, but our own lives.', 'आफ्नै बालकलाई दूध खुवाउने आमाझैँ हामी तिमीहरूसँग कोमल थियौँ। हामी सुसमाचार मात्र होइन, आफ्नै जीवन पनि तिमीहरूसँग बाँड्न तयार थियौँ।'],
     ['Remember how we worked night and day, so as not to be a burden. And we urged you on, each one, as a father does his children.', 'बोझ नबनूँ भनी हामीले रातदिन कसरी काम गर्यौँ सम्झ। अनि बुबाले आफ्ना छोराछोरीलाई झैँ हामीले एक-एक जनालाई उत्साह दियौँ।'],
@@ -22,7 +22,7 @@ part('Awake in the daylight', 'दिनको उज्यालोमा ज�
     ['And now Timothy is back, with good news of your faith and love, and he says you long to see us too!', 'अनि अब तिमोथी फर्केका छन्, तिमीहरूको विश्वास र प्रेमको असल खबर लिएर, र तिमीहरू पनि हामीलाई भेट्न तर्सिन्छौ भन्छन्!'],
     ['paul', 'Now we live, if you stand firm in the Lord. May he make your love grow until it overflows.', 'तिमीहरू प्रभुमा स्थिर छौ भने, अब हामी जिउँछौँ। उहाँले तिमीहरूको प्रेम पोखिने गरी बढाउनुभएको होस्।'],
     ['We pray night and day to see your faces again.', 'तिमीहरूको मुख फेरि देख्न पाऊँ भनी हामी रातदिन प्रार्थना गर्छौँ।']]);
-  scene('4:1-18', 'hills', { light: 'dusk>heaven', props: 'grave@150,s=1 trumpet@160,y=560,s=1.6,in=4.95', cast: 'paul@-120 woman4@60,sad,out=4.95 man3@10,sad,out=4.95 woman4@60,id=w2,up,in=4.95 man3@10,id=m2,up,in=4.95 old@150,up,in=4.95 angel@200,y=560,in=4.95,z=-20' }, [
+  scene('4:1-18', 'hills', { light: 'dusk>heaven', props: 'grave@150,s=1 trumpet@160,y=560,s=1.6,in=3.95', cast: 'paul@-120 woman4@60,sad,out=3.95 man3@10,sad,out=3.95 woman4@60,id=w2,up,in=3.95 man3@10,id=m2,up,in=3.95 old@150,up,in=3.95 angel@200,y=560,in=3.95,z=-20' }, [
     ['Keep yourselves holy, and honour your own bodies. Do not wrong one another.', 'आफूलाई पवित्र राख, र आफ्नो शरीरको आदर गर। एकअर्कालाई अन्याय नगर।'],
     ['About love I have no need to write. God himself has taught you. Do it still more. Live quietly, mind your own work, and use your hands.', 'प्रेमको विषयमा मैले लेख्नुपर्दैन। परमेश्वर आफैले तिमीहरूलाई सिकाउनुभएको छ। अझ बढी गर। शान्तसँग जिओ, आफ्नो काममा ध्यान देओ, र आफ्ना हातले काम गर।'],
     ['Some of them had died, and those who were left were afraid for them.', 'तिनीहरूमध्ये कोही मरेका थिए, र बाँकी रहेकाहरू उनीहरूका निम्ति डराएका थिए।'],

@@ -24,7 +24,7 @@ part('The image of the unseen God', 'अदृश्य परमेश्वर
 });
 
 part('Put on love', 'प्रेम पहिर', () => {
-  scene('3:1-17', 'hills', { light: 'dawn>gold', props: 'harp@240,y=716,s=.7,in=6.95', cast: 'paul@-140 man6@30,rough=1,out=2.95 man6@30,id=m2,in=2.95,mantle=#FFF6E0 pharisee@80,in=3.95 athen@130,in=3.95 servant@180,in=3.95 woman1@-20,in=3.95' }, [
+  scene('3:1-17', 'hills', { light: 'dawn>gold', props: 'harp@240,y=716,s=.7,in=5.95', cast: 'paul@-140 man6@30,rough=1,out=1.95 man6@30,id=m2,in=1.95,mantle=#FFF6E0 pharisee@80,in=2.95 athen@130,in=2.95 servant@180,in=2.95 woman1@-20,in=2.95' }, [
     ['If you have been raised with Christ, look for the things above, where Christ is. Your life is hidden with him in God.', 'तिमीहरू ख्रीष्टसँगै जीवित पारिएका छौ भने, माथिका कुरा खोज, जहाँ ख्रीष्ट हुनुहुन्छ। तिमीहरूको जीवन उहाँसँगै परमेश्वरमा लुकेको छ।'],
     ['Put to death what belongs to the old life: lust, and greed, which is the same as worshipping idols, and rage, and lies.', 'पुरानो जीवनका कुरालाई मार: कामवासना, लोभ, जुन मूर्तिपूजा नै हो, रिस र झूट।'],
     ['You have taken off the old self, and put on the new.', 'तिमीहरूले पुरानो स्वभाव फुकालेका, र नयाँ पहिरेका छौ।'],
