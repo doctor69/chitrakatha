@@ -9,7 +9,7 @@ window.BIBLE = [
   ['Judges', 'न्यायकर्ताहरू', 'Deborah, Gideon and Samson, in days when everyone did as he liked.', 'दबोरा, गिदोन र शिमशोन, जब सबैले आफूखुशी गर्थे।', 6],
   ['Ruth', 'रूथ', 'A young widow will not leave her mother-in-law.', 'एक जवान विधवाले सासूलाई छोड्न मान्दिनन्।', 2],
   ['1 Samuel', '१ शमूएल', 'A boy who hears his name at night, and a shepherd with five stones.', 'राति आफ्नो नाम सुन्ने केटो, र पाँचवटा ढुङ्गा बोकेको गोठालो।', 8],
-  ['2 Samuel', '२ शमूएल', 'David is king. He sings, he falls, and he weeps for his son.', 'दाऊद राजा हुन्छन्। उनी गाउँछन्, चुक्छन्, र छोराका लागि रुन्छन्।', 4],
+  ['2 Samuel', '२ शमूएल', 'David is king. He sings, he falls, and he weeps for his son.', 'दाऊद राजा हुन्छन्। उनी गाउँछन्, चुक्छन्, र छोराका लागि रुन्छन्।', 6],
   ['1 Kings', '१ राजाहरू', 'Solomon builds a house of gold, and ravens feed Elijah.', 'सोलोमनले सुनको भवन बनाउँछन्, र कागहरूले एलियालाई खुवाउँछन्।', 5],
   ['2 Kings', '२ राजाहरू', 'A chariot of fire, a jar of oil that never ends, and a city that burns.', 'आगोको रथ, कहिल्यै नसकिने तेलको भाँडो, र जल्ने सहर।', 3],
   ['1 Chronicles', '१ इतिहास', 'All the families since Adam, and David and his singers.', 'आदमदेखिका सबै परिवार, र दाऊद र उनका गायकहरू।', 1],
