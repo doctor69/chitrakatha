@@ -24,7 +24,7 @@ function scene(v, set, o = {}, cards = []){
   const cy = Y - 190, wide = o.wide || 1020, near = o.near || 780, cam = o.cam || [[.3, (o.cx || 0), cy - 24, wide], ...list.slice(1).map((d, i) => d.px !== undefined ? [i + 1, d.px*.34, cy, near] : [i + 1, (o.cx || 0)*.6 + ((i*7) % 5 - 2)*9, cy - 6 - (i % 2)*8, near + 90 + (i % 3)*36])];
   const q = { v, set, beats: true, light: [L[0], L[1] || L[0]], cam: cam.map(a => [...a]), cards: list, o, cast, props, where, seed: scenes.length*7 + BOOKNO*31 }; scenes.push(q); return q;
 }
-const HANG = { rainbow: 640, star: 700, angels: 700, sun: 700, moon: 700, birds: 560, glory: 700, lightning: 690, rain: 700, wheel: 660, ladder: 690, quail: 760, frogs: 760, blanket: 700, lamp: 644, writing: 690, bars: 720, dove: 560, raven: 560, boat: 770, bigfish: 800 };
+const HANG = { mirror: 630, wreath: 600, rainbow: 640, star: 700, angels: 700, sun: 700, moon: 700, birds: 560, glory: 700, lightning: 690, rain: 700, wheel: 660, ladder: 690, quail: 760, frogs: 760, blanket: 700, lamp: 644, writing: 690, bars: 720, dove: 560, raven: 560, boat: 770, bigfish: 800 };
 /* पर्‍यो and its like keep the eyelash र: the text is typed without the joiner */
 const eyelash = s => typeof s === 'string' ? s.replace(/र्य(?=ो|ौ|ाउ|ाय|ाए|ाइ|ाई)/g, 'र्\u200dय') : s;
 const part = (en, ne, fn) => { scenes = []; fn(); PARTS.push({ title: en, ne, scenes }); };
