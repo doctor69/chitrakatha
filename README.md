@@ -77,6 +77,7 @@ Start with **[Genesis](https://doctor69.github.io/chitrakatha/#bible/1)** or **[
 - Films play by themselves. You can also scroll, or drag the bar to any moment.
 - Space or the Pause button stops everything, down to the birds and the water.
 - A story opens where you stopped last time, in the same browser. **Start over**, beside the bar, goes back to the beginning.
+- Every map moves by hand: drag it with a finger or the mouse, or scroll with two fingers on a trackpad. Pinch to come closer. **Whole map** shows all of it again.
 - Escape goes back to the map. Inside a world, the arrow keys move between stories.
 - If your device is set to reduce motion, everything starts paused.
 

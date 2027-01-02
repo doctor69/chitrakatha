@@ -27,7 +27,8 @@ html,body{height:100%}
 body{margin:0;overflow:hidden;color:var(--ink);background:#BFE0F4;font:400 1.05rem/1.5 'Karla',system-ui,sans-serif}
 button{font:inherit;color:inherit;border:0;cursor:pointer}
 :focus-visible{outline:3px solid var(--rhodo);outline-offset:3px}
-#map{position:fixed;inset:0;width:100%;height:100%;display:block}
+#map{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab}
+#map,#pins button{touch-action:none}header,#pins,#map{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.drag,.drag #map,.drag #pins button{cursor:grabbing}
 header{position:fixed;z-index:2;left:clamp(18px,4vw,56px);top:clamp(16px,4vh,44px);max-width:min(74vw,30rem);pointer-events:none;transition:opacity .5s,transform .8s}
 h1{margin:0;font:italic 500 clamp(2.5rem,6.2vw,4.6rem)/.95 'Newsreader',Georgia,serif;letter-spacing:-.025em}
 header p{margin:.5em 0 0;font-size:1.15rem;max-width:26ch}
@@ -73,6 +74,9 @@ nav .step{width:48px;padding:0;justify-content:center}
 /* the second map: numbered books along one road */
 #tongue{position:fixed;z-index:3;right:clamp(12px,2.4vw,30px);top:calc(clamp(12px,3vh,28px) + 54px)}#tongue[hidden]{display:none}#tongue[lang=ne],#pins [lang]{font-family:'Tiro Devanagari Sanskrit',serif}.film #tongue{opacity:0;pointer-events:none}
 #up{position:fixed;z-index:3;left:clamp(12px,2.4vw,30px);top:clamp(12px,3vh,28px)}#up[hidden]{display:none}
+/* the map in the viewer's hands: the title makes way, and one button leads back to the whole */
+#whole{position:fixed;z-index:3;right:clamp(12px,2.4vw,30px);top:calc(clamp(12px,3vh,28px) + 54px);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}#tongue:not([hidden]) ~ #whole{top:calc(clamp(12px,3vh,28px) + 108px)}
+.roam #whole{opacity:1;visibility:visible;transition-delay:0s}.roam header{opacity:0}.near #whole,.film #whole{opacity:0;visibility:hidden}
 .film #up{opacity:0;pointer-events:none}
 .inside header{top:calc(clamp(12px,3vh,28px) + 66px);left:clamp(18px,2.6vw,36px)}@media (min-width:760px){.inside:not(.epic) header{max-width:none}.inside:not(.epic) header p{max-width:none;width:fit-content;margin:.6em 0 0 -6px;padding:.4em .9em;border-radius:99px;background:var(--card)}}.inside h1{font-size:clamp(2.2rem,4.6vw,3.8rem)}
 .epic h1{font-size:clamp(2rem,3.9vw,3.3rem)}.epic header p{font-size:1.05rem;max-width:23ch}
@@ -114,6 +118,7 @@ body:not(.epic) #pins button{min-height:44px;padding:.35em 1.1em .4em;font-size:
 <button type="button" id="pause" class="pill"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor"/></svg><span></span></button>
 <button type="button" id="tongue" class="pill" hidden></button>
 <button type="button" id="up" class="pill" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2.5 4.5 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>All stories</button>
+<button type="button" id="whole" class="pill">Whole map</button>
 <div id="pins"></div>
 <main id="reel" aria-label="Stories"></main>
 <section id="place" aria-live="polite">
@@ -132,6 +137,6 @@ body:not(.epic) #pins button{min-height:44px;padding:.35em 1.1em .4em;font-size:
 <script src="bible/books.js?v=1"></script>
 <script src="bible-map.js?v=1"></script>
 <script src="lands.js?v=3"></script>
-<script src="world.js?v=3"></script>
+<script src="world.js?v=4"></script>
 </body>
 </html>
