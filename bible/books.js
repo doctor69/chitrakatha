@@ -1,8 +1,8 @@
 /* The 66 books: [name in English, name in Nepali, what it is about, the same in Nepali, number of parts that are made]. 1 to 39 are the Old Testament, 40 to 66 the New. Shared by the film and by the map (../bible-map.js). */
 window.BIBLE = [
   ['Genesis', 'उत्पत्ति', 'A garden, a flood, a promise, and a boy in a coat of many colours.', 'एउटा बगैँचा, एउटा जलप्रलय, एउटा प्रतिज्ञा, र रङ्गीचङ्गी लबेदा लगाएको केटो।', 17],
-  ['Exodus', 'प्रस्थान', 'A baby in a basket, ten plagues, and a road through the sea.', 'टोकरीमा एउटा शिशु, दसवटा विपत्ति, र समुद्रको बीचमा बाटो।', 7],
-  ['Leviticus', 'लेवीहरू', 'Offerings, priests and feasts: how a people lives near a holy God.', 'भेटी, पुजारी र चाडहरू: पवित्र परमेश्वरको नजिक कसरी बाँच्ने।', 2],
+  ['Exodus', 'प्रस्थान', 'A baby in a basket, ten plagues, and a road through the sea.', 'टोकरीमा एउटा शिशु, दसवटा विपत्ति, र समुद्रको बीचमा बाटो।', 10],
+  ['Leviticus', 'लेवीहरू', 'Offerings, priests and feasts: how a people lives near a holy God.', 'भेटी, पुजारी र चाडहरू: पवित्र परमेश्वरको नजिक कसरी बाँच्ने।', 5],
   ['Numbers', 'गन्ती', 'Forty years in the desert, and a donkey that talks.', 'मरुभूमिमा चालीस वर्ष, र बोल्ने गधा।', 5],
   ['Deuteronomy', 'व्यवस्था', 'Moses says it all once more, and looks at the land from a mountain.', 'मोशाले सबै कुरा फेरि भन्छन्, र पहाडबाट देश हेर्छन्।', 3],
   ['Joshua', 'यहोशू', 'A river stops, and the walls of Jericho fall.', 'नदी रोकिन्छ, र यरीहोका पर्खाल ढल्छन्।', 3],
